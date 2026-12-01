@@ -1,0 +1,204 @@
+\section{Parameter survey and update timing}
+\label{sec:sline}
+
+\subsection{Phase diagram}
+\label{sec:sphase}
+
+Figure~\ref{M-fig:phase} shows the surveyed invasion boundary $\qs(p)$ from strip fronts at $\alpha = 1/2$,
+together with the interface density of the active phase just above it. The line is nonmonotonic.
+The directly simulated D\&N reference has $\qs(0)\approx0.0184$; the line
+rises steeply at small positive $p$ (0.0207 already at $p = 0.01$)
+to a maximum of $\approx 0.049$ near $p = 0.25$--$0.5$ and then approaches the voter
+point approximately as $\qs\approx 0.25\,\alpha(1-p)$ over the sampled range
+(Table~\ref{tab:line}). The initial rise is consistent with the voter
+moves at $j = 4,5$, which D\&N forbids and which smooth interfaces.
+At $p=0.9$, strips followed for $10^6$ steps place the reversal at
+$0.01202(2)$, which is $0.7\%$ above the tabulated value from the short
+windows of the survey (Sec.~\ref{M-sec:p09} of the main text).
+The broad parameter survey finds sign-changing strip velocities and apparent
+bulk plateaus $\rho_+ = 0.23$--$0.32$ at its stated observation times
+[Fig.~\ref{M-fig:phase}(b)]. These finite-window densities do not determine the
+limiting jump as $p\to1$. No tricritical point is resolved on this grid;
+the longer runs of Sec.~\ref{sec:svoter} show that they are not stationary near the endpoint.
+
+\begin{table}
+\caption{Broad finite-time survey at $\alpha=1/2$. Invasion thresholds
+$\qs$ come from strip fronts (usually $L_x=2048$, $L_y=4096$, $T=10^5$,
+2--4 seeds; $p=0$: five runs per probability across $L_x=2048,8192$;
+$p\ge0.99$: note $b$), except for the refined $p=1/2$
+estimate in Sec.~\ref{M-sec:fronts}. The bulk column gives the actual probability
+$q_\rho$ and apparent plateau density $\rho_+$, using all selected runs at
+$L\ge2048$ and time integration per run ($T\ge10^5$;
+$p\ge0.98$: $T=10^6$--$1.5\times10^6$).
+$c=\qs/[\alpha(1-p)]$. These densities are finite-window measurements.}
+\label{tab:line}
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+$p$ & $\qs$ & $q_\rho$ & $\rho_+$ & $c$ \\
+\hline
+$0^{\,a}$ & 0.01837 & 0.0185 & 0.226 & -- \\
+0.01 & 0.02070 & 0.021 & 0.245 & 0.042 \\
+0.02 & 0.02280 & 0.02332 & 0.256 & 0.047 \\
+0.05 & 0.02874 & 0.029 & 0.257 & 0.061 \\
+0.1 & 0.03680 & 0.037904 & 0.288 & 0.082 \\
+0.25 & 0.04932 & 0.05047 & 0.307 & 0.132 \\
+0.5 & 0.04594 & 0.046359 & 0.302 & 0.184 \\
+0.75 & 0.0276 & 0.0286 & 0.316 & 0.221 \\
+0.9 & 0.01194 & 0.0122 & 0.290 & 0.239 \\
+0.95 & 0.00619 & 0.0065 & 0.289 & 0.248 \\
+0.98 & 0.00252 & 0.0025704 & 0.260 & 0.252 \\
+0.99$^{\,b}$ & 0.00128 & 0.00128$^{b}$ & 0.241 & 0.256 \\
+0.995$^{\,b}$ & 0.00064 & 0.00064$^{b}$ & 0.234 & 0.256 \\
+\end{tabular}
+\end{ruledtabular}
+\begin{flushleft}\footnotesize
+$^{a}$Direct $p=0$ reference, where the model has additional frozen configurations
+(Supplemental Sec.~\ref{app:frozen}).\\
+$^{b}$Runs of $1.2\times10^6$ ($p = 0.99$) and $1.6\times10^6$ steps ($p = 0.995$), four seeds,
+with velocities fitted over the last three quarters of each run
+from the strip profile (Supplemental Sec.~\ref{app:numerics}); from runs of $10^5$ steps the
+crossing at $p = 0.995$ is 0.00062.
+The bulk averages combine the nearby probabilities 0.00128 and 0.0012827 at
+$p=0.99$, and 0.00064 and 0.0006417 at $p=0.995$; these are descriptive
+survey values, not a limiting-density extrapolation. Their pooled standard
+errors describe variation across these nearby parameters and horizons.
+The $2\times10^7$-step runs at $p=0.995$, $q=0.000640$ show
+continuing decay (Sec.~\ref{sec:svoter}); the tabulated threshold and density
+there are short-horizon finite-window estimates.
+\end{flushleft}
+\end{table}
+
+
+
+\subsection{Near the voter point}
+\label{sec:svoter}
+
+As $p\to 1$ the transition approaches the voter point, where logarithmic
+corrections make every diagnostic slow, and a density that looks
+stationary over a finite window is not enough. The survey found apparent
+plateaus $\rho\approx0.23$--$0.26$ over $10^6$--$1.5\times10^6$ steps at
+$L=2048$ and 4096, including points very close to its estimated invasion
+boundary. The sensitivity of that boundary to observation time already
+signals a long crossover: at $p=0.995$, a $10^5$-step strip estimate gives
+$q\approx0.00062$, where the bulk subsequently decays, and extending the
+strips to $1.6\times10^6$ steps moves the crossing to approximately
+$0.000640$.
+
+Longer fixed ensembles at $p=0.995$ expose the limitation directly
+(Fig.~\ref{fig:gpu_near20m}). At $q=0.000640$, four $L=8192$ runs
+followed to $2\times10^7$ steps have unconditional mean density 0.189
+over $5\times10^6$--$10^7$ and 0.122 over $10^7$--$2\times10^7$, with a
+95\% run-bootstrap interval $[0.078,0.168]$ for the latter, and one run
+reaches consensus. The apparent plateau at the survey threshold is
+therefore not a stationary active-state measurement.
+An independent ensemble at $q=0.000642$ retains activity in all four
+runs, with late mean 0.2204, but all four decrease between the two
+halves of the last window, by a mean of $0.0046$. The percentile
+interval for that change, $[-0.0077,-0.0015]$, excludes zero, whereas a
+paired $t_3$ reference interval, $[-0.0109,+0.0016]$, does not; four
+runs do not settle whether this density is still drifting.
+At $q=0.000644$ and 0.000648, all four runs remain active through
+$2\times10^7$ steps, with late means 0.2265 and 0.2326 and no resolved
+drift within $10^7$--$2\times10^7$.
+
+These runs separate late decay from persistence on the sampled grid, but
+they do not locate a boundary or determine the order of the transition
+at $p=0.995$. The survey entries for $p\ge0.99$ in Table~\ref{tab:line}
+are short-horizon estimates of the invasion scale, and the approach to
+the voter point is left to a separate study.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_gpu_near20m}
+\caption{Largest-system time dependence near the voter point,
+$p=0.995$, $\alpha=1/2$, and $L=8192$. All four independent
+runs at each $q=0.000640$, 0.000642, 0.000644, and 0.000648 are followed
+to $T=2\times10^7$. (a) Thin curves show the individual trajectories
+and thick curves their equal-run means. The trajectory that reaches
+consensus at $q=0.000640$ contributes its known zero activity thereafter.
+(b) Open circles show each run's time-weighted mean density over
+$15$--$20\times10^6$ minus that over $10$--$15\times10^6$; diamonds
+show the four-run means. Horizontal offsets separate the four runs
+visually. The inset repeats the three higher-$q$ groups on an enlarged
+vertical scale. The $q=0.000642$ group was added after the other three,
+with independent seeds. The displayed run variation
+does not assign a calibrated confidence level or establish stationarity.}
+\label{fig:gpu_near20m}
+\end{figure*}
+
+\subsection{Synchronicity and asynchronous updating}
+\label{sec:async}
+
+The D\&N weight $\alpha$ sets the scale of $\qs$. Near the voter point the measured threshold is consistent with proportionality to $\alpha$: strip fronts at $\alpha = 1/4$, $1/2$, and 1 for $p = 0.98$ and 0.99 give
+$\qs\propto\alpha^{\beta}$ with $\beta = 1.00\pm0.02$ and $c = \qs/[\alpha(1-p)] = 0.248$--$0.258$
+(Table~\ref{tab:alpha}). At the directly simulated $p=0$ reference, the
+finite-density branch persists at the sampled $\alpha$ values between $1/8$
+and 1, with no tricritical point resolved on that grid.
+
+To test sensitivity to parallel updating, we make the dynamics lazy: each site
+is updated with probability $r$ per step (the flip table is multiplied
+by $r$), so $r\to 0$ is continuous time and $rt$ is the physical time. At $p = 0.98$ the front
+velocity still changes sign. Nominal linear fits give
+$\qs(r)/\qs(1) = 0.864\pm0.010$, $0.858\pm0.016$,
+and $0.870\pm0.012$ for $r = 1/2$, $1/4$, and $1/8$.
+These fits use selected profile windows and extrapolate slightly
+beyond their fitted probability range. Alternative documented fit ranges
+shift the ratios by as much as 0.05, beyond the quoted sampling errors.
+No monotonic change among the sampled $r\le1/2$ is resolved within that
+systematic variation. At
+$p = 0.99$, $r = 1/4$, fronts just above $\qs(r)$ retreat for $\sim 10^5$ physical time units
+before advancing, and the late-time crossing, $0.85$--$0.88$, agrees with $p = 0.98$. At the
+representative point $p=1/2$, an early series of three strips at
+$r=1/4$, tracked with the outer envelope over physical times
+$2.5\times10^4$--$5\times10^4$, gave a finite-window crossing
+$q^*(1/4)\simeq0.03963$, or roughly 0.86 of the synchronous value. The
+long runs of Sec.~\ref{M-sec:lazy} of the main text give
+$q^*(1/4)=0.03971(1)$, which supersedes it; the difference is the
+short-window bias described in Sec.~\ref{sec:slazywindow}, which
+may also affect the other entries of Table~\ref{tab:alpha}.
+
+These ratios locate the front reversal only. The series of
+Sec.~\ref{M-sec:lazy}, which also measures the fluctuations of the
+active phase, shows that at $p=1/2$ the separation between the
+extrapolated divergence of the susceptibility and the front reversal
+decreases with $r$ and is not resolved at $r=1/4$.
+We have not repeated that analysis at $p=0.98$, so the entries of
+Table~\ref{tab:alpha} carry no information on the order of the
+transition at reduced $r$.
+The reduced tables for every $r$ of that series (front velocities per
+time window, late-window density and $\chi_L$ per probability) are part
+of the data deposit.
+
+\begin{table}
+\caption{Synchronicity and asynchrony near the voter point. Top: $\qs\propto\alpha$ (strip
+fronts, four seeds; errors are seed bootstrap, systematic $\approx\pm2\%$). Bottom: lazy updating
+with probability $r$ per step at $p = 0.98$ and $1/2$, with $c(r)=\qs(r)/[\alpha(1-p)]$.
+The $p=0.98$ bottom entries
+are nominal finite-window, profile-selected estimates; parentheses give
+sampling errors, while probability-fit-range changes shift their ratios
+by up to 0.05. The $p=1/2$ entry uses the outer envelope over physical
+times $2.5\times10^4$--$5\times10^4$ and is rounded to reflect window and
+threshold sensitivity; the
+systematic series is in Table~\ref{tab:slazy}.}
+\label{tab:alpha}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+$p$ & $\alpha$ & $\qs$ & $c$ \\
+\hline
+0.98 & 0.25 & 0.001274(9) & 0.255 \\
+0.98 & 0.5 & 0.002515(19) & 0.252 \\
+0.98 & 1 & 0.005074(30) & 0.254 \\
+0.99 & 0.25 & 0.000621(18) & 0.248 \\
+0.99 & 0.5 & 0.001292(7) & 0.258 \\
+0.99 & 1 & 0.002553(9) & 0.255 \\
+\hline
+$p$ & $r$ & $\qs(r)/\qs(1)$ & $c(r)$ \\
+\hline
+0.98 & 1/2 & 0.864(10) & 0.218 \\
+0.98 & 1/4 & 0.858(16) & 0.216 \\
+0.98 & 1/8 & 0.870(12) & 0.219 \\
+0.5 & 1/4 & $\approx0.86$ & 0.159 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+%=====================================================================================

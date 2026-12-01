@@ -1,0 +1,104 @@
+\section{Methods}
+\label{sec:methods}
+
+We use independently seeded runs in six geometries: random density-$1/2$
+bulk states, axial and tilted half-active bands, random active disks in
+an absorbing background, walls between the two absorbing states,
+stationary active configurations into which disks or bands of an
+absorbing state are cut, and stationary active configurations continued
+at a lower probability. One step is one simultaneous lattice update.
+The bit-parallel CPU simulator and a dense CUDA backend use position- and
+time-indexed Philox random numbers~\cite{salmon2011}; their configurations,
+profiles and checkpoints agree bit for bit in the validation cases. The
+full protocols and computational checks are in
+Supplemental Secs.~\ref{S-sec:protocols} and \ref{S-app:numerics}.
+
+\textit{Planar fronts.} A band of the active phase with tangent
+direction $(a,b)$ occupies the
+sites with $(ay-bx)\bmod L<L/2$. Profiles of the interface density are
+binned along the unit normal $(-b,a)/\sqrt{a^2+b^2}$ and smoothed over nine
+lattice spacings, and each of the two fronts is located where the profile
+crosses a fixed fraction, 0.3 unless stated otherwise, of the interior
+value. Half the rate of change of the front separation is the normal
+velocity $v$, positive when the active phase advances. A set of runs
+enters a fit window only if every run keeps two separated fronts
+throughout it, and the interior activity is monitored so that the
+dissolution of a band is not mistaken for front retreat.
+
+\textit{Bulk.} Bulk densities are time averages over the late part of
+each run, followed by an equal-weight average over runs; a run that
+reaches consensus contributes its absorbing state for the rest of the
+window. The recorded loss of half the active density and complete
+consensus are distinct events. From stored configurations we compute the
+structure factor $S(k)$ of the magnetization, averaged over directions,
+and fit the Ornstein--Zernike form $S(k)=\chi/(1+\xi^2k^2)$ for
+$k\xi<1$, which gives the susceptibility $\chi$ and the second-moment
+correlation length $\xi$ (Supplemental Sec.~\ref{S-sec:protocols}). This
+length is two to three times larger than the one obtained from
+exponential fits to the two-point function at short separations.
+
+\textit{Seeded droplets.} To test the stability of each phase against
+the other we start from stationary configurations of the active phase,
+the final states at $t=5\times10^6$ of bulk runs on $8192^2$ or
+$16384^2$ sites, set every site inside each of several disks to one of
+the two absorbing states, and continue the run with a new seed. A
+lattice holds two to sixteen disks of one radius, of both states, with
+edges initially 900 to 4200 lattice spacings apart. In the mirrored experiment the configuration is kept
+inside the disks and the rest of the lattice is set to an absorbing
+state. Bands of width 2000 cut in the same way give two flat fronts
+each. Configurations are stored every $5\times10^4$ steps ($10^5$ on
+the larger lattice) as the numbers of disagreeing nearest-neighbor
+pairs and of live sites in blocks of $16\times16$ sites ($32\times32$
+on the larger lattice). The area $A$ of
+an absorbing droplet is the deficit of disagreeing pairs in a window
+that follows its centroid, relative to the density of the active phase
+far from all droplets at the same time, and its radius is
+$R=(A/\pi)^{1/2}$. This is the radius of the equimolar dividing circle
+and involves no threshold; the area of an active patch is obtained in
+the same way from the pairs present. A droplet has grown if its radius
+at the end of the run, after $6\times10^5$ to $5\times10^6$ steps,
+exceeds that at $t=10^5$ ($2\times10^5$ on the larger lattice), and has
+vanished when its radius falls below 100. Droplets of one lattice share
+their background and are resampled together in the bootstrap intervals.
+
+\textit{Quenches.} Stationary configurations of the active phase at
+$q=0.04596$ on $16384^2$ sites are continued at a lower probability. A
+block of $32\times32$ sites is called absorbed if it contains no
+disagreeing pair, and droplets are the connected sets of absorbed
+blocks, with radius $(\text{area}/\pi)^{1/2}$. The nucleation rate $J$
+is the slope of the number of droplets with radius above 300 against
+time, from the appearance of the first one until $30\%$ of the lattice
+is absorbed, divided by the number of sites.
+
+\textit{Active disks far above $q^*$.} A disk of radius $R$ whose sites
+are alive with probability $1/2$ is placed in the all-dead state, and
+many replicas are run until extinction, arrival at the box boundary, or
+a fixed time horizon. Droplet growth then means reaching the boundary
+before extinction and before the horizon.
+
+\textit{Lifetimes on small lattices.} For each of eight sizes from
+$L=64$ to 512 and three probabilities, 64 runs from random initial
+conditions are followed until the interface density first falls below
+0.14, half its stationary value, or to $2\times10^7$ steps. The mean
+lifetime $\tau$ is the total observation time divided by the number of
+decays, the maximum-likelihood estimate for exponentially distributed
+lifetimes with censoring, with relative error equal to the inverse
+square root of the number of decays.
+
+\textit{Statistics.} Independent runs are the sampling units. Error bars
+are standard errors over runs unless stated otherwise. The largest
+systems have four runs per point for fronts and walls; the bootstrap
+intervals quoted for them resample those four runs
+and indicate the observed scatter, not a calibrated confidence level.
+The front reversal is also checked with sixteen runs per probability on
+a smaller lattice (Appendix). Finite size, finite time and the choice of
+estimator are treated as systematic effects and stated with the results
+they affect. The series of Sec.~\ref{sec:robust} use smaller systems,
+$L\le4096$, with eight to twenty-four runs per point for bulk
+quantities at $L\le1024$, four or eight on larger lattices, and four to
+sixteen for fronts (Supplemental Table~\ref{S-tab:series}); only the
+bulk runs of Sec.~\ref{sec:lazy} at reduced update probability use
+lattices up to $L=16384$ (Supplemental Table~\ref{S-tab:large}). Several
+series of runs were placed at multiples of a preliminary estimate
+$0.0459$ of the reversal point; all probabilities are quoted as simulated,
+and ratios $q/q^*$ use the final value $q^*=0.04594$.

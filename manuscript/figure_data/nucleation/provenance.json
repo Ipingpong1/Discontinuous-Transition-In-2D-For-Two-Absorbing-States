@@ -1,0 +1,108 @@
+{
+ "description": "Reduced inputs of fig_nucleation.py (python3 fig_nucleation.py --rebuild); no new simulations.",
+ "sources": [
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04582_s1.blk.npz",
+   "sha256": "a8920ec997ea6daa426a17f6aeaca91e98ca4e613a85264fc53089189f45b854",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04582_s2.blk.npz",
+   "sha256": "ad6fd64f944856315226622368f2ef9232880e02977525c9fded1ae0e5f2c2a3",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04584_s1.blk.npz",
+   "sha256": "0b94e48a03441464ceb55db33dfb25e8544faf10505c187cd19dcd18a9c70877",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04584_s2.blk.npz",
+   "sha256": "b5f2b9cdf961b380a3caee6ee459cb10905e86e0169aa3d8ac5b0a1a27cd0d7c",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04585_s1.blk.npz",
+   "sha256": "f3f6fc91dca4275f46da4d07b82e57f1d01fc08928bec216ccd33bf1ffa9ab53",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04585_s2.blk.npz",
+   "sha256": "1d55572ef3c3246e74671e1c2c1b20fce55e748713a3528e5acb04ae20cfe35e",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04586_s1.blk.npz",
+   "sha256": "216ea2cdc5406c50c4026137a93845631ebad683f21b5e36d358833163b008be",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04586_s2.blk.npz",
+   "sha256": "d5404d89b825ddf082ca3a170d66618ef8225596c75036b09752f379f795a051",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04587_s1.blk.npz",
+   "sha256": "5e4927193227adfd0a2698b6b019f9fd82572bc94bc705be591d9b9f3ff772cd",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04587_s2.blk.npz",
+   "sha256": "7b9e7df2e05dca1895c27e8f563215d999fde664bd8e4ee5d3456b65418ebe71",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse); bond and ones counts per block of 32 x 32 sites of the whole lattice at t = 2500000"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04588_s1.blk.npz",
+   "sha256": "1746ca394daeb779d3303c28c56e7224f785915b174a8a3d1d47a2656cf06c10",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04588_s2.blk.npz",
+   "sha256": "037ccbc67de7a64c54da526e9559b68be07c2206bbed14c57d8859b01499d21f",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04590_s1.blk.npz",
+   "sha256": "c2a60e5148d8418d644583ec5b1a422d1c4d072b771e44efd1b1a1661ee644d0",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04590_s2.blk.npz",
+   "sha256": "ab7ce2f5a14d75d7d763c6d0465c35482f9891d2dee100990695661f743225e9",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/quench_summary.json",
+   "sha256": "1f44b6c93f2079161563afe90a705f42210171043d745debd926e7008622e198",
+   "extracted": "copied whole; rates of droplets above radius 300 with their counts, half times, density of the active phase during the decay"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/rate_fit.json",
+   "sha256": "6daec1e2a828cfdb82ed48ec02c6aed15f5bb114a08a1f099203256873ff66b0",
+   "extracted": "copied whole; c, B, qstar of ln(rate) = c - B / (q* - q)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/analyze_quench.py",
+   "sha256": "db49cce03cd1d1eafb6546ce0c4c63ce599311a62880dfab56860f238312b487",
+   "extracted": "code imported by --rebuild"
+  }
+ ],
+ "local_data": [
+  {
+   "path": "figure_data/nucleation/traces.csv",
+   "sha256": "6c66c43c34ff6ce9cd055066f411f8d5644f8a4d2e21823c4a0c9ab91cc840e8"
+  },
+  {
+   "path": "figure_data/nucleation/quench_summary.json",
+   "sha256": "1f44b6c93f2079161563afe90a705f42210171043d745debd926e7008622e198"
+  },
+  {
+   "path": "figure_data/nucleation/rate_fit.json",
+   "sha256": "6daec1e2a828cfdb82ed48ec02c6aed15f5bb114a08a1f099203256873ff66b0"
+  },
+  {
+   "path": "figure_data/nucleation/snapshot.npz",
+   "sha256": "6588344a95f765bd4f69cb3e0656f8ddd7f17ec7ae922f63a1bf9473ef812cad"
+  }
+ ]
+}

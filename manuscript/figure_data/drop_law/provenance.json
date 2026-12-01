@@ -1,0 +1,65 @@
+{
+ "description": "Reduced inputs of fig_drop_law.py (python3 fig_drop_law.py --rebuild); no new simulations.",
+ "sources": [
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/drop_summary.json",
+   "sha256": "be1db0c0ba84e7fac2dc2f7e417bda40fdc8b52f09ab5f2c72148b93b5e6344e",
+   "extracted": "`droplets` (per droplet: mean radius and slope of the area for t >= t_min), `flat` (speed of each band, half the slope of its width) and `groups` (counts per q and seeded radius)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/dropbig_summary.json",
+   "sha256": "5baf309296d1deee26a84a6b0cc7b6727c2813ebaa7dbe1a304e4f301ce9d286",
+   "extracted": "`droplets` (per droplet: mean radius and slope of the area for t >= t_min), `flat` (speed of each band, half the slope of its width) and `groups` (counts per q and seeded radius)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/fit_drop.json",
+   "sha256": "1952d4cedcef1345db92eed3367546bc794beef254e07d21100bdf643650d348",
+   "extracted": "copied whole; s, qstar, D of the pooled fit and their bootstrap intervals are used"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/v2/results/gpu/front_points.csv",
+   "sha256": "d5b60806f55fdfc30072352b7c0794c8ed48ba4e99bc49c0e103c7a2763044e8",
+   "extracted": "rows p = 0.5, L = 8192, T = 2e6, ab = 1-0, threshold = 0.3, estimator = envelope, t0 = 1e6, t1 = 2e6: mean velocity of the active phase over four bands and its standard error"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/v2/results/droplets/critical_radius.json",
+   "sha256": "d900a178eaaceb7d49b7258cd49a73204b777e6e9b7ac11db1f35bff0697db9c",
+   "extracted": "`radius_results` (q, radius at P_grow = 1/2, bootstrap interval) and `curvature` (D, offset)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/v2/results/drop_fronts/points.csv",
+   "sha256": "85a606c87b352294efc24a4276507a90bc31bcb908a338e40ad9bf43b05e14b6",
+   "extracted": "rows p = 0.5, threshold = 0.3, t0 = 2000, t1 = inf, estimator = envelope: planar-front velocity per q; interpolated linearly in q to the q of the discs, as in paper/v3/figs/fig_drop.py"
+  }
+ ],
+ "local_data": [
+  {
+   "path": "figure_data/drop_law/droplets.csv",
+   "sha256": "e964a0fccca8a0eea5c119067173f50048f6c3d258a1012e61fd11aaa9e93052"
+  },
+  {
+   "path": "figure_data/drop_law/bands.csv",
+   "sha256": "a6bce0c148eb05d4e5a3af3e750db19723ad1e44fc618c4302a8be04715fbcd0"
+  },
+  {
+   "path": "figure_data/drop_law/fates.csv",
+   "sha256": "52b8bb26fbf2c4cbd667a3856ce41cc7d408e6c8ed5e97a3769033cd52ec2027"
+  },
+  {
+   "path": "figure_data/drop_law/fit_drop.json",
+   "sha256": "1952d4cedcef1345db92eed3367546bc794beef254e07d21100bdf643650d348"
+  },
+  {
+   "path": "figure_data/drop_law/strip_fronts.csv",
+   "sha256": "66c8d1e9bf4f8503a89e09e1eba4de0b67a4cf4305f024df9bd2c2d4f558e9b3"
+  },
+  {
+   "path": "figure_data/drop_law/planar_fronts_far.csv",
+   "sha256": "9beba4943d078e4a71a820129d665f945f746c711d52365a12c1055851b9ff96"
+  },
+  {
+   "path": "figure_data/drop_law/critical_radius_far.csv",
+   "sha256": "bc9b88e31f3f21a7d770ebe9dea8f9c0bce9d9dbf4a892ee47cf7e1eb901a106"
+  }
+ ]
+}

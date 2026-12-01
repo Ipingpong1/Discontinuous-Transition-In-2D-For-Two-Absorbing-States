@@ -1,0 +1,23 @@
+{
+  "description": "Verbatim copies of the reduced lifetime tables of campaign/firstorder (test 3, series lifeA, lifeB, lifeC) for fig_life_L.py; no simulation or fit is rerun.",
+  "commands": [
+    "python3 life_reduce.py lifeA lifeB lifeC --json life_summary.json",
+    "python3 life_fits.py lifeA lifeB lifeC --json life_fits.json"
+  ],
+  "sources": [
+    {
+      "path": "/home/mo2273/Desktop/dn/campaign/firstorder/life_summary.json",
+      "sha256": "53c4a9b30aa17b443f1777bb97484189d2a5f8e3099a8971865a4a38d0052e31",
+      "local": "figure_data/life_L/life_summary.json",
+      "local_sha256": "53c4a9b30aa17b443f1777bb97484189d2a5f8e3099a8971865a4a38d0052e31",
+      "extracted": "per (q, L): runs, events (density below 0.14), exposure, tau = exposure / events"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/campaign/firstorder/life_fits.json",
+      "sha256": "bcea59c2339ed058c2247824341caf4c4ab66f27cd0147d8eec234563feabfcd",
+      "local": "figure_data/life_L/life_fits.json",
+      "local_sha256": "bcea59c2339ed058c2247824341caf4c4ab66f27cd0147d8eec234563feabfcd",
+      "extracted": "fits 'q/64/power*exp' (three q) and '0.04594/64/voter': parameters, errors, deviance"
+    }
+  ]
+}

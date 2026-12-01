@@ -88,3 +88,15 @@ Reproducing existing campaign analyses and manuscript figures also requires the
 corresponding simulation data; those datasets are not included in this source
 checkout. Campaign output files are ignored by default; explicitly allow any
 small curated dataset in `.gitignore` before adding it to version control.
+
+## Project layout (consolidated 2026-12-01)
+
+| path | contents |
+|---|---|
+| `manuscript/` | The manuscript: "Discontinuous transition into two symmetric absorbing states in two dimensions" (main text and supplement, LaTeX sources, figures, figure data and figure scripts). This is the only manuscript version in the project; see `manuscript/README.md`. |
+| `dnsim.c`, `Makefile`, `build.slurm`, `profile.py` | The simulator and its build. `dnsim_v11` and `dnsim_v12` are older binaries kept because the phase 1–2 data were made with v1.1. |
+| `campaign/` | Simulation campaigns and their analysis code. Run outputs stay local. The manuscript's figure scripts read reduced tables from here. |
+| `data/` | Run outputs and reductions of the first campaigns (local only). |
+| `reports/` | Referee-style reports, audits, the novelty verdict and the outline of the manuscript (local only). |
+| `research_notes/`, `adversaries/` | Literature notes and an early adversarial review. |
+| `_archive/` | Earlier manuscript versions and release bundles, set aside on 2026-12-01 (local only, ignored by git). `_archive/old_manuscripts_2026-12-01/MANIFEST.md` lists what is there and how to restore it. |

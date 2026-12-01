@@ -1,0 +1,152 @@
+\subsection{Critical droplets on both sides of the reversal}
+\label{sec:drops}
+
+If the transition is discontinuous, each phase is metastable on the
+far side of $q^*$: it heals a small region of the other phase and is
+consumed by a large one. At a continuous transition there is no such
+threshold, since above the critical point the active phase invades
+absorbing regions of every size. We test this with droplets prepared in
+stationary configurations (Sec.~\ref{sec:methods}).
+
+\textit{Absorbing droplets in the active phase.} Below the reversal the
+fate of a droplet depends on its radius [Fig.~\ref{fig:fates}(a)]. At
+$q=0.04588$, 2 of 16 droplets seeded with radius 250 are larger at the
+end of the run than at its start, against 10 of 16 at radius 350 and all
+four at radius 400 and at radius 600. At $q=0.04590$ the counts are 0 of
+16 at radius 250, 3 of 20 at 350, 11 of 16 at 450, 7 of 13 at 500, 12 of
+13 at 700, and all four at 1000 and at 1400. At $q=0.04593$ none of nine
+grows at radius 700, one of four at 1100 and at 1500, two of four at
+2000, and all eight at radii 3000 to 5000. The radius at which the fate
+changes thus increases from about 300 lattice spacings at $q=0.04588$
+to about 450 at 0.04590 and about 2000 at 0.04593. At $q=0.04592$ the
+change is spread over radii from 700 to 1500, and the counts are not
+monotonic: 0 of 16 at radius 350, 2 of 9 at 500, 5 of 13 at 700, 7 of 9
+at 900, 4 of 8 at 1100, 5 of 8 at 1200, and 3 of 4 at 1500. At radius
+1200 the first lattice gave 1 of 4, and a second lattice, run because
+of that result, 4 of 4. Of the
+droplets of radius 700, 12 of 13 grow at $q=0.04590$, 5 of 13 at
+0.04592, and none of nine at 0.04593.
+
+At the reversal and above it no absorbing droplet grows: none of 41 at
+$q=0.04594$ (radii 350 to 3000), none of 29 at $q=0.04596$ (radii 350 to
+1000), and none of four at $q=0.04600$ (radius 1000).
+
+The droplets are not smooth disks [Fig.~\ref{fig:fates}(b)]. They
+wander, change shape, and merge with the small absorbed patches that the
+active phase forms by itself, whose radius reaches 270 lattice spacings
+at $q=0.04590$ and 120 at $q=0.04594$. The radius of a droplet moves by
+tens of lattice spacings within $10^5$ steps, so that near the critical
+radius the fate of a single droplet is a matter of chance. All
+statements here therefore rest on counts and on means over the 2 to 20
+droplets of a point.
+
+\textit{Growth law.} We describe the droplets by curvature-limited
+growth. With the front velocity $v(q)$ of Eq.~\eqref{eq:vlin}, positive
+when the active phase advances, the radius of an absorbing droplet obeys
+\begin{equation}
+ \frac{\ds R}{\ds t}=-v(q)-\frac{D}{R},
+ \label{eq:curvature}
+\end{equation}
+where the effective curvature coefficient $D$ slows a convex region of
+either phase. For the area $A=\pi R^2$ this gives
+\begin{equation}
+ \frac{1}{2\pi}\frac{\ds A}{\ds t}=s\,(q^*-q)\,R-D ,
+ \label{eq:area}
+\end{equation}
+a straight line in $R$ at each $q$. A single fit of
+Eq.~\eqref{eq:area} to the mean rates of the 259 droplets with mean
+radius above 200, together with the front speeds of the 24 cut bands of
+Sec.~\ref{sec:fronts}, gives
+\begin{equation}
+ s=7.42,\qquad q^*=0.045940,\qquad D=0.132,
+ \label{eq:fit}
+\end{equation}
+with $68\%$ bootstrap intervals over the runs of $[7.17,7.71]$,
+$[0.045939,0.045941]$, and $[0.126,0.139]$
+[Figs.~\ref{fig:law}(a) and \ref{fig:law}(b)]. The interval of $q^*$ is
+statistical and assumes a velocity linear in $q$ and a coefficient $D$
+independent of $q$ over the fitted range; it is not a replacement for
+the uncertainty of Eq.~\eqref{eq:qstar}. The scatter of the rates among
+equivalent droplets is $0.065$ in the units of Eq.~\eqref{eq:area},
+whatever the radius. The critical radius of the fit,
+\begin{equation}
+ R_c=\frac{D}{s\,(q^*-q)},
+ \label{eq:rc}
+\end{equation}
+is 298, 449, 910, and 1865 lattice spacings at $q=0.04588$, 0.04590,
+0.04592, and 0.04593, and diverges at $q^*$. These values lie inside,
+or within $2\%$ of, the intervals of seeded radius in which the fate
+of the majority changes, 250--350, 350--450, 700--900, and 1500--3000
+[Fig.~\ref{fig:law}(c)]. At these radii the droplets
+are marginal: the mean of the left-hand side of Eq.~\eqref{eq:area} is
+$-0.006(17)$ for the droplets seeded with radius 450 at $q=0.04590$ and
+$+0.019(24)$ for radius 900 at $q=0.04592$, against values between
+$-0.04$ and $-0.11$ for the smallest droplets at each of the four
+probabilities and between $+0.06$ and $+0.30$ for the largest. A second estimate, in which Eq.~\eqref{eq:curvature} is
+integrated from the first to the last radius of all 296 droplets seeded
+above radius 200, vanished ones included, gives $s=7.23$,
+$q^*=0.045938$, and $D=0.114$, and reproduces the survival or
+disappearance of 261 of them; its bootstrap interval for $D$,
+$[0.110,0.149]$, is wide because the fates near the critical radius are
+random.
+
+\textit{Active patches in an absorbing phase.} Above the reversal the
+roles are exchanged: the active phase is the one that invades across a
+flat front, and a patch of it obeys Eq.~\eqref{eq:curvature} with the
+sign of $v$ reversed, so that it should grow only above the radius
+$D/[s(q-q^*)]$. With the parameters of Eq.~\eqref{eq:fit}, which were
+obtained without these runs, that radius is 294 at $q=0.04600$, 439 at
+$q=0.04598$, and 868 at $q=0.04596$. At $q=0.04600$, 1 of 16 patches of
+radius 200 grows and 15 die out, 4 of 16 grow at radius 300, and 8 of 9
+at radius 450. At $q=0.04598$ none of 16 grows at radius 300, 8 of 16 at
+radius 450, and 7 of 9 at radius 650. At $q=0.04596$, 2 of 9 patches of
+radius 500 grow [squares in Fig.~\ref{fig:fates}(a)]. The mean rates
+agree with the prediction for five of the seven groups of patches
+(Supplemental Table~\ref{S-tab:active}); the two that differ, by 1.9
+and 2.8 standard errors, are small patches, of mean radius 255 at
+$q=0.04598$ and 286 at $q=0.04600$, which shrink faster than predicted,
+so that at $q=0.04600$ the critical radius lies somewhat above 294. Thus a small active patch dies above the
+reversal although the flat front favors the active phase, as a small
+absorbing droplet heals below the reversal although the flat front
+favors the absorbing phase.
+
+\textit{Active disks far above $q^*$.} The same law describes much
+smaller critical radii farther from the transition. For these we placed
+a disordered disk of radius $R$ in the dead state and ran 500--1000
+replicas per $(q,R)$ (Sec.~\ref{sec:methods}). The radius at which half
+of the replicas reach the boundary is $R_c=2.6$, 4.8, 7.9, 12.5, 21, and
+42 at $q/q^*=2.0$, 1.40, 1.20, 1.10, 1.05, and 1.02. Against the inverse
+velocity of a planar front at the same $q$, interpolated from an
+independent survey of strip fronts at the five probabilities up to
+$1.4\,q^*$, it is linear, $R_c\simeq D/v+\Delta R$ with $D=0.207$ (95\%
+bootstrap interval $[0.182,0.230]$) and an offset $\Delta R=1.4$
+consistent with the relaxation of the random initial disk
+[Fig.~\ref{fig:law}(c); Supplemental Sec.~\ref{S-sec:sdrops}]. A
+$2\times2$ block of live sites, the standard initial condition of
+spreading experiments, is far below $R_c$: it reaches the boundary with
+probability $0.042(3)$ at $q=1.4\,q^*$ and $0.003$ at $1.1\,q^*$,
+although the active phase is the stable one there. Critical radii from
+5 to about 2000 lattice spacings are thus inversely proportional to the
+front velocity. The coefficient is not the same in the two regimes, $0.207$
+against $0.132$. They differ in the preparation of the droplets, in the
+criterion for growth, and in the distance from $q^*$, and we have not
+determined which of these is responsible.
+
+Farther from the reversal, an active disk of radius 1000 in the dead
+phase and a dead hole of the same radius in the active phase exchange
+their growth directions between $q=0.0458221$ and 0.0460979 in all 32
+runs [Fig.~\ref{fig:flagship}(d); Supplemental
+Sec.~\ref{S-sec:sdrops}].
+
+\textit{Coexistence interval.} Out of equilibrium the front velocity can
+vanish at different points for different orientations, and large
+droplets of both phases then shrink in the interval between
+them~\cite{toom1980,bennett1985,wang2015,liu2018}. The droplets bound
+such an interval no better than the fronts do. Absorbing droplets of
+radius 3000 shrink at $q=0.04594$ and grow at $q=0.04593$; for the
+largest active patches near $q^*$, of radius 500 at $q=0.04596$, the
+curvature term alone accounts for the shrinking. An interval narrower
+than about $10^{-5}$ in $q$ is not excluded by either measurement.
+
+\input{sections/figure_fates}
+\input{sections/figure_law}

@@ -1,0 +1,43 @@
+{
+  "description": "Row subsets (p = 0.5) of existing reduced tables for fig_active_branch.py; no new simulations.",
+  "sources": [
+    {
+      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/bulk/runs.csv",
+      "sha256": "9c3caea6bc248b7fec4956dbcba41e2848ddc555df79adf3ee68deb2c2f56051",
+      "selection": "p == 0.5 and done"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/gpu/bulk_runs.csv",
+      "sha256": "02608fc906b412e6f8d458b7543d655d5c522ebfdcbcd99268e5e8efd4f06f55",
+      "selection": "p == 0.5 and done"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/drop_fronts/points.csv",
+      "sha256": "85a606c87b352294efc24a4276507a90bc31bcb908a338e40ad9bf43b05e14b6",
+      "selection": "p == 0.5, threshold 0.3, envelope estimator, t0 = 2000"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/campaign/firstorder/oz_late.json",
+      "sha256": "dafe344c99f5e6dff2f8202895f03ef8836341d86372014ada270f0c5bdafeb6",
+      "selection": "verbatim copy; used: chi and xi (mean and standard error over runs) of the stationary rows L = 8192: q = 0.04592, 0.04594, 0.04596, 0.04598, 0.04600; L = 16384: q = 0.04592, 0.04596"
+    }
+  ],
+  "local_data": [
+    {
+      "path": "figure_data/active_branch/bulk_runs_cpu.csv",
+      "sha256": "c84a3dc6f51d6180014e155db3dd21557d258881fad3331d3c5832773ae6ff9a"
+    },
+    {
+      "path": "figure_data/active_branch/bulk_runs_gpu.csv",
+      "sha256": "908b19736085f4c84c7bd30633b3061b8785320d384b550351ff597b15b97553"
+    },
+    {
+      "path": "figure_data/active_branch/front_points.csv",
+      "sha256": "e9fe972d37f8976c456bbf5b996c944733c04e5bfdb6262b479e75cb0b1a7705"
+    },
+    {
+      "path": "figure_data/active_branch/oz_late.json",
+      "sha256": "dafe344c99f5e6dff2f8202895f03ef8836341d86372014ada270f0c5bdafeb6"
+    }
+  ]
+}

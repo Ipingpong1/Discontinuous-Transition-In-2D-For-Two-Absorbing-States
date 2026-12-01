@@ -1,0 +1,77 @@
+\input{preamble}
+\externaldocument[S-]{supplement}
+\begin{document}
+\title{Discontinuous transition into two symmetric absorbing states in two dimensions}
+\author{\todo{Author names}}
+\affiliation{\todo{Affiliation}}
+\date{\today}
+\begin{abstract}
+A magnetization jump at a transition into two symmetric absorbing states
+does not by itself distinguish a discontinuous loss of activity from
+generalized voter criticality. We study a two-dimensional probabilistic
+cellular automaton with binary sites that combines the self-complementary
+Day \& Night rule, voter copying, and a local minority flip, and present
+numerical evidence that its active--absorbing transition under parallel
+updating is discontinuous. Planar fronts between the active phase and an
+absorbing phase reverse direction at flip probability $q^*=0.04594(2)$,
+at the same point within $10^{-5}$ for three orientations. There the
+active phase is stationary on up to $16384^2$ sites for $5\times10^6$
+steps, with interface density 0.287 and a correlation length of 51
+lattice spacings. Below $q^*$ an absorbing droplet cut into the active
+phase heals if its radius is below a critical value and grows if it is
+above; that value rises from about 300 lattice spacings at $q=0.04588$
+to about 2000 at $0.04593$, and at $q^*$ and above no droplet grows.
+Above $q^*$ patches of the active phase in an absorbing background
+behave in the mirrored way, with critical radii close to those of the
+same growth law without a further parameter. After a quench below $q^*$ the active
+phase decays through nucleation and growth of compact absorbing
+droplets, at a rate proportional to $\exp[-B/(q^*-q)]$, while its
+density between the droplets changes little. On small lattices the
+lifetime at $q^*$ contains a factor exponential in the linear size,
+which excludes the generalized-voter law. A wall between the two
+absorbing phases is wetted by an active layer. When each site is updated
+with probability $r<1$ per step the transition weakens: the correlation
+length at the reversal reaches about 300 lattice spacings at $r=1/4$,
+where the order of the transition is not decided by our data.
+\end{abstract}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{0pt}
+
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/methods}
+\input{sections/transition}
+\input{sections/droplets}
+\input{sections/nucleation}
+\input{sections/lifetimes}
+\input{sections/fluctuations}
+\input{sections/wetting}
+\input{sections/robustness}
+\input{sections/discussion}
+% References cited only in the Supplemental Material; APS asks that they
+% appear in the reference list of the article.
+\nocite{liggett1994,selke1983}
+
+\begin{acknowledgments}
+The large-lattice simulations were run on the Torch cluster at New York
+University.
+\todo{Funding acknowledgment.}
+\end{acknowledgments}
+
+\section*{Data availability}
+The data that support the findings of this article are openly
+available~\todo{repository DOI; cite the deposit in the reference list}.
+The deposit contains the CPU and CUDA source code, parameter and seed
+manifests, the trajectories, profiles and final configurations analyzed
+here, reduced tables, analysis and figure scripts, and a documented rebuild
+procedure with per-file checksums. For part of the parameter survey and for
+the wall-edge statistics, it holds reduced profiles and tables rather than
+the full configurations.
+
+\appendix*
+\input{sections/app_fronts}
+
+\clearpage
+\bibliography{refs}
+\end{document}

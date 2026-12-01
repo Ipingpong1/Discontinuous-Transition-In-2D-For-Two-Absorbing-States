@@ -1,0 +1,219 @@
+\section{Other rules, voter weights, and update synchrony}
+\label{sec:robust}
+
+Three further series test how far the behavior found at $p=1/2$ extends:
+a second rule, other voter weights, and updates that are only partially
+synchronous. They use shorter runs and smaller systems than
+Sec.~\ref{sec:flagship} and do not repeat its droplet, quench, and
+wetting measurements. Each locates the front reversal, measures the
+active phase next to it, and follows the decay below it. Each also
+quotes the point $q_s$ at which a straight line through $1/\chi_L$,
+fitted to probabilities that extend about $10\%$ above the reversal,
+reaches zero. At $p=1/2$ this estimator places the extrapolated
+divergence up to four times farther from the reversal than fits
+restricted to the neighborhood of $q^*$ (Sec.~\ref{sec:pretrans}), and
+the same must be assumed here. The
+evidence of this section is therefore that of Secs.~\ref{sec:fronts}
+and \ref{sec:bulk} and of the smaller lattices of
+Sec.~\ref{sec:decay}, not that of the droplets.
+
+\subsection{A second rule}
+\label{sec:eta}
+
+To check that the behavior does not depend on the voter admixture or on
+the particular minority-flip term, we studied the rule
+\begin{equation}
+w(j) = \alpha R(j) + \eta\,[\,j\in\{1,2,4,5\}\,],
+\label{eq:eta}
+\end{equation}
+in which every flip that D\&N forbids, except at $j = 0$, happens with a
+small probability $\eta$. For $0<\alpha,\eta\le1$ the lemma of
+Sec.~\ref{sec:lemma} gives exactly two absorbing states. We repeated at
+$\alpha=1/2$ the three measurements of Fig.~\ref{fig:active}
+(Fig.~\ref{fig:eta}).
+
+Strip fronts ($L_x = 2048$, $L_y = 4096$, four runs per $\eta$,
+$5\times10^5$ steps) retreat for $\eta\le0.01280$ and advance for
+$\eta\ge0.01290$, with a velocity consistent with zero at
+$\eta=0.01286$. The velocity fitted over $1$--$5\times10^5$ steps
+vanishes at $\eta=0.012846(6)$, and the zeros for the two halves of that
+window are 0.012842 and 0.012859, so that
+\begin{equation}
+ \eta^*=0.01285(1).
+\end{equation}
+Bulk runs from random initial conditions ($L=1024$, eight runs per
+$\eta$, $10^6$ steps) remain active at every $\eta\ge0.01286$, with
+$\rho=0.223(1)$ at $\eta=0.01286$ and $0.230(1)$ at 0.01290. Four runs
+at $L=2048$ followed for $2\times10^6$ steps give the same densities,
+$0.2227(7)$ and $0.2317(3)$, and the same magnetic second moments,
+$\chi_L=3.7(5)\times10^3$ and $2.4(5)\times10^3$, against
+$3.5(9)\times10^3$ and $2.3(3)\times10^3$ at $L=1024$. At
+$\eta=0.01290$ the density is stationary; its change between the last
+two quarters of these runs is $-0.1(4)\times10^{-3}$. At $\eta=0.01286$,
+which lies within the uncertainty of $\eta^*$, it decreases slowly, by
+about $2\%$ between $10^5$ and $2\times10^6$ steps. At $\eta=0.01270$
+and 0.01276 all eight $L=1024$ runs decay, with mean half-density times
+of $1.7(1)\times10^5$ and $3.6(5)\times10^5$ steps, and at
+$\eta=0.01282$ two of eight decay within $10^6$ steps. Eight runs at
+$L=2048$ give the same times at the two lower values,
+$1.7(1)\times10^5$ and $3.8(2)\times10^5$ steps. Their relative standard
+deviation is smaller, $0.16$ and $0.11$ against $0.20$ and $0.37$, and
+so is $|m|$ at half density, $0.13(2)$ and $0.18(4)$ against $0.32(4)$
+and $0.36(4)$. As for Eq.~\eqref{eq:rule} (Sec.~\ref{sec:decay}), the
+lifetime below the reversal does not depend on the lattice size.
+
+The magnetic second moment of the eleven active points grows from
+$\chi_L=119$ at $\eta=0.0145$ to $3.5\times10^3$ at $\eta=0.01286$, and
+its inverse is linear in $\eta$ over the whole range
+[Fig.~\ref{fig:eta}(c); $\chi^2=8.0$ for nine degrees of freedom]. It
+extrapolates to zero at
+\begin{equation}
+ \eta_s=0.01280(1),
+\end{equation}
+where the uncertainty covers the fit range and a free exponent (which
+gives $\gamma=1.02$). The extrapolated divergence thus lies
+$0.3$--$0.4\%$ below the front reversal. This one-parameter rule shows
+the same sequence as Eq.~\eqref{eq:rule}: growth of the fluctuations of
+the active phase, front reversal at a finite density before their
+extrapolated divergence, and a delayed decay below.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_eta_rule}
+\caption{The rule of Eq.~\eqref{eq:eta} at $\alpha = 1/2$. The gray band
+is the front-reversal point $\eta^*=0.01285(1)$ and the dashed line the
+extrapolated divergence $\eta_s$ of the susceptibility.
+(a) Strip-front velocity fitted over $1$--$5\times10^5$ steps
+($L_x=2048$, $L_y=4096$, four runs per point). Open symbols: not all four
+runs keep two separated fronts throughout the window, because the strip
+interior decays (left) or the band grows beyond the fit range (right).
+(b) Late-window interface density from random initial conditions
+($L=1024$, eight runs, $t\ge5\times10^5$). Filled symbols: all runs
+active; open symbols: all runs decayed (plotted at zero) or, at
+$\eta=0.01282$, six of eight still active.
+(c) Inverse magnetic second moment of the active points with the fit
+$\chi_L=A/(\eta-\eta_s)$, $A=0.203$; the inset enlarges the neighborhood
+of $\eta^*$. Open squares, displaced to the right for clarity and not
+used in the fit: $L=2048$, four runs, second half of $2\times10^6$
+steps.}
+\label{fig:eta}
+\end{figure*}
+
+\subsection{Voter weight $p=0.9$}
+\label{sec:p09}
+
+At voter weight $p=0.9$ and $\alpha=1/2$, where the threshold is about a
+quarter of its value at $p=1/2$, we repeated the three measurements of
+Fig.~\ref{fig:active} (Fig.~\ref{fig:p09}). Strip fronts ($L_x=2048$,
+$L_y=4096$, four runs at each of four probabilities, $10^6$ steps)
+retreat at $q=0.01200$ and advance at $q=0.01204$ in both halves of the
+window $2.5\times10^5$--$10^6$. The velocity fitted over that window
+vanishes at $q=0.012024(5)$, and we take
+\begin{equation}
+ q^*(0.9)=0.01202(2),
+\end{equation}
+which covers the interval between the two probabilities. This is $0.7\%$
+above the value of the survey of Sec.~\ref{sec:line}
+(Supplemental Table~\ref{S-tab:line}), which came from strips followed
+for $10^5$ steps. Bulk runs from random initial
+conditions ($L=1024$, eight runs per probability, $10^6$ steps) remain
+active at every $q\ge0.01200$. At $q=0.01204$, which is $0.2\%$ above the
+reversal, the second half of the runs gives $\rho=0.278(1)$ and
+$\chi_L=4.1(6)\times10^3$. The inverse of $\chi_L$ at the eight
+probabilities above the reversal, which extend to $11\%$ above it, is
+linear in $q$ [Fig.~\ref{fig:p09}(c); $\chi^2=3.0$ for six degrees of
+freedom], with $A=0.53$ and an extrapolated divergence at
+\begin{equation}
+ q_s(0.9)=0.01190(1),
+\end{equation}
+where the uncertainty covers the choice of fitted points. A fit with a
+free exponent gives $\gamma=0.87(7)$ and a divergence at $0.01195(3)$.
+The extrapolated divergence thus lies $1.0(2)\%$ below the reversal for
+the straight line and $0.6(3)\%$ for the free exponent.
+
+Four runs at $L=2048$ followed for $2\times10^6$ steps agree with these
+values. At $q=0.01204$ and 0.01208 they give $\rho=0.2774(7)$ and
+$0.2821(3)$, against $0.278(1)$ and $0.2815(4)$ at $L=1024$, and
+$\chi_L=3.9(5)\times10^3$ and $2.4(2)\times10^3$, against
+$4.1(6)\times10^3$ and $2.9(3)\times10^3$. Adding the three $L=2048$
+points of Fig.~\ref{fig:p09}(c) to the straight-line fit leaves
+$q_s(0.9)=0.01190(1)$ ($\chi^2=9.9$ for nine degrees of freedom). A line
+through those three points alone, which lie within $0.5\%$ of the
+reversal, extrapolates to $0.01194(1)$, inside the range of the
+free-exponent fit.
+
+Below $q^*(0.9)$ the active phase is long-lived, as in
+Sec.~\ref{sec:decay}. At $q=0.01200$ all eight runs remain active for
+$10^6$ steps, with $\rho=0.267(2)$ and $\chi_L=1.0(3)\times10^4$; at
+$L=2048$ all four runs remain active for $2\times10^6$ steps, with
+$\rho=0.2731(3)$, $\chi_L=5.7(6)\times10^3$ and no resolved drift of
+the density. At
+$q=0.01196$ two of the eight $L=1024$ runs decay. At $q=0.01192$, which is $0.8\%$
+below the reversal, all eight hold a density of $0.25$--$0.27$ for
+$1.6$--$6.9\times10^5$ steps and then decay, with $|m|=0.56(1)$ at half
+density. Eight runs at $L=2048$ and the same probability decay after
+$2.8$--$6.2\times10^5$ steps. Their mean half-density time is
+$4.0(4)\times10^5$ steps, against $4.0(7)\times10^5$ at $L=1024$; its
+relative standard deviation falls from 0.46 to 0.27, and $|m|$ at half
+density to $0.28(8)$. The lifetime is thus independent of the lattice
+size, as when many droplets nucleate together (Sec.~\ref{sec:decay}). The
+sequence found at $p=1/2$ is therefore also present at
+$p=0.9$, with a separation of the two points that, by the same
+estimator, is at least as large.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_p09}
+\caption{Voter weight $p=0.9$ at $\alpha=1/2$, parallel update. The
+gray band is the front-reversal point $q^*(0.9)=0.01202(2)$ and the dashed
+line the extrapolated divergence $q_s(0.9)$ of the susceptibility.
+(a) Strip-front velocity in the two halves of the window
+$2.5\times10^5$--$10^6$ steps ($L_x=2048$, $L_y=4096$, four runs per
+point). In the second half only the two central probabilities keep two
+separated fronts in all four runs; their symbols are displaced to the
+right for clarity.
+(b) Late-window interface density from random initial conditions
+($L=1024$, eight runs, $t\ge5\times10^5$). Filled symbols: all runs
+active; open symbols: all runs decayed (plotted at zero) or, at
+$q=0.01196$, six of eight still active.
+(c) Inverse magnetic second moment of the active points with the fit
+$\chi_L=A/(q-q_s)$, $A=0.53$, to the filled symbols; the open circle,
+at $q=0.01200$ below the reversal, is not used in the fit. The inset
+enlarges the neighborhood of $q^*(0.9)$. Open squares, displaced to the
+right for clarity and not used in the fit: $L=2048$, four runs, second
+half of $2\times10^6$ steps.}
+\label{fig:p09}
+\end{figure*}
+
+\input{sections/figure_phase}
+
+\subsection{Other voter weights}
+\label{sec:line}
+
+Strip fronts at other values of $p$ give the threshold
+line of Fig.~\ref{fig:phase}(a) (Supplemental Table~\ref{S-tab:line}).
+These strips were followed for $10^5$ steps. Zeros from such short
+windows lie slightly below the reversal located with longer runs, by
+$0.7\%$ at $p=0.9$ (Sec.~\ref{sec:p09}), because the band edge moves
+outward while the fronts roughen
+(Supplemental Sec.~\ref{S-sec:slazywindow}).
+Starting from the exceptional $p=0$ reference, where additional frozen
+states exist, it reaches a maximum near $p=0.25$--0.5 and decreases
+toward the voter point $(p,q)=(1,0)$, approximately as
+$q^*\simeq0.25\,\alpha(1-p)$ for $p\ge0.9$; strip fronts at
+$\alpha=1/4$, $1/2$ and 1 give $q^*\propto\alpha^{\beta}$ with
+$\beta=1.00\pm0.02$ at $p=0.98$ and 0.99. The strip velocities change
+sign at every $p$ examined, at three front orientations for $p=0.1$ and
+0.9 (Fig.~\ref{fig:orient}), and just above the threshold
+the bulk holds an interface density $\rho=0.23$--0.32 over the
+observation windows [Fig.~\ref{fig:phase}(b)]. These are finite-window
+densities, not extrapolated jumps.
+
+Near the voter point the observation windows are too short. At $p=0.995$ an
+apparent plateau at the estimated threshold decays when the runs are
+extended to $2\times10^7$ steps
+(Supplemental Sec.~\ref{S-sec:svoter}). The $p\ge0.99$ points of
+Fig.~\ref{fig:phase} are therefore estimates of the invasion scale only,
+and the order of the transition near the voter point is not established
+here. That regime, and a perturbative account of the threshold around
+the voter model~\cite{cox2013,cox2025}, are left to a separate study.
+
+\input{sections/synchrony}

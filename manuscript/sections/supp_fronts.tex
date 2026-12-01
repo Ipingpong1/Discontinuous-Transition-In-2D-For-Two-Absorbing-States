@@ -1,0 +1,99 @@
+\section{Large droplets}
+\label{sec:sdrops}
+
+A test complementary to the planar fronts of the main paper places a large droplet of each phase in the other~\cite{wang2015}.
+The signs on either side test opposing invasion; shrinkage of both finite
+droplets could also be caused by ordinary curvature near a single isotropic zero. Figure~\ref{fig:drop2} shows, at
+$p = 1/2$ and $L = 4096$, an active disk of radius 1000 in the dead state and a dead hole of the same
+radius in the active state, at $q=0.0456842$, 0.0458221, 0.0460979,
+and 0.0462358. At every sampled $q$ one of the two grows
+while the other shrinks: above $\qs$ the active disk grows and the hole closes, below $\qs$ the
+disk shrinks and the hole opens, with rates compared to a planar-front velocity corrected for
+curvature, $\ds R/\ds t = \pm v - D/R$ (Sec.~\ref{M-sec:drops}). The radius estimator and its spatial trimming are specified in
+Sec.~\ref{app:numerics}. We compare the integrated growth law
+and alternative radius estimators using the same trajectories.
+\input{sections/droplet_sensitivity}
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_drop2}
+\caption{Complementary droplets at $p=\alpha=1/2$, $L=4096$.
+An active disk (a) and an absorbing hole (b) both start with radius 1000.
+Thin solid curves show four individual runs per probability and thick
+solid curves show their mean equivalent radius. The primary area estimator
+uses the trimmed, nonnegative row chords defined in the numerical methods.
+Dashed curves integrate $dR/dt=v-D/R$ for disks and $dR/dt=-v-D/R$ for
+holes, with $D=0.20$, starting at the measured mean radius at
+$t=2\times10^4$. The signed planar velocity $v$ is interpolated at the
+actual $q$ from the broad axial-front survey, analyzed with the
+outer-envelope tracker.
+(c) Mean radius slopes fitted over $2\times10^4\le t\le2\times10^5$.
+Filled markers use the primary trimmed and rectified area, open markers
+the full signed area; their small horizontal offsets separate estimators
+at the same $q$. Bars are one standard error across four runs.
+All individual runs retain the displayed growth or shrinkage sign under
+both area definitions.}
+\label{fig:drop2}
+\end{figure*}
+
+\subsection{Critical radius of active disks far above $q^*$}
+\label{sec:sdisks}
+
+Above $\qs$, where the active phase invades the absorbing phase, a small
+active region nevertheless usually disappears. Its initial size controls
+the probability of macroscopic growth.
+We placed a disordered disk of radius $R$
+(sites alive with probability $1/2$) in the dead state and ran 500--1000 independent replicas per
+$(q,R)$ until extinction, escape through the box boundary, or a fixed time horizon
+(Fig.~\ref{fig:drop}). We define $P_{\rm grow}$ as the probability of
+reaching the boundary before extinction and before the horizon, and the
+critical radius $R_c$ by $P_{\rm grow}(R_c)=1/2$ for the
+stated box, horizon and initial preparation. Every replica of the
+disordered-disk ensembles ends in extinction or escape. The growth probability rises
+from 0 to 1 over a factor of about 3 in $R$, and $R_c$ grows as
+$q\to\qs$: $R_c = 2.6$, 4.8, 7.9, 12.5, 21, and 42 at $q/\qs = 2.0$, 1.40,
+1.20, 1.10, 1.05, and 1.02. Plotted against the inverse planar-front velocity at the same $q$,
+for the five probabilities up to $1.4\,\qs$ covered by the strip-front survey
+(measured at $q=0.046818$ and interpolated in $q$ at the other four),
+$R_c$ is linear [Fig.~\ref{fig:drop}(b)], $R_c\simeq D/v + \Delta R$ with $D = 0.207$ and an offset
+$\Delta R = 1.4$ sites, consistent with relaxation of the random initial disk; equivalently,
+$R_c v = 0.21$--$0.26$ over a factor of 11 in $v$. This is the behavior of
+the growth law of Eq.~(\ref{M-eq:curvature}), with the sign of $v$
+reversed for an active region,
+in which curvature slows a convex active region and $D/v$ is the radius
+at which the two terms balance. Here $D$ is an effective curvature
+coefficient obtained from the fit. Resampling the binomial droplet
+outcomes together with the independent front runs gives a 95\% bootstrap
+interval $D\in[0.182,0.230]$; changing the front threshold and the start
+of the velocity fit gives $D=0.199$--$0.212$. With a velocity linear in
+$q-\qs$, this law predicts $R_c\propto1/(q-\qs)$ near the
+transition, which is tested in Sec.~\ref{M-sec:drops}.
+
+A $2\times2$ block of live sites, the standard initial
+condition of spreading experiments, is far below $R_c$: it reaches the boundary with probability
+$0.042\pm0.003$ at $q = 1.4\,\qs$ and $0.20\pm0.01$ at $2\,\qs$, and with probability $0.011$ at
+$1.2\,\qs$ and $0.003$ at $1.1\,\qs$ (4000 replicas each), although the active phase is the stable
+one there; the $R = 0.75$ disks of Fig.~\ref{fig:drop}(a), $2\times2$ blocks in which each site is
+alive with probability $1/2$, reach it with probability $0.014$ and $0.061$ at
+$1.4\,\qs$ and $2\,\qs$.
+
+The measurement covers $R_c\le42$ and depends on the initial preparation and the
+finite box.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_drop}
+\caption{Critical droplets at $p = 1/2$. (a) Probability $P_{\rm grow}$ that a disordered disk of radius $R$
+in the dead state reaches the lattice boundary before extinction and before
+the time horizon, for $q/\qs$ from 1.02 to 2
+(500--1000 replicas per point; at $R = 0.75$, a
+$2\times2$ block with each site alive with probability $1/2$, 4000 replicas). Stars: the full
+$2\times2$ block of live sites (4000 replicas). The legend gives the
+ratios of the simulated probabilities to $\qs=0.04594$. (b) Radius $R_c$ at
+which $P_{\rm grow}=1/2$ against the inverse velocity of a planar front at the same $q$; labels
+give $q/\qs$. The $q/\qs=2$ curve of (a) lies beyond the range of the
+front measurements and is omitted. The line is $R_c=D/v+\Delta R$. Disk protocols use
+$L=512$--1024 and horizons $2\times10^4$--$3\times10^5$ depending on $q$;
+the $2\times2$ block protocols use $L=1024$, $T=3\times10^4$.
+Bars in (a) are 95\% binomial intervals; vertical bars in (b) are
+bootstrap intervals for the interpolated $R_c$.}
+\label{fig:drop}
+\end{figure*}
+

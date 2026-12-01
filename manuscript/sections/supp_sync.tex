@@ -1,0 +1,321 @@
+\section{Update probability $r<1$}
+\label{sec:slazy}
+
+This section gives the protocols and the individual results behind
+Sec.~\ref{M-sec:lazy} and Table~\ref{M-tab:lazy} of the main paper.
+Table~\ref{tab:slazy} includes the survey with shorter runs.
+
+\subsection{Protocol}
+\label{sec:slazyprotocol}
+
+At $r=3/4$, $1/2$, and $1/4$ both measurements use runs of physical time
+$rt=7.5\times10^5$. Strip fronts ($L_x=2048$, $L_y=4096$; four runs at
+each of four to seven probabilities, and eight or sixteen at the three
+or four probabilities closest to the reversal at $r=1/2$ and $1/4$) give
+the velocity fitted over
+$rt=1.9$--$7.5\times10^5$. Its zero is $q^*(r)$, with an uncertainty
+that covers the bootstrap error over runs, half the difference between
+the zeros of the two halves of the window, and the definition of the
+band edge (Sec.~\ref{sec:slazywindow}). Bulk runs from random
+initial conditions ($L=1024$; eight runs at each of fourteen or fifteen
+probabilities, and sixteen or twenty-four at the eight probabilities
+closest above the reversal at $r=1/2$ and $1/4$) give $\rho$ and
+$\chi_L$ averaged
+over the second half of the runs. A straight-line fit of $1/\chi_L$ to
+the points with $q>q^*(r)$, which extend to about $10\%$ above the
+reversal, gives the amplitude $A(r)$ and the extrapolated divergence
+$q_s(r)$ of Eq.~(\ref{M-eq:curieweiss}); the uncertainty of $q_s$ covers
+the choice of fitted points and of the averaging window.
+
+A survey with shorter runs covers $r=1$, 0.9, 3/4, 0.6, 1/2, 1/4, 1/8,
+and 1/16. Its strip fronts (the same lattice for $r\ge1/4$ and
+$1024\times2048$ for $r\le1/8$; four runs at each of five or six
+probabilities, three to seven at $r=1/2$) are followed to
+$rt=5\times10^4$, and the velocity is fitted over $rt=2$--$5\times10^4$.
+We use the survey only for the position of the reversal.
+
+\subsection{Front reversal and fit window}
+\label{sec:slazywindow}
+
+The zero of the front velocity depends on the time window of the fit
+[Fig.~\ref{fig:lazy}(a)]. In the long runs at $r=1/2$ it is $0.04127(3)$
+for $rt=0.5$--$0.9\times10^5$, $0.04134(2)$ for
+$rt=0.9$--$1.9\times10^5$, and between $0.04136$ and $0.04139$ in the
+three later windows. Over the window of the survey it is $0.04128(3)$,
+$0.24\%$ below the value from the long runs, and at $r=1$ it is
+$0.04588(2)$, $0.13\%$ below the value of Sec.~\ref{M-sec:flagship}.
+
+This dependence comes from the roughening of the fronts. The band edge
+is the outermost row at which the interface density, averaged along the
+front, exceeds 0.3 of its value in the interior of the band (Appendix of the main paper).
+The profile of this density across a front broadens with time: at
+$r=1/2$ and $q=0.04140$ the distance between the rows at 0.15 and 0.7 of
+the interior value grows from 35 sites at $rt=2\times10^3$ to 170 at
+$rt=5\times10^4$ and 250 at $rt=2\times10^5$. An edge defined below half
+of the interior density therefore moves outward with respect to the mean
+position of the front, which adds a positive transient to the velocity
+and lowers its zero. With the edge at half of the interior density the
+zero at $r=1/2$ is $0.04135(2)$ in the earliest window of
+Fig.~\ref{fig:lazy}(a) and between $0.04137$ and $0.04139$ in all later
+ones, and with the edge at 0.7 the early zeros lie above the late ones.
+Over $rt=1.9$--$7.5\times10^5$ the transient is small: edges at 0.15,
+0.3, 0.5, and 0.7 of the interior density give $0.04137$, $0.04138$,
+$0.04139$, and $0.04140$ at $r=1/2$ and $0.04349$, $0.04349$, $0.04350$,
+and $0.04351$ at $r=3/4$, within the uncertainties of
+Table~\ref{tab:slazy}.
+
+For the survey we therefore place the band edge at half of the interior
+density. The uncertainty covers the two halves of the window and half
+the difference between the zeros for edges at 0.3 and 0.7. The survey
+values of Table~\ref{tab:slazy} agree with those of the long runs where
+both exist. The reversal point decreases smoothly with $r$, from
+$0.0459$ at $r=1$ to $0.0388$ at $r=1/16$, and converges for small $r$:
+the survey gives $0.03883(15)$ at $r=1/8$ and $0.03876(26)$ at $r=1/16$.
+The survey also included bulk runs to $rt=2\times10^5$ ($L=1024$, eight
+runs at each of eight to ten probabilities). Their extrapolated
+divergences differ from those of the long runs by up to $0.25\%$, which
+is the size of the separation, and we do not use them.
+
+\begin{table}
+\caption{Front reversal $q^*$, extrapolated divergence $q_s$ and
+amplitude $A$ of $\chi_L=A/(q-q_s)$, and their relative separation in
+percent, for
+update probability $r$ at $p=\alpha=1/2$. The second column is the
+survey: the zero of the front velocity fitted over
+$rt=2$--$5\times10^4$ with the band edge at half of the interior
+density (Sec.~\ref{sec:slazywindow}). The other columns come from the
+runs of Sec.~\ref{M-sec:flagship} for $r=1$ and from runs of physical time
+$7.5\times10^5$ for $r<1$. Parentheses give the spread over time windows
+and band edges ($q^*$) and over the choice of fitted points and
+averaging windows ($q_s$).}
+\label{tab:slazy}
+\begin{ruledtabular}
+\begin{tabular}{llllll}
+$r$ & Survey & $q^*$ & $q_s$ & $A$ & $1-q_s/q^*$ \\
+\hline
+1 & 0.04595(6) & 0.04594(2) & 0.0457 & 0.29 & 0.5(1) \\
+0.9 & 0.04488(7) & & & & \\
+3/4 & 0.04355(7) & 0.04349(2) & 0.04334(2) & 0.54 & 0.34(6) \\
+0.6 & 0.04219(10) & & & & \\
+1/2 & 0.04139(7) & 0.04138(1) & 0.04131(1) & 0.89 & 0.16(4) \\
+1/4 & 0.03966(13) & 0.039713(5) & 0.039697(8) & 1.32 & 0.04(2) \\
+1/8 & 0.03883(15) & & & & \\
+1/16 & 0.03876(26) & & & & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Long runs}
+\label{sec:slazylong}
+
+\textit{Update probability $3/4$.} The fronts retreat at $q=0.04346$ and
+advance at $q=0.04354$. The zero of the velocity is $0.043491(6)$ over
+the whole window and $0.04346$ and $0.04349$ in its two halves, so that
+$q^*(3/4)=0.04349(2)$. All eight bulk runs remain active at every
+$q\ge0.04346$. The inverse of $\chi_L$ at the twelve probabilities above
+the reversal is linear in $q$ ($\chi^2=15.8$ for ten degrees of
+freedom), with $A=0.54$ and $q_s(3/4)=0.04334(2)$; a free exponent gives
+$\gamma=0.92(4)$ and a divergence at $0.04340(3)$. The separation is
+$0.34(6)\%$ for the straight line and $0.22(8)\%$ for the free exponent:
+it is resolved from zero and smaller than at $r=1$. At $q=0.04354$,
+which is $0.11\%$ above the reversal, the active phase is stationary
+with $\rho=0.2425(6)$ and $\chi_L=3.0(3)\times10^3$. Runs to
+$rt=5\times10^5$ at $q=0.04362$ give the same density and fluctuations
+at two sizes, $\rho=0.2481(3)$ and $\chi_L=2.2(5)\times10^3$ for four
+runs at $L=2048$ against $0.2479(3)$ and $1.8(2)\times10^3$ for eight
+runs at $L=1024$.
+
+Below the reversal the active phase is long-lived, as at $r=1$. At
+$q=0.04346$ all eight runs remain active to $rt=7.5\times10^5$, six of
+them with a density of $0.23$--$0.24$ in the last quarter of the run. At
+$q=0.04338$, which is $0.25\%$ below the reversal, the density decreases
+gradually in seven of the eight runs. Four of them reach half of their
+initial density, at $rt=5.6$--$6.6\times10^5$ and with
+$|m|=0.54$--$0.58$: a single absorbing domain grows across the lattice,
+at the small front velocity available this close to the reversal (about
+$8\times10^{-4}$ sites per step from the fitted slope).
+
+\textit{Update probability $1/2$.} The fronts retreat at $q=0.04128$ and
+advance at $q=0.04144$. At the two probabilities between them, with
+eight runs each, the velocity is $-0.8(5)\times10^{-4}$ sites per step
+at $q=0.04136$ and $+0.9(4)\times10^{-4}$ at $q=0.04140$. The zero is
+$0.041379(6)$ over the whole window and $0.04136$ and $0.04139$ in its
+two halves, so that $q^*(1/2)=0.04138(1)$.
+All bulk runs remain active at every $q\ge0.04144$. The inverse of
+$\chi_L$ at the twelve probabilities above the reversal is linear in $q$
+($\chi^2=6.2$ for ten degrees of freedom), with $A=0.89$ and
+$q_s(1/2)=0.04131(1)$; a free exponent gives $\gamma=1.06(4)$ and a
+divergence at $0.04128(3)$. The separation is $0.16(4)\%$ for the
+straight line and $0.24(6)\%$ for the free exponent: it is smaller than
+at $r=3/4$ in the straight-line fit and still resolved from zero. At
+$q=0.04144$, which is $0.15\%$ above the reversal, the active phase is
+stationary with $\rho=0.2078(6)$ and $\chi_L=6.7(8)\times10^3$ over
+twenty-four runs. Four runs at $L=2048$ and the same physical time give
+$\rho=0.2068(6)$ and $\chi_L=8(2)\times10^3$ there, and
+$\rho=0.2140(4)$ and $\chi_L=5.4(4)\times10^3$ at $q=0.04152$, against
+$0.2143(4)$ and $4.5(3)\times10^3$ at $L=1024$.
+
+Below the reversal the behavior is that found at $r=3/4$. At
+$q=0.04136$ seven of eight runs at $L=1024$ and all four at $L=2048$
+remain active to $rt=7.5\times10^5$, with
+$\chi_L\approx1$--$2\times10^4$. At $q=0.04128$ and $0.04120$, which are
+$0.24\%$ and $0.43\%$ below the reversal, every run holds a density of
+about $0.19$ for a time that varies from run to run and then decays: the
+half-density times range from $rt=1.0\times10^5$ to $7.3\times10^5$, and
+in eleven of the sixteen runs $|m|$ exceeds $0.4$ at that time. Runs to
+$rt=5\times10^5$ at $q=0.04134$ show the same slow decay: the density at
+$L=2048$ decreases from $0.207(2)$ over $rt=2$--$5\times10^4$ to
+$0.183(5)$ over $rt=3.5$--$5\times10^5$.
+
+\textit{Update probability $1/4$.} The mean front velocity changes
+sign between $q=0.03970$ and $0.03972$: it is
+$-0.8(3)\times10^{-4}$ sites per step at $q=0.03968$ (sixteen runs),
+$-0.5(3)\times10^{-4}$ at $q=0.03970$, $+0.3(2)\times10^{-4}$ at
+$q=0.03972$, and $+1.0(2)\times10^{-4}$ at $q=0.03976$ (eight runs
+each). The zero is $0.039713(5)$ over the whole window and $0.039705$
+and $0.039714$ in its two halves, so that $q^*(1/4)=0.039713(5)$; band
+edges at 0.15, 0.5, and 0.7 of the interior density give $0.039721$,
+$0.039719$, and $0.039714$. All
+bulk runs remain active at every
+$q\ge0.03976$. The inverse of $\chi_L$ at the twelve probabilities above
+the reversal is linear in $q$ ($\chi^2=7.5$ for ten degrees of freedom),
+with $A=1.32$ and $q_s(1/4)=0.039697(8)$; a free exponent gives
+$\gamma=1.06(3)$ and a divergence at $0.03967(2)$. The separation is
+$0.04(2)\%$ for the straight line, less than two standard errors from
+zero, and $0.10(5)\%$ for the free exponent. At $q=0.03976$,
+which is $0.12\%$ above
+the reversal, the active phase is stationary with $\rho=0.179(1)$ and
+$\chi_L=2.0(3)\times10^4$ over twenty-four runs. Four runs at $L=2048$
+and the same physical time give $\rho=0.179(2)$ and
+$\chi_L=2.7(1.4)\times10^4$ there, and $\rho=0.188(1)$ and
+$\chi_L=1.1(2)\times10^4$ at $q=0.03984$, against $0.1877(6)$ and
+$0.9(1)\times10^4$ at $L=1024$.
+
+Below the reversal the behavior is again that found at larger $r$. At
+$q=0.03968$, which is $0.08\%$ below the reversal, seven of eight runs
+at $L=1024$ and all four at $L=2048$ remain active to
+$rt=7.5\times10^5$, with a density that still decreases at the end of
+the runs [$0.153(7)$ at $L=2048$ over their second half]. At $q=0.03960$
+and $0.03952$, which are $0.28\%$ and $0.49\%$ below the reversal,
+fifteen of the sixteen runs decay, with half-density times from
+$rt=1.4\times10^5$ to $6.1\times10^5$.
+
+
+\textit{Other update probabilities.} At $r=0.9$ and $0.6$ we have only
+the survey and runs to $rt=5\times10^5$ at two probabilities each (eight
+at $L=1024$ and four at $L=2048$). At $r=0.9$ and $q=0.04495$, $0.16\%$
+above the survey value of the reversal, the density does not change over
+the last decade of time and agrees at the two sizes, $\rho=0.2677(4)$ at
+$L=2048$ and $0.266(1)$ at $L=1024$, as does $\chi_L$,
+$2.3(3)\times10^3$ and $2.3(4)\times10^3$. At $r=0.6$ and $q=0.04218$,
+which is the survey value of the reversal within its uncertainty,
+$\chi_L$ is $9(2)\times10^3$ at $L=1024$ and $7(4)\times10^3$ at
+$L=2048$, and the density decreases by $3\%$ over the last decade. At
+$q=0.04197$, $0.5\%$ below, all eight runs decay, with half-density
+times $rt=1.4$--$3.5\times10^5$.
+
+\subsection{Large lattices at $r=1/4$}
+\label{sec:slazylarge}
+
+At $r=1/4$ the separation is at the limit of what the runs above
+resolve. We therefore followed the bulk at this update probability on
+lattices of $L=4096$, 8192, and 16384 to $rt=3\times10^6$, four times
+longer than above, with four runs at each of ten probabilities from
+$q=0.03960$ to $0.03992$ at the first two sizes and at $q=0.03968$,
+$0.03972$, and $0.03976$ at the largest (Table~\ref{tab:large}).
+Configurations stored every $10^5$ units of physical time give the
+structure factor $S(k)$ of the magnetization. A fit of the
+Ornstein--Zernike form $S(k)=\chi/(1+\xi^2k^2)$ for $k\xi<1$ to its
+average over $rt\ge1.5\times10^6$ gives the susceptibility $\chi$, which
+is $\chi_L$ in the limit of a large lattice, and the second-moment
+correlation length $\xi$ (Sec.~\ref{sec:protocols}).
+
+At $q=0.03972$, which is $0.02\%$ above the reversal ($0.00\%$ to
+$0.02\%$ for the other band edges), the active phase is stationary. At $L=8192$ its density is $0.1702(4)$, $0.170(1)$, and
+$0.170(1)$ in three successive windows of $7.5\times10^5$ time units
+that end at $rt=3\times10^6$, and over the second half of the runs it is
+$0.1705(15)$, $0.170(1)$, and $0.1704(5)$ at the three sizes, with
+$\xi=260(20)$, $320(40)$, and $350(60)$ lattice spacings and
+$\chi=4.3(6)\times10^4$, $5.8(1.1)\times10^4$, and
+$5.6(9)\times10^4$. None of these depends on the size within the
+errors, and the smallest lattice is more than ten correlation lengths
+wide. At
+$q=0.03970$, $0.03\%$ below the reversal, the density decreases
+throughout the runs at both sizes at which it was followed, at $L=8192$
+from $0.166(1)$ over $rt=3$--$7.5\times10^5$ to $0.146(6)$ over the last
+quarter, and for $q\le0.03968$ it decays at all sizes, with half-density times of
+$rt=2.0$--$2.5\times10^6$ at $q=0.03968$ and $4.6$--$5.5\times10^5$ at
+$q=0.03960$ for $L=8192$. The long-time state of the bulk thus
+changes between $q=0.03970$ and $0.03972$. This brackets the transition
+independently of the fronts and agrees with $q^*(1/4)=0.039713(5)$.
+
+At the six probabilities from $q=0.03972$ to $0.03992$, at which the
+active phase is stationary, $1/\chi$ and $1/\xi^2$ at $L=8192$ are
+linear in $q$ ($\chi^2=2.1$ and $2.5$ for four degrees of freedom). They extrapolate to
+zero at $0.039696(4)$ and $0.039708(4)$, where the uncertainties cover
+the range of $k$ used in the fits of $S(k)$; the first value agrees with
+$q_s(1/4)$ of Table~\ref{tab:slazy}. With free exponents,
+$\chi\propto(q-q_0)^{-\gamma}$ gives $\gamma=0.91$ (0.87--0.97) and
+$q_0=0.039704$ (0.039698--0.039708), and
+$\xi\propto(q-q_0)^{-\nu}$ gives $\nu=0.60$ (0.53--0.71) and
+$q_0=0.039694$ (0.039677--0.039704). At $L=4096$ the straight lines
+give $0.039688(4)$ and $0.039698(4)$, both lower than at $L=8192$ by
+about $10^{-5}$; a further shift of this size at larger $L$ would halve
+the separation. With straight lines the divergence points from the
+susceptibility thus lie $0.04\%$--$0.06\%$ below the front reversal and
+those from the correlation length $0.01\%$--$0.04\%$, and the free
+exponents at $L=8192$ give $0.02\%$ and $0.05\%$, with uncertainties of
+about $0.02\%$, of which $0.013\%$ comes from the reversal itself. The
+larger lattices and longer runs therefore confirm a
+stationary active phase with a finite correlation length $0.02\%$ above
+the reversal. They are compatible with a separation of about $0.04\%$,
+but it is no larger than the differences between the estimators, and we
+do not regard it as resolved.
+
+The same fit at $L=8192$ and the reversal points of the larger
+update probabilities (four runs to $rt=1.5\times10^6$ at $q=0.04594$,
+$0.04350$, and $0.04138$ for $r=1$, $3/4$, and $1/2$, averaged over
+their second half) gives stationary densities of $0.2867(1)$,
+$0.2371(2)$, and $0.1973(7)$, with
+$\xi=51(8)$, $107(15)$, and $216(23)$ and $\chi=1.21(5)\times10^3$,
+$5.3(2)\times10^3$, and $2.4(3)\times10^4$ [Fig.~\ref{M-fig:sync}(a)].
+The correlation length of the active phase at the reversal thus doubles
+with each decrease of $r$ by $1/4$ down to $r=1/2$, and at $r=1/4$ it
+is already $320(40)$ lattice spacings $0.02\%$ above the reversal.
+
+
+\subsection{Extrapolated divergence against $r$}
+
+The separation of the extrapolated divergence from the front reversal
+decreases with the update probability in the straight-line fits, from
+$0.5(1)\%$ at $r=1$ to $0.34(6)\%$, $0.16(4)\%$, and $0.04(2)\%$ at
+$r=3/4$, $1/2$, and $1/4$ [Fig.~\ref{fig:lazy}(d)]. The fits with a free
+exponent give $0.4\%$, $0.22(8)\%$, $0.24(6)\%$, and $0.10(5)\%$, a less
+regular sequence with the same overall decrease. All of these fits use
+probabilities that extend about $10\%$ above the reversal. At $r=1$ the
+fits restricted to the neighborhood of $q^*$ give $0.14\%$ to $0.33\%$
+(Sec.~\ref{M-sec:pretrans}), so that the values at different $r$ are
+comparable only as results of one estimator, and we do not fit their
+dependence on $r$.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_lazy}
+\caption{Update probability $r$ per site and step at $p=\alpha=1/2$;
+$r=1$ is the parallel rule of Eq.~(\ref{M-eq:rule}). (a) Zero of the front
+velocity in successive time windows, relative to $q^*(r)$ of
+Table~\ref{tab:slazy}, with the band edge at 0.3 of the interior
+density. Filled circles: long runs ($r=1$: sixteen-run series of the
+Appendix of the main paper). Open circles: runs of the survey, fitted over
+$rt=2$--$5\times10^4$. Triangles, displaced to the right for clarity:
+$r=1/2$ with the band edge at half of the interior density. (b) Inverse magnetic second moment of the
+active phase ($L=1024$, second half of the runs) against the distance
+from the front reversal of the same $r$, with straight-line fits to the
+points above the reversal; $r=1$ from Fig.~\ref{M-fig:active}. Open
+symbols: points below $q^*(r)$ at which all runs are still active.
+(c) Late-window interface density of the same runs, labeled by $r$.
+(d) Relative separation of the extrapolated divergence $q_s$ from the
+front reversal. Squares: straight-line fit; open circles, displaced to
+the right for clarity: fit with a free exponent.}
+\label{fig:lazy}
+\end{figure*}
+

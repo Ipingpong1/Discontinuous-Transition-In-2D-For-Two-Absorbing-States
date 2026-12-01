@@ -1,0 +1,34 @@
+\input{preamble}
+\externaldocument[M-]{main}
+\renewcommand{\thesection}{S\Roman{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\Roman{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\title{Supplemental Material: Discontinuous transition into two symmetric absorbing states in two dimensions}
+\author{\todo{Author names}}
+\affiliation{\todo{Affiliation}}
+\date{\today}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{0pt}
+This Supplemental Material gives the simulation protocols and numerical
+validation; the tables of the seeded-droplet, quench and lifetime
+series and the decay on smaller lattices; the large-droplet, bulk and
+wall measurements that support Sec.~\ref{M-sec:flagship} of the main
+paper; the series at reduced update probability; the parameter survey;
+and the monotonicity, frozen-configuration and pair-approximation
+calculations. Section, figure, table and equation
+numbers without an S prefix refer to the main paper.
+
+\input{sections/supp_protocols}
+\input{sections/supp_numerics}
+\input{sections/supp_firstorder}
+\input{sections/supp_fronts}
+\input{sections/supp_bulk}
+\input{sections/supp_wetting}
+\input{sections/supp_sync}
+\input{sections/supp_survey}
+\input{sections/supp_model}
+\bibliography{refs}
+\end{document}

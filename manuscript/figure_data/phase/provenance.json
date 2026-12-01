@@ -1,0 +1,12 @@
+[
+  {
+    "source": "/home/mo2273/Desktop/dn/campaign/v3/results/phase/front_thresholds.csv",
+    "local": "front_thresholds.csv",
+    "sha256": "2669a36ebcec85c210216a5bdefe5367e996aa2edbfb1917316594e2f689399b"
+  },
+  {
+    "source": "/home/mo2273/Desktop/dn/campaign/v3/results/phase/summary.csv",
+    "local": "summary.csv",
+    "sha256": "3620607677cc37f74d60a5603909fc43b439186a4e0a8fd51c874af191093e74"
+  }
+]

@@ -1,0 +1,65 @@
+\subsection{Wetting of a wall between the absorbing phases}
+\label{sec:wall}
+
+A wall separating the all-alive and all-dead phases develops an active
+layer although no active region is prepared initially
+[Fig.~\ref{fig:snap}(c)]. We measure the number of
+interface sites per unit wall length, $I=L_y\iota/2$ for the two walls of
+a periodic box, and subtract the $q=0$ value $I_0\simeq8.7$ to obtain the
+excess adsorption $\Gamma=I-I_0$. In shorter runs on smaller boxes
+(Supplemental Sec.~\ref{S-sec:swall}), $\Gamma$ increases from about 10 at
+$\delta=1-q/q^*=0.20$ to 109 at $\delta=5.9\times10^{-3}$, an increase reproduced
+across wall lengths $L_x=256$--4096 and transverse sizes
+$L_y=1024$--4096. Figure~\ref{fig:gpu_wetting} extends the measurement
+to $L_y=8192$ and $10^7$ steps: with four runs per point at
+$L_x=16384$, $\Gamma=133$, 166 and 191 at $q=0.04584$, 0.04588 and
+0.04590, i.e., $\delta=2.2\times10^{-3}$, $1.3\times10^{-3}$ and
+$8.7\times10^{-4}$. At the closest point the adsorption is $4.5\%$ smaller
+than at $L_x=4096$, and it declines by $0.6\%$ between the two halves of
+the averaging window.
+
+The layer thus thickens monotonically toward $q^*$ over more than two
+decades in $\delta$, as expected if the wall is wetted by a film of the
+active phase, the analog of complete wetting at an equilibrium
+first-order transition~\cite{lipowsky1983,fisher1984,carlon1999}; active
+boundary layers also occur between defensive
+alliances~\cite{szabo2007}. The edges of the film are rough, with
+height-difference correlations growing linearly in the separation
+(Supplemental Sec.~\ref{S-sec:swall}).
+
+We do not assign a wetting exponent. A pure power law
+$\Gamma\propto\delta^{-\psi}$ fitted to the shorter runs gives an
+effective $\psi=0.52$ but an unacceptable fit, and neither it nor the
+form $A\delta^{-1/3}+B$ extrapolates to all three points of
+Fig.~\ref{fig:gpu_wetting}(b). For orientation, a scaling estimate for
+a front with roughness exponent $\zeta$ and dynamic exponent $z$ that is
+pressed against a barrier by a drift proportional to $\delta$ gives a
+thickness $\propto\delta^{-\zeta/(z-\zeta)}$: $1/3$ for
+Edwards--Wilkinson dynamics, which reproduces the equilibrium
+result~\cite{lipowsky1983,fisher1984}, and $1/2$ with
+Kardar--Parisi--Zhang exponents, the class relevant to wetting by driven
+interfaces~\cite{hinrichsen1997wet,munoz1998,delossantos2003}.
+The effective slope lies near the latter value, but $\Gamma$ also counts
+the activity inside the film, and over the fitted range the film is
+between one and roughly ten bulk correlation lengths thick, so the
+agreement may be fortuitous.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_gpu_wetting}
+\caption{Wall between the two absorbing phases at $p=\alpha=1/2$,
+$L_y=8192$, and $L_x=4096$ or 16384. Each nonzero-$q$ group contains four independent
+runs to $10^7$ steps; each matching $q=0$ baseline contains two runs to
+$2\times10^6$. (a) Interface sites per unit wall length. Line styles
+distinguish $L_x$, and shading gives pointwise 95\% bootstrap
+intervals over runs. The gray span marks the $5$--$10\times10^6$ averaging window.
+(b) Excess adsorption relative to the matched baseline against
+$\delta=1-q/q^*$. Vertical
+intervals include the sampling uncertainty of the shared baseline; horizontal bars
+show the effect of varying $q^*$ over $[0.04592,0.04596]$. Gray points are seven
+$L_x=1024$ points from shorter runs farther from reversal
+(Supplemental Fig.~\ref{S-fig:wall}); both two-parameter fits use only
+these. Dashed and dotted continuations extrapolate the fits to the
+$L_y=8192$ data, with parameter-bootstrap bands at
+$q^*=0.04594$. No exponent is fitted to the $L_y=8192$ data.}
+\label{fig:gpu_wetting}
+\end{figure*}

@@ -1,0 +1,59 @@
+{
+ "description": "Reduced inputs of fig_drop_fates.py (python3 fig_drop_fates.py --rebuild); no new simulations.",
+ "sources": [
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/drop_summary.json",
+   "sha256": "be1db0c0ba84e7fac2dc2f7e417bda40fdc8b52f09ab5f2c72148b93b5e6344e",
+   "extracted": "`groups`: per q, kind and seeded radius the number of droplets, of droplets larger at the end than at t_min (grew) and of droplets that fell below radius 100 (gone)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/dropbig_summary.json",
+   "sha256": "5baf309296d1deee26a84a6b0cc7b6727c2813ebaa7dbe1a304e4f301ce9d286",
+   "extracted": "`groups`: per q, kind and seeded radius the number of droplets, of droplets larger at the end than at t_min (grew) and of droplets that fell below radius 100 (gone)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/fit_drop.json",
+   "sha256": "1952d4cedcef1345db92eed3367546bc794beef254e07d21100bdf643650d348",
+   "extracted": "copied whole; s, qstar, D of the pooled fit are used"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/out/drop_q0.04590_R350.blk.npz",
+   "sha256": "2c40464df561c0acac2bcbcc7ca597687be009ca6c88b93f3bbf3bdf30c29823",
+   "extracted": "bond and ones counts per block of 16 x 16 sites in the window of 1920 x 1920 sites centred on disc 3 at (6144, 6144), at t = 0, 500000, 1000000, 1500000; deficit and component radius of that droplet at every record (analyze_drop.radii)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/out/drop_q0.04590_R1000.blk.npz",
+   "sha256": "6248763352bf3de9b2ad281b06e4ed0cb57a94d2c86858066e7a65ac66e8da79",
+   "extracted": "bond and ones counts per block of 16 x 16 sites in the window of 3840 x 3840 sites centred on disc 3 at (6144, 6144), at t = 0, 500000, 1000000, 1500000; deficit and component radius of that droplet at every record (analyze_drop.radii)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/tasks_drop.tsv",
+   "sha256": "d950534fc372476b3ebaca7f9152d0407e423e62975062a20d9ec0ea897299c9",
+   "extracted": "disc centres of the two runs"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/analyze_drop.py",
+   "sha256": "e14e52c1e35d8783d711cd96256106951378d26ed95bc923f8672b200e4e679b",
+   "extracted": "code imported by --rebuild"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/carve.py",
+   "sha256": "d2aae9234437fa703616e371765e06153acb549dd3f35e514f25fd1addef51d6",
+   "extracted": "code imported by --rebuild"
+  }
+ ],
+ "local_data": [
+  {
+   "path": "figure_data/drop_fates/fates.csv",
+   "sha256": "a9cd9f8e0576ad91cd5fe02e8cf977376a18d192d6a14e703d02dddd1ee6ca7c"
+  },
+  {
+   "path": "figure_data/drop_fates/fit_drop.json",
+   "sha256": "1952d4cedcef1345db92eed3367546bc794beef254e07d21100bdf643650d348"
+  },
+  {
+   "path": "figure_data/drop_fates/snapshots.npz",
+   "sha256": "3454ff6c03d1b16076e493f49539343f185ef79312209dcd423f625f04856bb8"
+  }
+ ]
+}

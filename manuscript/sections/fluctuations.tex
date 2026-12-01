@@ -1,0 +1,75 @@
+\subsection{Fluctuations of the active phase}
+\label{sec:pretrans}
+
+The active phase is strongly affected by the proximity of the
+transition. The slope of its density curve, taken between successive
+sampled probabilities at the largest available size, increases from 6.7
+between $q=0.0482$ and 0.0505 to 82 between $q=0.04592$ and 0.04594
+[Fig.~\ref{fig:active}(a)]. The magnetic second moment grows from
+$\chi_L=63$ at $q=0.05049$ to $1.2\times10^3$ at $q^*$. Over this range
+its inverse is nearly linear in $q$ [Fig.~\ref{fig:active}(b)],
+\begin{equation}
+ \chi_L\simeq\frac{A}{q-q_s},\qquad A=0.29,\quad q_s=0.0457,
+ \label{eq:curieweiss}
+\end{equation}
+which describes all eight points to within $7\%$. Restricting the fit
+to different subsets of these points moves $q_s$ between 0.04567 and
+0.04572, and a fit with a free exponent gives $\gamma=0.92$ with
+$q_s=0.04576$.
+
+Close to $q^*$ the fluctuations grow faster than Eq.~\eqref{eq:curieweiss}.
+Table~\ref{tab:oz} gives the susceptibility and the correlation length
+from the structure factor in the series of Sec.~\ref{sec:bulk}, at the
+five probabilities at which the density is stationary. Where the
+fit of Eq.~\eqref{eq:curieweiss}, with its unrounded parameters
+$A=0.2886$ and $q_s=0.045706$, gives 1347, 1232, 1135, 1052, and 981
+from $q=0.04592$ to 0.04600, the values measured at $L=8192$ are 1515,
+1244, 1104, 982, and 898: over this interval the susceptibility
+increases by a factor of 1.69 and the fitted law by 1.37. A straight line through $1/\chi$ at the four probabilities
+from 0.04594 to 0.04600, with the two sizes pooled ($\chi^2=1.2$ for
+two degrees of freedom),
+reaches zero at $0.045787(4)$, and it fails when $q=0.04592$ is included
+($\chi^2=37$ for three). A power law with a free exponent,
+$\chi\propto(q-q_0)^{-x}$, fitted to the five probabilities gives
+$q_0=0.045876$ (0.045869--0.045881) and $x=0.50$ (0.46--0.55), and the
+same form for $\xi$ gives $q_0=0.045895$ and $x=0.25$ (0.22--0.29).
+These exponents are those of a mean-field limit of
+metastability~\cite{binder1987} and not those of a GV point, 1 and
+$1/2$~\cite{dornic2001}, but five points over a factor of 1.7 in $\chi$
+do not establish them.
+
+The point at which the susceptibility of the active phase would diverge
+thus lies between 0.04571, for the straight line over the wide range,
+and 0.04588, for the free exponent next to $q^*$: $0.14\%$ to $0.5\%$
+below $q^*$, or 3 to 12 times the uncertainty of $q^*$. We call it a pseudospinodal. It is an
+extrapolation from the stable side, like the supercooling limit inferred
+from pretransitional fluctuations at a weakly first-order equilibrium
+transition~\cite{binder1987}, and no sharp singularity exists there:
+after a quench the active phase is found on a metastable branch down to
+$q=0.04582$ at least, with a density that decreases smoothly
+(Table~\ref{tab:quench}) and a lifetime set by the nucleation rate. In
+every fit the extrapolated point lies below $q^*$, where both $1/\chi$
+and $\rho$ are still finite, as they must be at a discontinuous
+transition. This ordering is consistent with the results of
+Secs.~\ref{sec:drops}--\ref{sec:lifetimes} but adds no independent
+evidence, because its size depends on the fit.
+
+\begin{table}
+\caption{Susceptibility $\chi$ and correlation length $\xi$ of the
+stationary active phase from Ornstein--Zernike fits of the structure
+factor over $t\ge1.5\times10^6$ steps (eight runs at $L=8192$, sixteen
+at $L=16384$; errors over runs).}
+\label{tab:oz}
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+ & \multicolumn{2}{c}{$L=8192$} & \multicolumn{2}{c}{$L=16384$} \\
+$q$ & $\chi$ & $\xi$ & $\chi$ & $\xi$ \\
+\hline
+0.04600 & 898(6) & 41.4(4) & & \\
+0.04598 & 982(6) & 44.0(4) & & \\
+0.04596 & 1104(12) & 48.0(6) & 1098(3) & 47.6(2) \\
+0.04594 & 1244(5) & 51.5(2) & & \\
+0.04592 & 1515(39) & 60.6(2.2) & 1512(10) & 60.4(5) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

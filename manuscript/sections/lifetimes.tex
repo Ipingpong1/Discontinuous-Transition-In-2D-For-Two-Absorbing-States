@@ -1,0 +1,69 @@
+\subsection{Lifetimes in finite systems}
+\label{sec:lifetimes}
+
+Every finite lattice eventually absorbs. How its lifetime grows with the
+size distinguishes a phase that is left through a barrier from a
+critical state. At a GV critical point, as in the voter model, the time
+to consensus grows as $L^2\ln L$~\cite{krapivsky1992,dornic2001}. We measured the lifetime $\tau$ of the
+active phase from random initial conditions for $L=64$ to 512 at
+$q=0.04590$, $q^*=0.04594$, and $0.04598$ (Sec.~\ref{sec:methods};
+Fig.~\ref{fig:lifeL}). These lattices are too small to hold the critical
+droplets of Sec.~\ref{sec:drops}.
+
+At all three probabilities the active phase sits on a plateau before it
+decays. At $q^*$ its density is $0.2871(3)$, $0.2864(2)$, $0.2864(2)$,
+and $0.28657(9)$ at $L=320$, 384, 448, and 512, the value of the large
+lattices, and somewhat higher on the smallest ones ($0.303$ at $L=64$).
+The decay is a rare event. Where all 64 runs decayed, the lifetimes are
+exponentially distributed: the ratio of their mean to their median is
+$1.38$--$1.42$ at $q^*$ (1.44 for an exponential distribution) and
+their coefficient of variation $0.88$--$1.04$. The final descent from
+the plateau takes about $0.4\,L^2$ steps at all three probabilities,
+$1.7\times10^3$ steps at $L=64$ and $9.5\times10^4$ at $L=512$, which
+at the largest size is $1/2000$ of the lifetime at $q^*$.
+
+At $q^*$ the lifetime grows from $2.0\times10^4$ steps at $L=64$ to
+$2.0\times10^8$ at $L=512$, where 6 of the 64 runs decayed within
+$2\times10^7$ steps [Fig.~\ref{fig:lifeL}(a)]. The law
+$\tau\propto L^2\ln L$ is excluded at all three probabilities: at $q^*$
+its Poisson deviance is 552 for seven degrees of freedom, and
+$\tau/(L^2\ln L)$ grows by a factor of 100 between $L=64$ and 512
+[Fig.~\ref{fig:lifeL}(b)]. A pure power law has no stable exponent; at
+$q^*$ it is $4.00(7)$ for all sizes, $4.73(13)$ for $L\ge128$, and
+$5.11(20)$ for $L\ge192$. A pure exponential describes only $L\ge192$.
+All eight sizes are described by
+\begin{equation}
+ \ln\tau=a+b\ln L+cL ,
+ \label{eq:taul}
+\end{equation}
+with $b=2.0(3)$ and $c=0.011(2)$ at $q^*$ (deviance 4.5 for five degrees
+of freedom). With the prefactor fixed to $L^2\ln L$ the exponential rate
+is $c=0.0064(3)$, $0.0098(4)$, and $0.0136(5)$ at the three
+probabilities, and at $L=512$ the lifetime changes by a factor of 40
+over $8\times10^{-5}$ in $q$. A factor exponential in $L$ is what is
+expected when the escape passes through a configuration with interfaces
+that span the lattice, whose cost is proportional to their length.
+
+Taken alone, these lifetimes would also admit a continuous transition
+at a lower probability. Finite-size scaling about a GV point,
+$\ln\tau=\ln(L^2\ln L)+g(x)$ with $x=(q-q_c)L^2$ and a quadratic $g$,
+fits the sizes $L\ge128$ at the three probabilities together (deviance
+21.8 for 17 degrees of freedom) with $q_c=0.04585$--$0.04586$, although
+not all eight sizes (37.6 for 20). In that reading the three
+probabilities would lie in the active phase of a continuous transition
+$8.5\times10^{-5}$ below the front reversal. It is excluded by
+Sec.~\ref{sec:decay}: a critical point at $q=0.04586$ requires a
+uniform, critical decay of the density there, whereas on $8192^2$ and
+$16384^2$ sites the lattice at $q=0.04586$--$0.04588$ consists of two
+phases with a sharp boundary between them and droplets that grow at the
+front velocity.
+
+Below $q^*$ the growth of the lifetime with $L$ must end once the
+lattice can hold a critical droplet, after which the lifetime decreases
+as the inverse area. The sizes of this series do not reach that regime
+at $q=0.04590$, where $R_c=449$. Farther above $q^*$ the lifetime grows
+more steeply still: at $q=0.046359$, with 32 runs per size followed for
+$10^7$ steps, the numbers reaching consensus are 32, 32, 6, and 0 at
+$L=64$, 128, 192, and 256 (Supplemental Fig.~\ref{S-fig:lifetimes_v2}).
+
+\input{sections/figure_lifeL}
