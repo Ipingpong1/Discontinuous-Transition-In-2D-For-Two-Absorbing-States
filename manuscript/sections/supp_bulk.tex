@@ -54,8 +54,10 @@ of a correlation length to the transition.
 \includegraphics[width=\textwidth]{figs/fig_spatial_v2}
 \caption{Direct spatial correlations at $p=\alpha=1/2$, measured in the
 final configurations at $T=5\times10^6$, with four independent runs per
-curve. The observable is the raw axis-averaged spin product in
-Eq.~\eqref{M-eq:correlation}. (a) Size comparison at $q=0.04594$.
+curve. The observable is the axis-averaged spin product
+$C(\ell)=\langle\sum_i s_i(s_{i+\ell\hat x}+s_{i+\ell\hat
+y})\rangle/2L^2$ with $s_i=2\sigma_i-1$, without subtraction of a
+mean. (a) Size comparison at $q=0.04594$.
 (b) Three probabilities at $L=16384$. Shading gives pointwise 95\%
 run-bootstrap intervals; all configurations are included.
 The vertical scale is logarithmic outside $|C|\le10^{-3}$ and linear
@@ -80,7 +82,7 @@ The magnetic second moment of the active phase,
 $\chi_L = L^2\langle m^2\rangle$, grows toward the transition: its estimates are
 $60$--$66$ at $q=0.05049$ and $305$--$463$ at $q=0.046359$ for $L=512$--4096.
 At $q=0.0459$ they are of order $10^3$ for $L\ge1024$, with substantial
-run-to-run uncertainty and no resolved growth with size. Section~\ref{M-sec:pretrans} of the main paper analyzes this growth
+run-to-run uncertainty and no resolved growth with size. Section~\ref{sec:spretrans} analyzes this growth
 as a Curie--Weiss law; the values at $q=0.0459$, where the density
 declines slowly at the larger sizes, are not used there.
 Measured directly from stored configurations at $q=0.046359$ ($L = 2048$,
@@ -95,7 +97,7 @@ the apparent active-branch plateau for $10^4$ steps and then collapses at an acc
 [Fig.~\ref{fig:bulk}(a)]. The accelerating collapse and the visible growth of absorbing
 domains [Fig.~\ref{M-fig:snap}(b)] show that the decay proceeds by domain growth.
 Where droplets of opposite type meet, a layer of the active phase
-remains between them (Sec.~\ref{M-sec:wall}), so $\rho$ does not drop to zero at once but to a slowly
+remains between them (Sec.~\ref{sec:swall}), so $\rho$ does not drop to zero at once but to a slowly
 coarsening network of wetted walls. The recorded half-density time $\tau$ grows steeply as
 $q\to\qs$: $\tau = 3.4\times10^3$, $8.0\times10^3$, $1.6\times10^4$, $2.6\times10^4$, and
 $7.0\times10^4$ at $q=0.04131$, 0.043605, 0.044523, 0.044982, and 0.045441.

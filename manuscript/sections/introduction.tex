@@ -1,119 +1,107 @@
 \section{Introduction}
 \label{sec:intro}
 
-A transition into an absorbing state eliminates
-fluctuations~\cite{hinrichsen2000,odor2004,henkel2008}. With two
-symmetry-related absorbing configurations, it can also select one of two
-ordered states. In two dimensions this combination is closely associated
-with generalized voter (GV) criticality, whose interface density vanishes
-logarithmically~\cite{dornic2001,clifford1973,holley1975,cox1986,krapivsky1992},
-or with two separate transitions, one that breaks the symmetry and one of
-directed-percolation type at which the activity
-ends~\cite{droz2003,alhammal2005,vazquez2008,azizi2020,nam2011,nam2014,park2012,park2015}.
-A magnetization jump occurs even at a GV
-transition~\cite{dornic2001,krause2012}. Establishing a discontinuous
-loss of activity therefore requires a local activity measurement and
-evidence that the active phase and the absorbing phases coexist.
+The study of transitions into absorbing states began with systems that
+have one such state. Janssen and Grassberger conjectured that a
+continuous transition into a single absorbing state belongs to the
+class of directed percolation~\cite{janssen1981,grassberger1982}, and
+that class has since organized most of the
+field~\cite{hinrichsen2000,odor2004,henkel2008}. Two absorbing states
+related by a symmetry turned out to be different. In one dimension
+they lead to the parity-conserving
+class~\cite{grassberger1984,menyhard1994,hinrichsen1997}. In two
+dimensions the reference case became the voter
+model~\cite{clifford1973,holley1975}, which orders without surface
+tension: its domains coarsen through interfacial noise alone, and the
+density of interfaces decays as the inverse logarithm of
+time~\cite{cox1986,krapivsky1992}.
 
-The Langevin description of Al Hammal \emph{et al.} includes a bistable
-deterministic drift, but their two-dimensional simulations gave a GV
-transition, with preliminary first-order behavior reported in three
-dimensions~\cite{alhammal2005}. Subsequent microscopic studies found GV
-and split scenarios~\cite{castellano2009,lee2011,azizi2020,llabres2026}.
-Rodrigues \emph{et al.} reported a discontinuous paramagnetic--absorbing
-line ending at the voter point, inferred on the cubic lattice from a
-magnetization jump and a finite susceptibility. For the triangular
-lattice they give a phase diagram with the same three phases and a
-single paramagnetic--absorbing boundary beyond the voter point, without
-a separate test of its order~\cite{rodrigues2015}. Neither lattice was
-examined for local activity. The question addressed here is therefore
-narrower than the first occurrence of a discontinuous line: in a
-two-dimensional binary model with exactly two absorbing configurations,
-do the active phase and the absorbing phases coexist at a definite
-point, and is each of them metastable beyond it?
+In 2001 Dornic, Chat\'e, Chave and Hinrichsen proposed that this
+behavior is generic. For transitions between a disordered phase and two
+symmetric absorbing states that are driven by interfacial noise, with
+no noise inside the ordered domains, they found a generalized-voter
+(GV) critical point: the magnetization jumps, the interface density
+vanishes logarithmically, and two is the upper critical
+dimension~\cite{dornic2001}. Al Hammal, Chat\'e, Dornic and Mu\~noz
+then wrote a Langevin equation for this symmetry and found two outcomes
+in two dimensions, a direct GV transition or a split into a
+symmetry-breaking transition of Ising type followed by a
+directed-percolation transition at which the activity
+ends~\cite{alhammal2005,droz2003,vazquez2008}. In three dimensions
+their preliminary simulations showed a third outcome, a direct
+transition that is fully first order: the interface density jumps
+together with the magnetization. Microscopic models studied in two
+dimensions over the following two decades realized the first two
+outcomes, the GV point or the
+split~\cite{castellano2009,lee2011,krause2012,azizi2020,llabres2026,nam2011,nam2014,park2012,park2015}.
 
-Mean-field bistability does not guarantee a discontinuous transition in
-low dimensions. It has been argued that fluctuations generically prevent
-one in one dimension~\cite{hinrichsen2000fo}, and a one-dimensional
-probabilistic cellular automaton with two absorbing states has a
-first-order line only between its two absorbing
-phases~\cite{bagnoli2001}. In two and higher dimensions, discontinuous
-absorbing transitions are established in reaction models and cellular
-automata~\cite{ziff1986,bidaux1989,monetti1995,lubeck2006,grassberger2006,villamartin2014},
-where their finite-size scaling has been
-characterized~\cite{deoliveira2015}, in models with three symmetric
-absorbing states~\cite{lipowski2002,azizi2018}, in the naming game on
-the square lattice, which has many absorbing
-states~\cite{crokidakis2015,brigatti2016,neto2020}, and in ecological
-models with two competing absorbing
-alliances~\cite{szabo2004,guisoni2013}. The alliances contain many
-configurations and retain internal dynamics; their fronts and active
-boundary layers nevertheless provide close precedents. Our construction
-starts from the self-complementary Day \& Night (D\&N)
-automaton~\cite{eppstein2010}. It uses binary sites and a flip table
-depending only on the number of disagreeing neighbors, and belongs to
-the nonlinear voter family~\cite{cox1991,molofsky1999,schweitzer2009}.
-A positive voter component removes all frozen configurations except the
-two uniform states.
+Discontinuous transitions into absorbing states were meanwhile
+established in two and more dimensions in other settings: for a single
+absorbing state in reaction models and probabilistic cellular
+automata~\cite{ziff1986,bidaux1989,odor1996,monetti1995,lubeck2006,grassberger2006,villamartin2014},
+for three or more absorbing
+states~\cite{lipowski2002,azizi2018,crokidakis2015,brigatti2016,neto2020},
+and for competing alliances of species, which retain internal
+dynamics~\cite{szabo2004,guisoni2013}. In one dimension it has been
+argued that fluctuations generically prevent
+them~\cite{hinrichsen2000fo}, and a
+one-dimensional automaton with two absorbing states has a first-order
+line only between its two absorbing phases~\cite{bagnoli2001}. For two
+symmetric absorbing states, Rodrigues \emph{et al.} reported a
+discontinuous line on the cubic lattice, inferred from a jump of the
+magnetization and a finite susceptibility, and for the triangular
+lattice a phase diagram with the same phases, without a separate test
+of the order~\cite{rodrigues2015}. A jump of the magnetization,
+however, occurs at a GV point as well~\cite{dornic2001,krause2012}. The
+fully first-order outcome requires that the activity jumps and that
+the active and absorbing phases coexist, and in two dimensions this had
+not been shown.
 
-We concentrate on voter weight $p=1/2$ and D\&N update probability
-$\alpha=1/2$, with a minority-flip probability $q$ as the control
-parameter, and update all sites in parallel. Planar fronts between the
-active phase and an absorbing phase reverse direction at
-$q^*=0.04594(2)$, at the same point within $10^{-5}$ for three front
-orientations; an orientation-dependent coexistence interval, which is
-allowed out of equilibrium~\cite{liu2007,wang2015,liu2018}, is not
-resolved at that level. At $q^*$ the active phase is stationary on the
-largest lattices, with interface density $\rho=0.287$ and a correlation
-length of 51 lattice spacings.
+Here we show that it occurs in two dimensions. The models are
+probabilistic cellular automata with binary sites, built on the
+self-complementary Day \& Night (D\&N) rule~\cite{eppstein2010}, whose
+flip probabilities depend only on the number of disagreeing neighbors;
+they belong to the nonlinear voter
+family~\cite{cox1991,molofsky1999,schweitzer2009}, have exactly two
+absorbing configurations, and have no noise inside them. In the case
+studied in most detail, planar fronts between the disordered active
+phase and an absorbing phase reverse at a flip probability
+$q^*=0.045940(4)$, where the active phase is stationary on the largest
+lattices with an interface density of 0.287 and a correlation length of
+51 lattice spacings. The evidence that this is a point of coexistence
+is the response of each phase to a droplet of the other. Below $q^*$ a
+disk of an absorbing state cut into the active phase heals if its
+radius is below a critical value and grows if it is above; above $q^*$
+a patch of the active phase in an absorbing background does the same.
+The critical radius is proportional to $1/|q-q^*|$, from 310 to 1780
+lattice spacings on the absorbing side. Left alone below $q^*$, the
+active phase ends by the nucleation and growth of compact droplets of
+both absorbing states, at a rate consistent with $\exp[-B/(q^*-q)]$,
+and the lifetime of a finite lattice passes through a maximum at a size
+of about three critical radii. None of this happens at a GV point,
+where the interface density vanishes continuously and the correlation
+length diverges, and no ordered active phase intervenes as it would in
+the split scenario.
 
-The evidence that the transition is discontinuous is the response of
-each phase to a droplet of the other. Below $q^*$ a disk of an absorbing
-state cut into the stationary active phase heals if its radius is below
-a critical value and grows if it is above. That value increases from
-about 300 lattice spacings at $q=0.04588$ to about 2000 at $q=0.04593$,
-and at $q^*$ and above no absorbing droplet grows, whatever its radius.
-Above $q^*$ a patch of the active phase in an absorbing background
-behaves in the mirrored way. The growth rates of all droplets and the
-velocities of flat fronts follow one law with three parameters, whose
-reversal point coincides with that of the planar fronts. After a quench
-below $q^*$, compact droplets of both absorbing states nucleate and grow
-while the active phase between them nearly keeps its density, and the
-nucleation rate decreases as $\exp[-B/(q^*-q)]$, the form expected in
-two dimensions when the barrier is proportional to the critical radius.
-On lattices too small to hold a critical droplet the active phase at
-$q^*$ is left through a rare event, after a lifetime that contains a
-factor exponential in the linear size and is incompatible with the
-finite-size law of a GV critical point. The magnetic susceptibility of
-the active phase grows toward the transition and extrapolates to a
-divergence below $q^*$, but the distance depends on the fitted range,
-between $0.14\%$ and $0.5\%$ of $q^*$, and we use it only as supporting
-information. A wall between the two absorbing states is wetted by a
-layer of the active phase.
+The same droplet test gives the same result at a second voter weight,
+for a second rule without a voter term, and when each site is updated
+with probability $3/4$ per step. All of these are parallel rules. The
+update scheme can change the order of an absorbing
+transition~\cite{hurtado2000,saif2009}, and the Langevin equation of
+Ref.~\cite{alhammal2005} is in continuous time. As the update
+probability is lowered toward that limit the transition weakens: the
+correlation length at the reversal grows from 51 to about 300 lattice
+spacings at update probability $1/4$, where no droplet test was made
+and the order of the transition is open.
 
-These results are for the parallel update at one point of the parameter
-space. A second rule without the voter term and the rule at $p=0.9$ show
-front reversal at a finite density and a delayed decay below it, in
-shorter runs. The synchrony of the update matters: the order of an
-absorbing transition can depend on the fraction of sites updated per
-step~\cite{saif2009}, and the Langevin equation of
-Ref.~\cite{alhammal2005} refers to continuous time. When each site is
-updated with probability $r$ per step, the correlation length of the
-active phase at the reversal grows from 51 lattice spacings at $r=1$ to
-about 300 at $r=1/4$, where our measurements do not decide the
-order of the transition. That dependence and the approach to the voter
-point are left to a separate study.
-
-Section~\ref{sec:model} defines the model and
+Section~\ref{sec:model} defines the models and
 Sec.~\ref{sec:methods} the simulations. Section~\ref{sec:flagship}
-presents the measurements at $p=\alpha=1/2$: fronts
-(Sec.~\ref{sec:fronts}, with the detailed analysis in the Appendix), the
-active phase at the reversal (Sec.~\ref{sec:bulk}), seeded droplets
-(Sec.~\ref{sec:drops}), nucleation after a quench
-(Sec.~\ref{sec:decay}), lifetimes on small lattices
-(Sec.~\ref{sec:lifetimes}), fluctuations (Sec.~\ref{sec:pretrans}), and
-wetting (Sec.~\ref{sec:wall}). Section~\ref{sec:robust} reports the
-second rule, other voter weights, and the dependence on the update
-probability. Simulation protocols, numerical validation, tables of all
-droplet and quench runs, and further measurements are in the
+presents the main case: the coexistence point
+(Sec.~\ref{sec:fronts}), critical droplets (Sec.~\ref{sec:drops}),
+nucleation (Sec.~\ref{sec:decay}), and lifetimes
+(Sec.~\ref{sec:lifetimes}). Section~\ref{sec:general} repeats the test
+at the three other conditions and follows the transition toward
+continuous time. Section~\ref{sec:discussion} compares the scenarios,
+relates the result to earlier work, and states its limitations.
+Protocols, tables of all series, and further measurements are in the
 Supplemental Material~\cite{supplement}.

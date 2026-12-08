@@ -1,0 +1,50 @@
+{
+ "description": "Reduced inputs of fig_collapse.py (python3 fig_collapse.py --rebuild); no new simulations.",
+ "sources": [
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/section8/s8_1_growth_law.json",
+   "sha256": "b2fd2fd37567fcc445373b4d3df377db96001baf51e07055e18f3abfd8c55cb9",
+   "extracted": "pooled fit of the absorbing droplets, R50 and R50_active of each condition"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/h2_drop_summary.json",
+   "sha256": "6f598d8a743fde509e8cba6c467acbc5897249060d83d95ad62cd1dd278c5534",
+   "extracted": "droplets and patches with a fitted rate and mean radius of at least 200: mean radius, slope of the area"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/h2_drop16_summary.json",
+   "sha256": "563fd96b72e0ed6df8e61561d00899419b8009e2029eba912729106b6dc4255d",
+   "extracted": "droplets and patches with a fitted rate and mean radius of at least 200: mean radius, slope of the area"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/section8/lad_p09_summary_full.json",
+   "sha256": "3443435d2305f4fde7d07300e3fa4366d75d93ea43392b418032c06bd29a5ed2",
+   "extracted": "droplets and patches with a fitted rate and mean radius of at least 200: mean radius, slope of the area"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/ladact2_p09_summary.json",
+   "sha256": "24523f78d2e6aa5bf42d89273313ed5a4b444906d34f600544748f4725cb2a7d",
+   "extracted": "droplets and patches with a fitted rate and mean radius of at least 200: mean radius, slope of the area"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/lad_eta_summary.json",
+   "sha256": "8ec72776528e99f6bcf4343868a6a42c1c710607390cfe1e3927a2f981975e77",
+   "extracted": "droplets and patches with a fitted rate and mean radius of at least 200: mean radius, slope of the area"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/section8/lad_r075_summary_full.json",
+   "sha256": "a074d6e134e3f0bf96a7b88bc517eab9d03b0b0657059a741fd0e4362883b374",
+   "extracted": "droplets and patches with a fitted rate and mean radius of at least 200: mean radius, slope of the area"
+  }
+ ],
+ "local_data": [
+  {
+   "path": "figure_data/collapse/droplets.csv",
+   "sha256": "f769aba480d4e9d6640a94c1653b333dae29ee9521bda1984335b336f2e7a0b4"
+  },
+  {
+   "path": "figure_data/collapse/law.json",
+   "sha256": "0a208896f97390920e69998a4f49ba615dba9b306ac3aa958cc4ee64a7ab6ce2"
+  }
+ ]
+}

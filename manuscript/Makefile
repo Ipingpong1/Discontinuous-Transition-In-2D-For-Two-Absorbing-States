@@ -11,6 +11,7 @@ figures:
 	$(PYTHON) fig_bulk_traces.py
 	$(PYTHON) fig_phase_focused.py
 	$(PYTHON) fig_active_branch.py
+	$(PYTHON) fig_fronts.py
 	$(PYTHON) fig_relabel.py
 	$(PYTHON) fig_window_lifetimes.py
 	$(PYTHON) fig_eta_rule.py
@@ -20,5 +21,7 @@ figures:
 	$(PYTHON) fig_drop_law.py
 	$(PYTHON) fig_nucleation.py
 	$(PYTHON) fig_life_L.py
+	$(PYTHON) fig_general_fates.py
+	$(PYTHON) fig_collapse.py
 	$(PYTHON) fig_sync.py
 	$(PYTHON) tools/make_tables.py

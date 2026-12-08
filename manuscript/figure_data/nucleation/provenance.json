@@ -2,84 +2,434 @@
  "description": "Reduced inputs of fig_nucleation.py (python3 fig_nucleation.py --rebuild); no new simulations.",
  "sources": [
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04582_s1.blk.npz",
-   "sha256": "a8920ec997ea6daa426a17f6aeaca91e98ca4e613a85264fc53089189f45b854",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04580_L16384_s1.blk.npz",
+   "sha256": "c2f96f4b71e08773a2ede364a49e8fa3ab3a7f271f836b6e34949a4dcbfd4da0",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04582_s2.blk.npz",
-   "sha256": "ad6fd64f944856315226622368f2ef9232880e02977525c9fded1ae0e5f2c2a3",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04580_L16384_s2.blk.npz",
+   "sha256": "b9faa26e486d805f3718a7b373915ddae1b5e6e3347573b49e2ae3838c60de9d",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04584_s1.blk.npz",
-   "sha256": "0b94e48a03441464ceb55db33dfb25e8544faf10505c187cd19dcd18a9c70877",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04580_L16384_s3.blk.npz",
+   "sha256": "5b0a3f29fd4246dc92f3351cf266e4963a25deb8be926e1ecb7ffb630b5fc912",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04584_s2.blk.npz",
-   "sha256": "b5f2b9cdf961b380a3caee6ee459cb10905e86e0169aa3d8ac5b0a1a27cd0d7c",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04580_L16384_s4.blk.npz",
+   "sha256": "753cf5aa69124dd6cbd08776c656ed20010f19423dc86d8bdd91159cf5a25bfc",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04585_s1.blk.npz",
-   "sha256": "f3f6fc91dca4275f46da4d07b82e57f1d01fc08928bec216ccd33bf1ffa9ab53",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04580_L16384_s5.blk.npz",
+   "sha256": "2480f835402d8804d312740fdafe37dbcbd23ac93f2914932ec16ce587945a84",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04585_s2.blk.npz",
-   "sha256": "1d55572ef3c3246e74671e1c2c1b20fce55e748713a3528e5acb04ae20cfe35e",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04580_L16384_s6.blk.npz",
+   "sha256": "2f84a0bfa25859afa7c298cdfab02e11911356c3b5a4f1b85510bfb0fd004a29",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04586_s1.blk.npz",
-   "sha256": "216ea2cdc5406c50c4026137a93845631ebad683f21b5e36d358833163b008be",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04580_L16384_s7.blk.npz",
+   "sha256": "9c3d41f107daf0e086408854f3647519b62354bac2fe4ed9b43d8e7bc84a0eea",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04586_s2.blk.npz",
-   "sha256": "d5404d89b825ddf082ca3a170d66618ef8225596c75036b09752f379f795a051",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04580_L16384_s8.blk.npz",
+   "sha256": "9de9d3f6692fc752ab48be8440237d849aedc05ba7ce37dbc6a6ddc7242cb841",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04587_s1.blk.npz",
-   "sha256": "5e4927193227adfd0a2698b6b019f9fd82572bc94bc705be591d9b9f3ff772cd",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04582_L16384_s1.blk.npz",
+   "sha256": "00a95a7d68285b52fdd96b3351e23c05150ae72e19784a2ce6f3f4ccaf2e823b",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04587_s2.blk.npz",
-   "sha256": "7b9e7df2e05dca1895c27e8f563215d999fde664bd8e4ee5d3456b65418ebe71",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04582_L16384_s2.blk.npz",
+   "sha256": "d14e264b6b0422a1daad6b8a837c68b9d605cc4d7540e7c350f6cc0c4dab20e6",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04582_L16384_s3.blk.npz",
+   "sha256": "8a44889f23c88fffe8b4fbeb17e14b73278571067903143f2e1485ef31b030e5",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04582_L16384_s4.blk.npz",
+   "sha256": "e1698fe159d47e3ed4a04c77c543509e4f9a68740ad33e4b2b9a3f7dbed50f68",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04582_L16384_s5.blk.npz",
+   "sha256": "8926469d568324908c6175fe186d05347ab80684ca4b85511eac302dbb1816c0",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04582_L16384_s6.blk.npz",
+   "sha256": "fe58125cdac8cb27c5e01ae9a6a5d1387a2d7d719d7fc584de68462fc6ef9d65",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04582_L16384_s7.blk.npz",
+   "sha256": "5ab3470488228a8733fa954a4122c33c3b058211899bf1075fd4783e3f57fb59",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04582_L16384_s8.blk.npz",
+   "sha256": "d8280aad93f52a31758c44acfd5569f239233c031fd51e54aa73ab9990a98681",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04584_L16384_s1.blk.npz",
+   "sha256": "2750ca6986ac4c997fe076deda177e9c606d06ab37e9ed1a34c85e954e8cff99",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04584_L16384_s2.blk.npz",
+   "sha256": "5640a793edbbadf190af3818319ea4e7b21303a284c44206a2a3a8cb57d26f5e",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04584_L16384_s3.blk.npz",
+   "sha256": "6bd847aeb67efef730ce2a755cb368d6a7061c614419f117cebcf6199e06b88c",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04584_L16384_s4.blk.npz",
+   "sha256": "c68b0f9d2ace2124ab8272761732d0ff92e24ac4bdea1962837a038d29d9c460",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04584_L16384_s5.blk.npz",
+   "sha256": "c0bfac59a864af5759c15eb1437a42a65ad65403e4194779ffe34f30b235f732",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04584_L16384_s6.blk.npz",
+   "sha256": "55f78891073e1b7ab372e10a0ace34bae83437b22bac18c3dd71f4a8cd4a10e7",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04584_L16384_s7.blk.npz",
+   "sha256": "dec4c8305c5d7fb05106c421b47d2bda450894cfb2ce6314009a6b72bd4d8717",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04584_L16384_s8.blk.npz",
+   "sha256": "763217e773233758158fc58ffadb9f0d41b68a960f832c7f1551ddcec8f99765",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04585_L16384_s1.blk.npz",
+   "sha256": "09c4214d34adece3c578dac7781838e034a6243bc433ddd21b6bdaebe8b101f0",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04585_L16384_s2.blk.npz",
+   "sha256": "526b10b1b1ae85b46af7b2b2268c240df63c48c3ec03a0be94a7a94210f545da",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04585_L16384_s3.blk.npz",
+   "sha256": "1d32e7bbb73d868584127a9cf2435fb3935be753cdb3b9d04d0e79c8f0010bdc",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04585_L16384_s4.blk.npz",
+   "sha256": "61b3d09394a626ab967f5fab7aa301fb59c5df7ec230dddbe1dbe5f89773fd8a",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04585_L16384_s5.blk.npz",
+   "sha256": "33e467cba629796784688ef98c916d28fcea526fdd6d799db23d355df062782f",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04585_L16384_s6.blk.npz",
+   "sha256": "918833a2d319aafa60e2f8ebd1e89925333688f7724ea28358ce8d3d8bb43aad",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04585_L16384_s7.blk.npz",
+   "sha256": "9810f1b42337fdfabb5167e959ef2d038c106ccd61400d13749d3eb8c77dec02",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04585_L16384_s8.blk.npz",
+   "sha256": "78e2a967de2da1b93c1c4188bad8781ba529be2be8f1bad2955423cce6557574",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04586_L16384_s1.blk.npz",
+   "sha256": "97ca553bcdb8456294ade38aa05bc710105c14b779e6f2c5d1a3bfa3b9176237",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04586_L16384_s2.blk.npz",
+   "sha256": "1fec60a9e845dd68833131fc4d1adc9a6861a1771096d6d9ed07762b47d8d9db",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04586_L16384_s3.blk.npz",
+   "sha256": "5d55df1115b83b77301f68eb5f33eddfdb7c142fac1e2f90839e353e63d2bf35",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04586_L16384_s4.blk.npz",
+   "sha256": "7ba479bc93a75be6b8bc91fa1ce247d8ba81d1e03246eb3b6866b95e1837e4c6",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04586_L16384_s5.blk.npz",
+   "sha256": "1e263f62465b9f6c5e15935768ccf324ef64f5e5b8deddcfac2f54d5279003dd",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04586_L16384_s6.blk.npz",
+   "sha256": "6f9532a811cf33f5efd8d113098fbb58e96a0d4ba969c073c9bc0f3a24f638b1",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04586_L16384_s7.blk.npz",
+   "sha256": "8af4aef986216df6c4e8eb04741d06a5570f4364155b0251ffe029db05a9a47c",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04586_L16384_s8.blk.npz",
+   "sha256": "b2a052702e9e1543614389efb7be893cfbe71eef9e780274e34449730689b785",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04587_L16384_s1.blk.npz",
+   "sha256": "4daf1f8f01da99efa263989c53d7e335ece4d66aeebf1baa6446e32c3f2a62b7",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04587_L16384_s2.blk.npz",
+   "sha256": "d39ef0f39a65695ee235117498ac8c8ff29516fbba562255c76a8050c3c0162a",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse); bond and ones counts per block of 32 x 32 sites of the whole lattice at t = 2500000"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04588_s1.blk.npz",
-   "sha256": "1746ca394daeb779d3303c28c56e7224f785915b174a8a3d1d47a2656cf06c10",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04587_L16384_s3.blk.npz",
+   "sha256": "51abbebe7c83d4d3b63b6fd7eecb1987913ffb83d6620dcae65c8f40ed2104cc",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04588_s2.blk.npz",
-   "sha256": "037ccbc67de7a64c54da526e9559b68be07c2206bbed14c57d8859b01499d21f",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04587_L16384_s4.blk.npz",
+   "sha256": "cfb905978feb1f7a66e035d09b6b5e2be8fbb398349a2cfa4fe944822a80da68",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04590_s1.blk.npz",
-   "sha256": "c2a60e5148d8418d644583ec5b1a422d1c4d072b771e44efd1b1a1661ee644d0",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04587_L16384_s5.blk.npz",
+   "sha256": "612e97bf2e27b30a8f368c6d80ecf470df44adebf244471bfdf15ad8d850ee9e",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/gpu2/out/quench_q0.04590_s2.blk.npz",
-   "sha256": "ab7ce2f5a14d75d7d763c6d0465c35482f9891d2dee100990695661f743225e9",
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04587_L16384_s6.blk.npz",
+   "sha256": "2707a42302308aba86015e37b1d2adfee36f1f43c8990f81f551b156e1ac5a2e",
    "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/quench_summary.json",
-   "sha256": "1f44b6c93f2079161563afe90a705f42210171043d745debd926e7008622e198",
-   "extracted": "copied whole; rates of droplets above radius 300 with their counts, half times, density of the active phase during the decay"
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04587_L16384_s7.blk.npz",
+   "sha256": "b2743b323bc30bc675996cacfb1d17afdda651fa3bb95b1f5dc00e97e3039bd9",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/rate_fit.json",
-   "sha256": "6daec1e2a828cfdb82ed48ec02c6aed15f5bb114a08a1f099203256873ff66b0",
-   "extracted": "copied whole; c, B, qstar of ln(rate) = c - B / (q* - q)"
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04587_L16384_s8.blk.npz",
+   "sha256": "0b7a7007c163133a075e81756c20fb2012e33213789dccb54c2900b3b639a812",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04588_L16384_s1.blk.npz",
+   "sha256": "69358cb760763e1f1dad26cebe41a3fc2b76314a3dd972115eaefb99001c6496",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04588_L16384_s2.blk.npz",
+   "sha256": "410910106862450b95b22fe68b7409d51eab65b08d30b3b63634653c41e29895",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04588_L16384_s3.blk.npz",
+   "sha256": "af76a74594f4648860b08172f01242a2194e76cf9cd8d7badb024ea4953b6105",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04588_L16384_s4.blk.npz",
+   "sha256": "e0430f21c92725c63f0739679c91e43d2fc68577b16443943a9732ddd4545b10",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04588_L16384_s5.blk.npz",
+   "sha256": "07986f0aa8a35b0b83f2ffeecdfeb0abf508f41c83e106d1a5ab14da96955434",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04588_L16384_s6.blk.npz",
+   "sha256": "c78412273b2c254c4787597256e756d7cb9007db3006720c23e27c152d4bdea0",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04588_L16384_s7.blk.npz",
+   "sha256": "866a488704e9bef5e6aa1e1c75c59851fc281fc041f0479da62d3cd707a18033",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04588_L16384_s8.blk.npz",
+   "sha256": "12785f74b50f5fd2b4c538e6bd401ab9c575212ccbf1a80b7578b4aa4ca934d7",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s1.blk.npz",
+   "sha256": "7b4a36dd45265c67522869f8b2943dd40f9eecf76379b1f499a251f090dbdb6a",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s10.blk.npz",
+   "sha256": "3d971bf5c20328267c0005de2bb5261c5a3acf4325069c74d27c8c082128625a",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s11.blk.npz",
+   "sha256": "b97f100a1e742bf2f30a3cb7bbe1789c79ee83969a56db52782521185a6c836a",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s12.blk.npz",
+   "sha256": "eb41ddc887b1e5121af2e5e26ecb0ffe1982f090e0c0f0239f02abb3904e3d8c",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s2.blk.npz",
+   "sha256": "8c8027f5263a1e1466f11100536c681eff1b7fcddfc22690d0ee1102343a15d2",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s3.blk.npz",
+   "sha256": "de2e0628062f2ae1b90c826a3c6fad2e417b3f41e9e58691e4abe101e4f3640e",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s4.blk.npz",
+   "sha256": "046af362fbe5e06794fc6e1252e40f51f49c85fabb4b6beed72026b517bfa9bf",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s5.blk.npz",
+   "sha256": "9d809827299459de2160e762abc7cccb283e7ff37854b95c87cd56117f2d6fef",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s6.blk.npz",
+   "sha256": "77377b2d44d7ff447106487c3eae5e1c889a931057cc64709f1384a4c2a815a9",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s7.blk.npz",
+   "sha256": "fcd3fe641d1539cb6b2d3c09f42c29327c8b1c7ca8304090ee3ab4f12af7b9f0",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s8.blk.npz",
+   "sha256": "775097e5d2d3a6ed647fa24020e7e7849d0731cfe39e6b4abef34cd0f379d65c",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04589_L16384_s9.blk.npz",
+   "sha256": "74d569f428dae33401435bcb04e67adb7d411bc598daff3c9ba92b8384dcb287",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s1.blk.npz",
+   "sha256": "f49dfd636057e8eb489a1ec608ee5ddaff46f9d1ebdf2c2aedf1a4b429ba1175",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s10.blk.npz",
+   "sha256": "a3d8f2ce6b5cbee00455aa3b61c7ef07d9290fd33dbbd9d0dc7f37a5be486525",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s11.blk.npz",
+   "sha256": "86177ef3532d32397e5c9346a8a3c9576eb4a884f02083b9d756f6898781d44f",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s12.blk.npz",
+   "sha256": "56e98ed84c916a5a2586356f98081fcb70d707f3a03883e4ba1c4ca03aeae116",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s13.blk.npz",
+   "sha256": "4ac3d6377645da72913f40dbe355dc37c62b0d31340386724a76eeba290c29cd",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s14.blk.npz",
+   "sha256": "9aa81db9b8e36447d9212cd089aff279e602e42b75a4be48381cd7c24a9058c9",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s15.blk.npz",
+   "sha256": "0dd5b6d4ac3afee6511b102972f6e71564963b62b8a5f6593cbe9a70ae68b737",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s16.blk.npz",
+   "sha256": "02cf5534666c5ece9dd6b45947d889134e5a9eaf91912f1ecfa8007bb41937ff",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s2.blk.npz",
+   "sha256": "1f2c9d05693e804b5223a26220362d552b876ea7cdc2c749e0ae8750a3713f88",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s3.blk.npz",
+   "sha256": "537930117d4b0effd754253faf7739a09d8d0214bfa2cee621e57fba94238cba",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s4.blk.npz",
+   "sha256": "b1eb35524d8eb5bf7c7afb5142fe6f2cd6e61682b2a8765d166852a23d29c515",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s5.blk.npz",
+   "sha256": "b1bd1c76255330a2a18236377312bb1bb10a51a5a91e3accce3640ce9a97effa",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s6.blk.npz",
+   "sha256": "a15de37804035244841cba794c7ff394053d55a6b890f16335749d1545a36735",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s7.blk.npz",
+   "sha256": "21463d3efc8b80add33576b16f4f4424e453e7b8ab7807b8db64ef8f710eb1f1",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s8.blk.npz",
+   "sha256": "05d6368266fc97e4e02d8c0143e606764574a98280b2324badd81f334ace7b99",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/out/h1_quench_r1_g0.04590_L16384_s9.blk.npz",
+   "sha256": "b622900f0fcce12d8d43bfe9cadcb0c4edaa7786fc38cf07af88fcdd0673ee19",
+   "extracted": "per record: interface density of the lattice and of the active phase outside the droplets, absorbed fraction, number of droplets above three radii (analyze_quench.analyse)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/h1_quench_summary.json",
+   "sha256": "c7c2555c99c0fb2f5007c835913c45d415b968220150ff08f851316956ae8f6b",
+   "extracted": "copied whole; rates of regions above three radii with their counts, half times, density of the active phase during the decay"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/section8/s8_5_h1.json",
+   "sha256": "f42ca65284ff97f1d885a0bc4d0ec1a114047e9a565e8ba201232cae3a659973",
+   "extracted": "fits of the rates above radius 500 with the end point held at the reversal of the seeded droplets, and with a free end point"
   },
   {
    "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/analyze_quench.py",
@@ -90,19 +440,19 @@
  "local_data": [
   {
    "path": "figure_data/nucleation/traces.csv",
-   "sha256": "6c66c43c34ff6ce9cd055066f411f8d5644f8a4d2e21823c4a0c9ab91cc840e8"
+   "sha256": "f348c3e884561b91797e9e23a51a84dcd98e0af575712a125784e4f1f91d5722"
   },
   {
    "path": "figure_data/nucleation/quench_summary.json",
-   "sha256": "1f44b6c93f2079161563afe90a705f42210171043d745debd926e7008622e198"
+   "sha256": "c7c2555c99c0fb2f5007c835913c45d415b968220150ff08f851316956ae8f6b"
   },
   {
-   "path": "figure_data/nucleation/rate_fit.json",
-   "sha256": "6daec1e2a828cfdb82ed48ec02c6aed15f5bb114a08a1f099203256873ff66b0"
+   "path": "figure_data/nucleation/rate_fits.json",
+   "sha256": "516e35434fe34f26852446824891fb694cb7be8c79e56878df5ad1529d3f3758"
   },
   {
    "path": "figure_data/nucleation/snapshot.npz",
-   "sha256": "6588344a95f765bd4f69cb3e0656f8ddd7f17ec7ae922f63a1bf9473ef812cad"
+   "sha256": "f78ba706b1953b99eb658fa09c3e6bfab9f952f4f980bcb4cc5dc67a883bf117"
   }
  ]
 }

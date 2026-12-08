@@ -2,19 +2,9 @@
  "description": "Reduced inputs of fig_drop_fates.py (python3 fig_drop_fates.py --rebuild); no new simulations.",
  "sources": [
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/drop_summary.json",
-   "sha256": "be1db0c0ba84e7fac2dc2f7e417bda40fdc8b52f09ab5f2c72148b93b5e6344e",
-   "extracted": "`groups`: per q, kind and seeded radius the number of droplets, of droplets larger at the end than at t_min (grew) and of droplets that fell below radius 100 (gone)"
-  },
-  {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/dropbig_summary.json",
-   "sha256": "5baf309296d1deee26a84a6b0cc7b6727c2813ebaa7dbe1a304e4f301ce9d286",
-   "extracted": "`groups`: per q, kind and seeded radius the number of droplets, of droplets larger at the end than at t_min (grew) and of droplets that fell below radius 100 (gone)"
-  },
-  {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/fit_drop.json",
-   "sha256": "1952d4cedcef1345db92eed3367546bc794beef254e07d21100bdf643650d348",
-   "extracted": "copied whole; s, qstar, D of the pooled fit are used"
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/section8/s8_1_growth_law.json",
+   "sha256": "b2fd2fd37567fcc445373b4d3df377db96001baf51e07055e18f3abfd8c55cb9",
+   "extracted": "r1: counts and counts_active (droplets, grown, vanished per q and seeded radius), R50, R50_active, and s, gstar, D of the pooled fit of the absorbing droplets"
   },
   {
    "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/out/drop_q0.04590_R350.blk.npz",
@@ -45,11 +35,11 @@
  "local_data": [
   {
    "path": "figure_data/drop_fates/fates.csv",
-   "sha256": "a9cd9f8e0576ad91cd5fe02e8cf977376a18d192d6a14e703d02dddd1ee6ca7c"
+   "sha256": "ecb0c1c575d5a6a6034315b5906610ad5277df3f624537356bf9e51a3e3ed3c8"
   },
   {
-   "path": "figure_data/drop_fates/fit_drop.json",
-   "sha256": "1952d4cedcef1345db92eed3367546bc794beef254e07d21100bdf643650d348"
+   "path": "figure_data/drop_fates/law.json",
+   "sha256": "75dc02912811c69584fb8d4289de55464bf47d62e4d633360f8d16af7ddc4410"
   },
   {
    "path": "figure_data/drop_fates/snapshots.npz",

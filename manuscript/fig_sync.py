@@ -14,7 +14,12 @@ not changed.  points.json holds
   near_reversal r = 1, fits restricted to the points next to q* (scan of campaign/firstorder): zero of the
                 straight line through 1/chi at q = 0.04594 ... 0.04600 and q0 of the free-exponent fit at
                 q = 0.04592 ... 0.04600 (figure_data/active_branch/fit_summary.json, keys oz_*)
-No fit of the separation against r is made or drawn.  Outputs: figs/fig_sync.{pdf,png}.
+Version of 2026-12-08: panel (a) shows xi and chi, panel (b) the interface density at the reversal; filled symbols
+and the shaded range mark the update probabilities at which the seeded-droplet test was made.  The value at r = 3/4
+is replaced by the one at the reversal 0.043493 from the runs of campaign/final (constant R075 below).  The
+separation of the extrapolated divergence, panel (b) of the earlier version, is no longer drawn here (the
+earlier figure is kept as figs/fig_sync_separation.{pdf,png} and the series is in fig_lazy.py).
+Outputs: figs/fig_sync.{pdf,png}.
 Run fig_active_branch.py before --copy: it writes the keys oz_* of fit_summary.json.
 """
 import csv
@@ -106,18 +111,34 @@ def reduce():
         local_data=[dict(path="figure_data/sync/points.json", sha256=sha256(DATA / "points.json"))]), indent=2) + "\n")
 
 
+# r = 3/4 at the reversal 0.043493 (campaign/final, eight runs per value; section8/RESULTS.md, items 1 and 10 and Section 4):
+# xi = 130(12) at q = 0.04349 and 103(5) at 0.04350 on 8192^2, 102.6(2.0) at 0.04350 on 16384^2, 113(6) to 109(3) in the
+# unseeded lattices at 0.043495; chi = 7000(560) and 5190(210); rho = 0.2353 and 0.2372.
+R075 = dict(q_star=0.043493, xi=115.0, xi_err=10.0, chi=5900.0, chi_err=500.0, rho=0.2360, rho_err=0.0010)
+DROPLET_TEST = (1.0, 0.75)      # update probabilities at which the seeded-droplet test was made
+
+
 def main():
     if "--copy" in sys.argv:
         reduce()
     d = json.loads((DATA / "points.json").read_text())
-    at, sep, near = d["at_reversal"], d["separation"], d["near_reversal"]
+    at = d["at_reversal"]
+    for x in at:
+        if abs(x["r"] - 0.75) < 1e-9:
+            x.update(xi=R075["xi"], xi_sem=R075["xi_err"], chi=R075["chi"], chi_sem=R075["chi_err"], rho=R075["rho"],
+                     rho_sem=R075["rho_err"], q_star=R075["q_star"], q="interpolated to 0.043493")
 
-    fig, (a, b) = plt.subplots(2, 1, figsize=(3.3, 3.6), sharex=True, gridspec_kw=dict(hspace=0.07))
-    # (a) correlation length (left scale) and susceptibility (right scale = CHI_SCALE x left scale)
-    r = np.array([x["r"] for x in at])
-    a.errorbar(r, [x["xi"] for x in at], [x["xi_sem"] for x in at], fmt="o", color="k", ms=3.3, capsize=1.2, lw=0.6)
-    a.errorbar(r, [x["chi"] / CHI_SCALE for x in at], [x["chi_sem"] / CHI_SCALE for x in at], fmt="s", color="k", mfc="w",
-               ms=3.3, mew=0.6, capsize=1.2, lw=0.6)
+    fig, (a, b) = plt.subplots(2, 1, figsize=(3.3, 3.5), sharex=True, gridspec_kw=dict(hspace=0.07, height_ratios=[1.25, 1]))
+    for ax in (a, b):
+        ax.axvspan(0.66, 1.08, color="0.90", lw=0, zorder=0)
+    for x in at:
+        tested = x["r"] in DROPLET_TEST
+        a.errorbar([x["r"]], [x["xi"]], [x["xi_sem"]], fmt="o", color="k", mfc="k" if tested else "w", ms=3.5, mew=0.7, capsize=1.2, lw=0.6,
+                   zorder=3)
+        a.errorbar([x["r"]], [x["chi"] / CHI_SCALE], [x["chi_sem"] / CHI_SCALE], fmt="s", color="C0", mfc="C0" if tested else "w",
+                   ms=3.3, mew=0.7, capsize=1.2, lw=0.6, zorder=3)
+        b.errorbar([x["r"]], [x["rho"]], [x["rho_sem"]], fmt="o", color="k", mfc="k" if tested else "w", ms=3.5, mew=0.7, capsize=1.2,
+                   lw=0.6, zorder=3)
     a.set(yscale="log", ylim=(0.7, 900), ylabel=r"$\xi$ (lattice spacings)")
     a.tick_params(axis="y", which="both", right=False)
     a2 = a.secondary_yaxis("right", functions=(lambda y: y * CHI_SCALE, lambda y: y / CHI_SCALE))
@@ -127,37 +148,21 @@ def main():
         axis.set_major_locator(matplotlib.ticker.LogLocator(base=10, numticks=10))
         axis.set_minor_locator(matplotlib.ticker.LogLocator(base=10, subs=np.arange(2, 10), numticks=40))
         axis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    a.legend([Line2D([], [], marker="o", color="k", ms=3.3, lw=0), Line2D([], [], marker="s", color="k", mfc="w", ms=3.3, mew=0.6, lw=0)],
+    a.legend([Line2D([], [], marker="o", color="k", ms=3.5, lw=0), Line2D([], [], marker="s", color="C0", ms=3.3, lw=0)],
              [r"$\xi$ (left scale)", r"$\chi$ (right scale)"], loc="lower left", handletextpad=0.2, borderaxespad=0.6)
-
-    # (b) separation of the extrapolated divergence from the reversal, in percent
-    for x in sep:
-        b.errorbar([x["r"]], [100 * x["line"]], [100 * x["line_err"]], fmt="s", color="k", ms=3.3, capsize=1.3, lw=0.7, zorder=3)
-        err = None if x["free_range"] is None else [[100 * (x["free"] - x["free_range"][0])], [100 * (x["free_range"][1] - x["free"])]]
-        b.errorbar([x["r"] + 0.03], [100 * x["free"]], err, fmt="o", color="k", mfc="w", ms=3.0, mew=0.6, capsize=1.0, lw=0.6, zorder=3)
-    lo, hi = (100 * v for v in near["range"])
-    b.plot([near["r"] - 0.03] * 2, [lo, hi], "-", color=NEAR_COLOR, lw=2.6, solid_capstyle="butt", zorder=2)
-    b.set(xlabel=r"update probability $r$", ylabel=r"$1-q_s/q^*$ (%)", xlim=(0, 1.08), ylim=(0, 0.7))
+    a.text(0.87, 420, "droplet test", fontsize=6.3, color="0.3", ha="center", va="center")
+    b.set(xlabel=r"update probability $r$", ylabel=r"$\rho$ at the reversal", xlim=(0, 1.08), ylim=(0, 0.33))
     b.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
     b.set_xticklabels(["0", "1/4", "1/2", "3/4", "1"])
-    b.legend([Line2D([], [], marker="s", color="k", ms=3.3, lw=0), Line2D([], [], marker="o", color="k", mfc="w", ms=3.0, mew=0.6, lw=0),
-              Line2D([], [], marker="|", color=NEAR_COLOR, ms=7.5, mew=2.6, lw=0)],
-             [r"straight-line fit of $1/\chi_L$", "free exponent", r"$r=1$: fits next to $q^*$"],
-             loc="upper left", bbox_to_anchor=(0.0, 0.88), handlelength=1.0, handletextpad=0.5, borderaxespad=0.6)
+    b.yaxis.set_minor_locator(matplotlib.ticker.MultipleLocator(0.05))
     a.text(0.03, 0.96, "(a)", transform=a.transAxes, ha="left", va="top")
-    b.text(0.03, 0.96, "(b)", transform=b.transAxes, ha="left", va="top")
+    b.text(0.03, 0.94, "(b)", transform=b.transAxes, ha="left", va="top")
     for ext in ("pdf", "png"):
         fig.savefig(BASE / "figs" / f"fig_sync.{ext}", **({"dpi": 220} if ext == "png" else {}))
 
     for x in at:
-        print(f"r = {x['r']:<4g} q = {x['q']} ({100 * x['q_over_q_star_minus_1']:+.3f}% from q* = {x['q_star']:.6f})  "
+        print(f"r = {x['r']:<4g} q = {x['q']} (q* = {x['q_star']:.6f})  "
               f"xi = {x['xi']:.1f}({x['xi_sem']:.1f})  chi = {x['chi']:.5g}({x['chi_sem']:.3g})  rho = {x['rho']:.4f}({x['rho_sem']:.4f})")
-    for x in sep:
-        rng = "" if x["free_range"] is None else f" [{100 * x['free_range'][0]:.3f}, {100 * x['free_range'][1]:.3f}]"
-        print(f"r = {x['r']:<4g} 1 - q_s/q*: straight line {100 * x['line']:.3f}({100 * x['line_err']:.3f})%   "
-              f"free exponent {100 * x['free']:.3f}%{rng}")
-    print(f"r = 1, fits next to q*: straight line zero {near['line']['q_s']:.6f}({near['line']['q_s_err']:.1e}) -> "
-          f"{100 * near['line']['separation']:.3f}%;  free exponent q0 = {near['free']['q0']:.6f} -> {100 * near['free']['separation']:.3f}%")
 
 
 if __name__ == "__main__":

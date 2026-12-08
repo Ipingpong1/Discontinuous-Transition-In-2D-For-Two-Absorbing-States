@@ -1,24 +1,25 @@
 """Seeded droplets at p = alpha = 1/2, r = 1: fate against q and seeded radius, and pictures of two droplets.
 
-    python3 fig_drop_fates.py            plot from figure_data/drop_fates
-    python3 fig_drop_fates.py --rebuild  first rebuild that folder from campaign/firstorder, then plot
+    python3 fig_drop_fates.py                    plot from figure_data/drop_fates
+    python3 fig_drop_fates.py --rebuild          first rebuild fates.csv and law.json from campaign/final, then plot
+    python3 fig_drop_fates.py --rebuild-pictures also rebuild snapshots.npz from campaign/firstorder
 
 (a) One marker per q and seeded radius: fraction of the droplets that are larger at the end of the run
-than at t = 1e5 (2e5 on the 16384^2 lattices), with the counts grew/n.  Circles: discs of an absorbing
-state cut into the stationary active phase; squares: patches of the active phase kept in an absorbing
-background.  Curves: critical radius D / (s |q* - q|) of the pooled growth law (fit_drop.json).
+than at t = 1e5 (2e5 on the 16384^2 lattices), one droplet per lattice, 16 lattices per point (8 for
+q >= 0.04594), with the number that grew.  Circles: discs of an absorbing state cut into the stationary
+active phase; squares: patches of the active phase kept in an absorbing background.  Diamonds: radius
+R_50 at which half grow (logistic fit of the counts, 68% interval).  Curves: critical radius
+D / (s |q* - q|) of the pooled growth law of the absorbing droplets.
 (b) Block maps (16 x 16 sites) around two droplets of the runs drop_q0.04590_R350 and
-drop_q0.04590_R1000 at four times.
+drop_q0.04590_R1000 of the earlier series (campaign/firstorder) at four times.
 
-Data folder (written by --rebuild): fates.csv (the `groups` of drop_summary.json and
-dropbig_summary.json), fit_drop.json (copy), snapshots.npz (windows of the block maps and the radius
-of the two droplets against time), provenance.json.  Outputs: figs/fig_drop_fates.{pdf,png}.
+Data folder: fates.csv and law.json (from campaign/final/analysis/section8/s8_1_growth_law.json),
+snapshots.npz (windows of the block maps), provenance.json.  Outputs: figs/fig_drop_fates.{pdf,png}.
 """
 import csv
 import hashlib
 import json
 import os
-import shutil
 import sys
 from pathlib import Path
 
@@ -34,7 +35,7 @@ from matplotlib.lines import Line2D
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "figure_data" / "drop_fates"
 SRC = Path.home() / "Desktop" / "dn" / "campaign" / "firstorder"
-SUMMARIES = ("drop/drop_summary.json", "drop/dropbig_summary.json")
+S8 = Path.home() / "Desktop" / "dn" / "campaign" / "final" / "analysis" / "section8"
 # pictures: run, task list, index of the disc in the run, half width of the window in sites
 PICTURES = {"heal": ("drop_q0.04590_R350", "drop/tasks_drop.tsv", 3, 960),
             "grow": ("drop_q0.04590_R1000", "drop/tasks_drop.tsv", 3, 1920)}
@@ -62,28 +63,45 @@ def sha256(path):
     return h.hexdigest()
 
 
-def rebuild():
+def rebuild(pictures=False):
     DATA.mkdir(parents=True, exist_ok=True)
     sources = []
+    s8 = S8 / "s8_1_growth_law.json"
+    r1 = json.loads(s8.read_text())["r1"]
     rows = []
-    for rel in SUMMARIES:
-        d = json.loads((SRC / rel).read_text())
-        for g in d["groups"]:
-            rows.append(dict(q=g["q"], kind=g.get("kind", "absorbing"), R0=f"{g['R0']:.0f}", n=g["n"], grew=g["grew"],
-                             gone=g["vanished"], R_tmin=f"{g['R_tmin']:.1f}", R_end=f"{g['R_end']:.1f}",
-                             t_min=f"{d['tmin']:.0f}", t_end=f"{g['t_end']:.0f}",
-                             L=16384 if "dropbig" in rel else 8192, source=Path(rel).name))
-        sources.append(dict(path=str(SRC / rel), sha256=sha256(SRC / rel),
-                            extracted="`groups`: per q, kind and seeded radius the number of droplets, of droplets larger "
-                                      "at the end than at t_min (grew) and of droplets that fell below radius 100 (gone)"))
+    for kind, key in (("absorbing", "counts"), ("active", "counts_active")):
+        for k, (n, grew, gone) in r1[key].items():
+            q, R0 = k.split("_")
+            big = kind == "absorbing" and float(q) > 0.045925
+            rows.append(dict(q=q, kind=kind, R0=R0, n=n, grew=grew, gone=gone, L=16384 if big else 8192))
+    rows.sort(key=lambda r: (r["kind"], r["q"], float(r["R0"])))
     with open(DATA / "fates.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    shutil.copy(SRC / "drop/fit_drop.json", DATA / "fit_drop.json")
-    sources.append(dict(path=str(SRC / "drop/fit_drop.json"), sha256=sha256(SRC / "drop/fit_drop.json"),
-                        extracted="copied whole; s, qstar, D of the pooled fit are used"))
-    # pictures: windows of the block maps around one seeded disc, and the radius of that droplet against time
+    fit = r1["absorbing"]
+    law = dict(s=fit["s"], qstar=fit["gstar"], D=fit["D"], intervals=fit["intervals"], n_droplets=fit["n"], lattices=fit["lattices"],
+               R50={q: v for q, v in r1["R50"].items() if v and float(q) < fit["gstar"] - 1.5e-6},
+               R50_active={q: v for q, v in r1["R50_active"].items() if v})
+    (DATA / "law.json").write_text(json.dumps(law, indent=1) + "\n")
+    sources.append(dict(path=str(s8), sha256=sha256(s8),
+                        extracted="r1: counts and counts_active (droplets, grown, vanished per q and seeded radius), R50, "
+                                  "R50_active, and s, gstar, D of the pooled fit of the absorbing droplets"))
+    if pictures:
+        sources += rebuild_pictures()
+    else:       # keep the record of the pictures
+        old = json.loads((DATA / "provenance.json").read_text())["sources"] if (DATA / "provenance.json").exists() else []
+        sources += [x for x in old if "firstorder" in x["path"] and "summary" not in x["path"] and "fit_drop" not in x["path"]]
+    local = [dict(path=f"figure_data/drop_fates/{n}", sha256=sha256(DATA / n)) for n in ("fates.csv", "law.json", "snapshots.npz")]
+    (DATA / "provenance.json").write_text(json.dumps(dict(
+        description="Reduced inputs of fig_drop_fates.py (python3 fig_drop_fates.py --rebuild); no new simulations.",
+        sources=sources, local_data=local), indent=1) + "\n")
+    print("rebuilt", DATA)
+
+
+def rebuild_pictures():
+    """Windows of the block maps around one seeded disc, and the radius of that droplet against time."""
+    sources = []
     sys.dont_write_bytecode = True            # the campaign directory is read-only for this script
     sys.path.insert(0, str(SRC / "drop"))
     import analyze_drop
@@ -115,32 +133,12 @@ def rebuild():
                                       "deficit and component radius of that droplet at every record (analyze_drop.radii)"))
     for rel in sorted(set(p[1] for p in PICTURES.values())) + ["drop/analyze_drop.py", "drop/carve.py"]:
         sources.append(dict(path=str(SRC / rel), sha256=sha256(SRC / rel),
-                            extracted="disc centres of the two runs" if rel.endswith(".tsv") else "code imported by --rebuild"))
+                            extracted="disc centres of the two runs" if rel.endswith(".tsv") else "code imported by --rebuild-pictures"))
     np.savez_compressed(DATA / "snapshots.npz", **out)
-    local = [dict(path=f"figure_data/drop_fates/{n}", sha256=sha256(DATA / n)) for n in ("fates.csv", "fit_drop.json", "snapshots.npz")]
-    (DATA / "provenance.json").write_text(json.dumps(dict(
-        description="Reduced inputs of fig_drop_fates.py (python3 fig_drop_fates.py --rebuild); no new simulations.",
-        sources=sources, local_data=local), indent=1) + "\n")
-    print("rebuilt", DATA)
+    return sources
 
 
-# Count labels.  Default: to the left of the marker for q <= 0.04592, to the right for the other columns.
-# Exceptions keep the labels clear of the two curves, of the line at q* and of each other:
-# (side, vertical shift in points), side = L, R (beside), A, B (centred above, below), BL, BR (below, to one side).
-PLACE = {("0.04588", "absorbing", 250): ("B", 0.0), ("0.04588", "absorbing", 350): ("L", -0.6),
-         ("0.04588", "absorbing", 400): ("L", 0.9),
-         ("0.04590", "absorbing", 350): ("B", 0.0), ("0.04590", "absorbing", 450): ("R", -1.5),
-         ("0.04590", "absorbing", 500): ("L", 1.0),
-         ("0.04592", "absorbing", 700): ("B", 0.0), ("0.04592", "absorbing", 1100): ("L", -1.7),
-         ("0.04592", "absorbing", 1200): ("L", 1.7),
-         ("0.04593", "absorbing", 3000): ("L", 0.0), ("0.04593", "absorbing", 4000): ("L", 0.0),
-         ("0.04593", "absorbing", 5000): ("L", 0.0),
-         ("0.04594", "absorbing", 3000): ("BR", -2.6),
-         ("0.04596", "absorbing", 500): ("A", 0.0),
-         ("0.04598", "active", 450): ("R", 1.6), ("0.04600", "active", 300): ("BL", 0.0)}
-# the absorbing droplets and the active patches of radius 500 at q = 0.04596 share one position: drawn side by side
-DODGE = {("0.04596", "absorbing", 500): -2.6e-6, ("0.04596", "active", 500): 2.6e-6}
-COUNT_SIZE = 5.5                   # points in the figure; 6.4 pt when the figure is set 7 in wide
+COUNT_SIZE = 5.3                   # size of the count labels in points
 
 
 def area(n):
@@ -149,11 +147,11 @@ def area(n):
 
 
 def main():
-    if "--rebuild" in sys.argv:
-        rebuild()
+    if "--rebuild" in sys.argv or "--rebuild-pictures" in sys.argv:
+        rebuild("--rebuild-pictures" in sys.argv)
     rows = list(csv.DictReader(open(DATA / "fates.csv")))
-    fit = json.loads((DATA / "fit_drop.json").read_text())
-    s, qs, D = fit["s"], fit["qstar"], fit["D"]
+    law = json.loads((DATA / "law.json").read_text())
+    s, qs, D = law["s"], law["qstar"], law["D"]
     snap = np.load(DATA / "snapshots.npz")
     images = []
 
@@ -169,22 +167,25 @@ def main():
         for r in rows:
             if r["kind"] != kind:
                 continue
-            key = (r["q"], kind, int(r["R0"]))
-            x, y, n, grew = float(r["q"]) + DODGE.get(key, 0.0), float(r["R0"]), int(r["n"]), int(r["grew"])
+            x, y, n, grew = float(r["q"]), float(r["R0"]), int(r["n"]), int(r["grew"])
+            left = kind == "absorbing"                       # labels: absorbing droplets to the left, patches to the right
+            if r["q"] == "0.04596":                          # both kinds were seeded at this q: drawn side by side
+                x += -2.6e-6 if kind == "absorbing" else 2.6e-6
             sc = a.scatter([x], [y], c=[grew / n], s=area(n), cmap=cmap, vmin=0, vmax=1, marker=marker,
                            edgecolor="k", linewidth=0.35, zorder=3)
-            off = 0.5 * np.sqrt(area(n)) * (1.13 if marker == "o" else 1.0) + 1.0
-            side_, dy = PLACE.get(key, ("L" if float(r["q"]) < 0.045925 else "R", 0.0))
-            xy, ha, va = {"L": ((-off, dy), "right", "center_baseline"), "R": ((off, dy), "left", "center_baseline"),
-                          "A": ((0.0, off + 0.3), "center", "bottom"), "B": ((0.0, -off - 0.3), "center", "top"),
-                          "BL": ((1.5, -off - 0.3 + dy), "right", "top"), "BR": ((0.3, -off - 0.3 + dy), "left", "top")}[side_]
-            a.annotate(f"{grew}/{n}", (x, y), textcoords="offset points", xytext=xy, ha=ha, va=va, fontsize=COUNT_SIZE, zorder=4)
+            off = 0.5 * np.sqrt(area(n)) + 1.2
+            a.annotate(f"{grew}", (x, y), textcoords="offset points", xytext=(-off if left else off, 0.0),
+                       ha="right" if left else "left", va="center_baseline", fontsize=COUNT_SIZE, zorder=4)
+    for key, col in (("R50", "k"), ("R50_active", "k")):
+        for q, v in law[key].items():
+            a.errorbar([float(q) + (2.6e-6 if q == "0.04596" else 0.0)], [v["R50"]], [[v["R50"] - v["lo"]], [v["hi"] - v["R50"]]], fmt="D", color=col, mfc="w", ms=3.0,
+                       mew=0.7, capsize=1.6, lw=0.8, zorder=5)
     qq = np.linspace(0.04586, qs - 1e-7, 600)
     a.plot(qq, D / (s * (qs - qq)), "k-", lw=0.9, zorder=2)
     qq = np.linspace(qs + 1e-7, 0.04602, 600)
     a.plot(qq, D / (s * (qq - qs)), "k:", lw=0.9, zorder=2)
     a.axvline(qs, color="0.45", ls="--", lw=0.7, zorder=1)
-    a.set(yscale="log", xlim=(0.045867, 0.046013), ylim=(165, 7400), xlabel=r"$q$", ylabel=r"seeded radius $R$")
+    a.set(yscale="log", xlim=(0.045867, 0.046013), ylim=(150, 7400), xlabel=r"$q$", ylabel=r"seeded radius $R_0$")
     a.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(4e-5))
     a.xaxis.set_minor_locator(matplotlib.ticker.MultipleLocator(1e-5))
     a.xaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%.5f"))
@@ -192,14 +193,15 @@ def main():
     a.set_yticklabels(["200", "500", "1000", "2000", "5000"])
     a.yaxis.set_minor_locator(matplotlib.ticker.FixedLocator([300, 400, 600, 700, 800, 900, 3000, 4000, 6000, 7000]))
     a.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    a.text(qs + 1.3e-6, 196, r"$q^*$", fontsize=8, ha="left", va="center")
+    a.text(qs + 1.3e-6, 176, r"$q^*$", fontsize=8, ha="left", va="center")
     handles = [Line2D([], [], marker="o", ls="", mfc="0.8", mec="k", mew=0.35, ms=3.8, label="absorbing droplet"),
-               Line2D([], [], marker="s", ls="", mfc="0.8", mec="k", mew=0.35, ms=3.5, label="active patch")]
+               Line2D([], [], marker="s", ls="", mfc="0.8", mec="k", mew=0.35, ms=3.5, label="active patch"),
+               Line2D([], [], marker="D", ls="", mfc="w", mec="k", mew=0.7, ms=3.0, label=r"$R_{50}$")]
     leg = a.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.085, 1.005), handlelength=1.5, labelspacing=0.2,
                    borderpad=0.3, handletextpad=0.5)
     a.add_artist(leg)
-    handles = [Line2D([], [], color="k", ls="-", lw=0.9, label=r"$R_c=D/[s(q^*-q)]$"),
-               Line2D([], [], color="k", ls=":", lw=0.9, label=r"$R_c=D/[s(q-q^*)]$")]
+    handles = [Line2D([], [], color="k", ls="-", lw=0.9, label=r"$D/[s(q^*-q)]$"),
+               Line2D([], [], color="k", ls=":", lw=0.9, label=r"$D/[s(q-q^*)]$")]
     a.legend(handles=handles, loc="upper right", bbox_to_anchor=(1.0, 0.80), handlelength=1.6, labelspacing=0.25,
              borderpad=0.3, handletextpad=0.5)
     cax = a.inset_axes([0.665, 0.915, 0.30, 0.032])
@@ -266,7 +268,9 @@ def main():
             im.set_interpolation("none" if ext == "pdf" else "antialiased")
         fig.savefig(BASE / "figs" / f"fig_drop_fates.{ext}", **({"dpi": 220} if ext == "png" else {}))
 
-    print(f"pooled fit: s = {s:.3f}, q* = {qs:.6f}, D = {D:.4f}")
+    print(f"pooled fit of the absorbing droplets: s = {s:.3f}, q* = {qs:.7f}, D = {D:.4f}")
+    for key in ("R50", "R50_active"):
+        print(key + ": " + "; ".join(f"q={q} {v['R50']:.0f} [{v['lo']:.0f}, {v['hi']:.0f}]" for q, v in law[key].items()))
     for kind in ("absorbing", "active"):
         print(f"{kind}: " + "; ".join(f"q={r['q']} R={r['R0']} {r['grew']}/{r['n']}" for r in rows if r["kind"] == kind))
     for key in ("heal", "grow"):

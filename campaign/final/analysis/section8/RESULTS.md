@@ -458,3 +458,33 @@ r = 1/2 and 1/4 (xi 216 and 320) the 31-hour design would not return a usable D.
 - Sensitivity of the growth criterion (issue 12: radius definition, t_min, block size) for the new
   series. R_50 from the counts and the per-q fits bound it at 10 to 15% for the critical radii.
 - Figures. The JSON files hold everything the listed figures need (counts, R_50, per-q fits, rates).
+
+## Addendum of 2026-12-08 (written during the rewrite of the manuscript)
+
+1. **p = 0.9: one run was missing from the reduction.** `../lad_p09_summary.json` (2026-12-05) lacks
+   `lad_p09_g0.01203_R1600_s2` (four droplets; cut at a time limit, resubmitted as job 25770970,
+   complete on disk). `lad_p09_summary_full.json` is the same reduction (`analyze_drop.py` unchanged,
+   t_min 3e5) with all 192 runs, and `s8_common.py` now uses it. `s8_1`, `s8_4` and `s8_7` were run
+   again; the earlier outputs are kept as `*.before_p09_full.*`. Changes at p = 0.9: 528 droplets on
+   167 lattices (was 524 / 166); s = 16.48 [15.72, 17.49] (was 16.66); g* = 0.0120210
+   [0.0120204, 0.0120216] (was 0.0120209); D = 0.215 [0.208, 0.224] (was 0.217); D / s = 0.01307;
+   critical radii 726, 1004, 1631; 0 of 40 droplets grown at q = 0.01203 (was 0 of 36); active
+   patches against the absorbing law: 1377 / 1455 = 0.95 and 776 / 689 = 1.13 (were 0.96 and 1.14);
+   per-q fit at 0.01203: a = -1.11(22)e-4, D = 0.242(33); D with g* and s fixed: absorbing 0.215,
+   0.224 (R < 600), 0.211 (R >= 600); active 0.224, 0.285, 0.199; by state 0.227 against 0.204
+   (2.7 sigma). Everything else in this file is unchanged. All changes are inside the quoted
+   intervals. The manuscript uses the new values.
+2. **Issue 12, sensitivity of the growth criterion** (`s8_9_sensitivity.py`, `.log`, `.json`; cache
+   `s8_9_series.npz`): the radius of every absorbing droplet (992 runs) was recomputed from the
+   block maps with `analyze_drop.radii`, also with doubled blocks, and the counts repeated under
+   seven variants (t_min doubled and halved, positive fitted rate, final radius above the seeded
+   radius, run cut at 3/4, connected absorbed region, doubled blocks). The base criterion
+   reproduces the R_50 of Section 1 exactly. Largest change of R_50: 6% (p = 1/2), 10% (p = 0.9),
+   12% (second rule; 15% at eta = 0.012835), 7% (r = 3/4). Fit parameters change by at most 2%
+   (p = 1/2) and 6% (second rule, run cut at 3/4: s 11.43, D 0.062); g* moves by at most 7e-7.
+   Droplets counted as grown at eta = 0.01285: 2 to 7 of 40 depending on the variant.
+3. **Reversal point from the counts alone** (`s8_10_r50_line.py`): a weighted straight line through
+   1 / R_50 against g vanishes at 0.0459403(8) (p = 1/2), 0.0120219(11) (p = 0.9), 0.0128493(5)
+   (second rule), 0.0434938(15) (r = 3/4), within 1e-6 of the values from the rates. It uses no
+   growth rate. For the active patches (two or three values each) the same line gives 0.0459371(28),
+   0.0120171(29), 0.012832(13), 0.0434907(57).

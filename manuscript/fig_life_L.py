@@ -10,6 +10,10 @@ tau = exposure / events; life_fits.json (life_fits.py) the maximum-likelihood fi
 "q/Lmin/form", with the Poisson deviance.  No simulation or fit is rerun: the script only evaluates the
 stored fits, recomputes their deviance from the stored events and exposures as a check, and writes
 figure_data/life_L/summary.json and figs/fig_life_L.{pdf,png}.
+
+Panel (c), the turnover of the lifetime below the reversal (campaign/final, series lifeD, lifeE and h3_life):
+turnover.json is a copy of campaign/final/analysis/section8/s8_6_h3.json (mean lifetime per q and L with its
+standard error over runs, every run decayed; half time of the quenches on 16384^2 sites).
 """
 import hashlib
 import json
@@ -29,6 +33,8 @@ from matplotlib.lines import Line2D
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "figure_data" / "life_L"
 SRC = Path.home() / "Desktop" / "dn" / "campaign" / "firstorder"
+H3 = Path.home() / "Desktop" / "dn" / "campaign" / "final" / "analysis" / "section8" / "s8_6_h3.json"
+H3_STYLE = {"0.04586": ("v", "C2"), "0.04588": ("D", "C3")}
 FILES = {"life_summary.json": "per (q, L): runs, events (density below 0.14), exposure, tau = exposure / events",
          "life_fits.json": "fits 'q/64/power*exp' (three q) and '0.04594/64/voter': parameters, errors, deviance"}
 QSTAR = "0.04594"
@@ -58,9 +64,14 @@ def copy():
         shutil.copy(SRC / name, DATA / name)
         sources.append(dict(path=str(SRC / name), sha256=sha256(SRC / name), local=f"figure_data/life_L/{name}",
                             local_sha256=sha256(DATA / name), extracted=what))
+    shutil.copy(H3, DATA / "turnover.json")
+    sources.append(dict(path=str(H3), sha256=sha256(H3), local="figure_data/life_L/turnover.json",
+                        local_sha256=sha256(DATA / "turnover.json"),
+                        extracted="per q (0.04586, 0.04588) and L: runs, mean lifetime, standard error, median, coefficient of "
+                                  "variation; half time of the quenches; position of the maximum"))
     (DATA / "provenance.json").write_text(json.dumps(dict(
         description="Verbatim copies of the reduced lifetime tables of campaign/firstorder (test 3, series lifeA, "
-                    "lifeB, lifeC) for fig_life_L.py; no simulation or fit is rerun.",
+                    "lifeB, lifeC) and of the turnover table of campaign/final for fig_life_L.py; no simulation or fit is rerun.",
         commands=["python3 life_reduce.py lifeA lifeB lifeC --json life_summary.json",
                   "python3 life_fits.py lifeA lifeB lifeC --json life_fits.json"],
         sources=sources), indent=2) + "\n")
@@ -101,7 +112,7 @@ def main():
         summary["fits"][f"{q}/{LMIN}/{form}"] = dict(par=f["par"], err=f["err"], deviance=f["deviance"], dof=f["dof"],
                                                      deviance_recomputed=dev)
 
-    fig, (a, b) = plt.subplots(2, 1, figsize=(3.4, 4.0), sharex=True, gridspec_kw=dict(hspace=0.07, height_ratios=[1.35, 1]))
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.35), gridspec_kw=dict(wspace=0.38))
     LL = np.linspace(56, 520, 200)
     for q, (marker, color, dx) in STYLE.items():
         p = fits[f"{q}/{LMIN}/power*exp"]["par"]
@@ -124,8 +135,11 @@ def main():
     a.plot(LL, np.exp(av + voter(LL)), "--", color="k", lw=0.8, zorder=1)
     b.plot(LL, np.full_like(LL, np.exp(av)), "--", color="k", lw=0.8, zorder=1)
 
-    a.set(yscale="log", ylabel=r"lifetime $\tau$ (steps)", ylim=(7e3, 6e9))
+    a.set(yscale="log", xlabel=r"$L$", ylabel=r"lifetime $\tau$ (steps)", xlim=(32, 544), ylim=(7e3, 6e9))
+    a.set_xticks(range(64, 513, 64))
     b.set(yscale="log", xlabel=r"$L$", ylabel=r"$\tau/(L^2\ln L)$", xlim=(32, 544), ylim=(0.5, 3e3))
+    for ax in (a, b):
+        ax.tick_params(axis="x", labelsize=6.0)
     b.set_xticks(range(64, 513, 64))
     a.set_yticks([1e4, 1e5, 1e6, 1e7, 1e8, 1e9])
     for ax in (a, b):
@@ -135,11 +149,31 @@ def main():
     labels = [f"$q={q}$" + (r"$\,=q^*$" if q == QSTAR else "") for q in STYLE]
     handles.append(Line2D([], [], color="k", ls="--", lw=0.8))
     labels.append(r"$\propto L^2\ln L$, at $q^*$")
-    a.legend(handles, labels, loc="lower right", handlelength=2.4, handletextpad=0.5, borderaxespad=0.6, labelspacing=0.35)
-    b.text(0.97, 0.06, "open symbols: not all 64 runs\n" + r"decayed within $2\times10^7$ steps", transform=b.transAxes,
-           ha="right", va="bottom", fontsize=6.3, color="0.3", linespacing=1.25)
-    a.text(0.03, 0.96, "(a)", transform=a.transAxes, ha="left", va="top")
-    b.text(0.03, 0.94, "(b)", transform=b.transAxes, ha="left", va="top")
+    a.legend(handles, labels, loc="lower right", handlelength=2.0, handletextpad=0.4, borderaxespad=0.4, labelspacing=0.3, fontsize=5.8)
+    a.text(0.04, 0.96, "(a)", transform=a.transAxes, ha="left", va="top")
+    b.text(0.04, 0.96, "(b)", transform=b.transAxes, ha="left", va="top")
+    # (c) turnover below the reversal
+    turn = json.loads((DATA / "turnover.json").read_text())
+    summary["turnover"] = {}
+    for q, (marker, color) in H3_STYLE.items():
+        rows = turn[q]["rows"]
+        L = np.array(sorted(int(k) for k in rows))
+        m = np.array([rows[str(k)]["mean"] for k in L]); e = np.array([rows[str(k)]["se"] for k in L])
+        c.errorbar(L, m, e, fmt=marker + "-", color=color, ms=3.2, mew=0.7, capsize=1.2, lw=0.8, zorder=3,
+                   label=fr"$q={q}$, $R_c={turn[q]['Rc']:.0f}$")
+        c.axhline(turn[q]["half_time"], color=color, ls=":", lw=0.9, zorder=1)
+        c.axvline(turn[q]["Lmax_over_Rc"] * turn[q]["Rc"], ymin=0, ymax=0.06, color=color, lw=1.2, zorder=2)
+        summary["turnover"][q] = dict(Rc=turn[q]["Rc"], half_time=turn[q]["half_time"], Lmax=turn[q]["Lmax"],
+                                      Lmax_over_Rc=turn[q]["Lmax_over_Rc"], Lmax_over_Rc_int=turn[q]["Lmax_over_Rc_int"],
+                                      points=[dict(L=int(k), mean=rows[str(k)]["mean"], se=rows[str(k)]["se"], cv=rows[str(k)]["cv"],
+                                                   n=rows[str(k)]["n"]) for k in L])
+    c.set(xscale="log", yscale="log", xlabel=r"$L$", ylabel=r"lifetime $\tau$ (steps)", xlim=(52, 5200), ylim=(8e3, 2.5e8))
+    c.set_xticks([64, 128, 256, 512, 1024, 2048, 4096])
+    c.set_xticklabels(["64", "128", "256", "512", "1024", "2048", "4096"])
+    c.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    c.legend(loc="lower right", handlelength=2.0, handletextpad=0.4, borderaxespad=0.4, labelspacing=0.3, fontsize=5.8)
+    c.text(0.04, 0.96, "(c)", transform=c.transAxes, ha="left", va="top")
+    c.tick_params(axis="x", labelsize=6.0)
     for ext in ("pdf", "png"):
         fig.savefig(BASE / "figs" / f"fig_life_L.{ext}", **({"dpi": 220} if ext == "png" else {}))
 

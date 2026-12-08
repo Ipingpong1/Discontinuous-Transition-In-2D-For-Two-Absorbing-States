@@ -24,7 +24,9 @@ OLD = AN.parent.parent / "firstorder" / "drop"     # series of November (old dro
 # condition -> summaries, update probability r, name of the control parameter
 COND = {
     "r1": dict(files=[AN / "h2_drop_summary.json", AN / "h2_drop16_summary.json"], r=1.0, label="p = 1/2, r = 1 (H2)"),
-    "p09": dict(files=[AN / "lad_p09_summary.json", AN / "ladact2_p09_summary.json"], r=1.0, label="p = 0.9"),
+    # lad_p09_summary_full.json: reduced again on 2026-12-08 with the run lad_p09_g0.01203_R1600_s2 (resubmitted as
+    # job 25770970 and complete), which ../lad_p09_summary.json lacks
+    "p09": dict(files=[HERE / "lad_p09_summary_full.json", AN / "ladact2_p09_summary.json"], r=1.0, label="p = 0.9"),
     "eta": dict(files=[AN / "lad_eta_summary.json"], r=1.0, label="second rule"),
     "r075": dict(files=[HERE / "lad_r075_summary_full.json"], r=0.75, label="r = 3/4"),
 }

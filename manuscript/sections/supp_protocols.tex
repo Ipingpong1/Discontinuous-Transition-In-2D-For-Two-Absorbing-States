@@ -70,9 +70,9 @@ the sample. Event counts and systematic fitting-window checks are reported
 separately.
 
 \textit{Supplementary workstation series.} The lifetimes below $q^*$
-(Sec.~\ref{M-sec:decay}), the second rule (Sec.~\ref{M-sec:eta}), the
+(Sec.~\ref{sec:swindow}), rule~U in shorter runs (Sec.~\ref{sec:seta}), the
 series with update probability $r<1$ and their $r=1$ control
-(Sec.~\ref{M-sec:lazy}), and the additional front and bulk runs listed in
+(Sec.~\ref{sec:slazy}), and the additional front and bulk runs listed in
 Table~\ref{tab:series} use the same CPU code, one thread per run, on a
 16-thread workstation. Seeds are fixed in advance by the task manifests,
 and every run of a manifest is analyzed. Bulk runs whose only purpose is a
@@ -106,7 +106,7 @@ Lifetimes below $q^*$ & bulk, $L=512$, 1024 & $q=0.04560$, 0.04570, 0.04578, 0.0
  & bulk, $L=4096$ & $q=0.04570$, 0.04578 & 4 & $2\times10^6$ \\
 Quench from $q=0.0462$ & bulk, $L=1024$ & $q=0.04570$, 0.04578, 0.04586 & 8 & $2\times10^6$ \\
 Front reversal, 16 runs & strip, $2048\times2048$ & $q=0.04592$, 0.04594, 0.04596 & 16 & $2\times10^6$ \\
-Second rule, Eq.~(\ref{M-eq:eta}) & strip, $2048\times4096$ & nine $\eta$ in 0.01268--0.01316 & 4 & $5\times10^5$ \\
+Rule~U, Eq.~(\ref{M-eq:eta}) & strip, $2048\times4096$ & nine $\eta$ in 0.01268--0.01316 & 4 & $5\times10^5$ \\
  & bulk, $L=1024$ & fourteen $\eta$ in 0.01270--0.01450 & 8 & $10^6$ \\
  & bulk, $L=2048$ & $\eta=0.01286$, 0.01290 & 4 & $2\times10^6$ \\
  & bulk, $L=2048$ & $\eta=0.01270$, 0.01276 & 8 & $10^6$ \\

@@ -1,162 +1,87 @@
-\section{Discontinuous transition at $p=\alpha=1/2$}
+\section{The transition of rule V at $p=\alpha=1/2$}
 \label{sec:flagship}
-\subsection{Overview}
-\label{sec:overview}
 
-Figure~\ref{fig:active} summarizes the transition. For $q\ge0.0459$,
-random initial conditions settle onto an active branch whose interface
-density is the same at all sizes from $L=1024$ to 16384 within a few
-parts in a thousand [Fig.~\ref{fig:active}(a)]. At the lower
-probabilities sampled there, $q\le0.045441$, the active phase decays and
-the late-window density is small; it then depends on the observation
-window, because the system is coarsening toward the absorbing states.
-Planar fronts between the active phase and an absorbing phase retreat at
-lower $q$ and advance at higher $q$ [Fig.~\ref{fig:active}(c)]. Long
-runs on large lattices (Sec.~\ref{sec:fronts}) place the reversal at
-\begin{equation}
- q^*=0.04594(2),
- \label{eq:qstar}
-\end{equation}
-where the bulk active phase has $\rho=0.287$, a correlation length of 51
-lattice spacings, and is stationary (Sec.~\ref{sec:bulk}).
-
-A front reversal at a point where the active phase is stationary
-suggests coexistence but does not establish it, because the fronts are
-prepared by hand. The argument of this section is completed by three
-further observations. First, each phase withstands a small droplet of
-the other and gives way to a large one. Below $q^*$ an absorbing droplet
-in the active phase heals if its radius is below a critical value $R_c$
-and grows if it is above, and $R_c$ diverges as $q\to q^*$; above $q^*$
-the same holds for an active patch in an absorbing phase
-(Sec.~\ref{sec:drops}). Second, below $q^*$ the active phase ends
-without any prepared droplet, through the nucleation and growth of
-absorbing droplets, at a rate that vanishes as $\exp[-B/(q^*-q)]$
-(Sec.~\ref{sec:decay}). In a large system the active phase therefore has
-a finite lifetime at every $q<q^*$, and the stationary density of
-Eq.~\eqref{eq:limits} drops from 0.287 to zero at $q^*$. Third, on
-lattices too small to hold a critical droplet the lifetime of the active
-phase at $q^*$ contains a factor that grows exponentially with the
-lattice size, in contrast to the law $L^2\ln L$ of a GV critical
-point (Sec.~\ref{sec:lifetimes}).
-
-The magnetic fluctuations of the active phase grow toward the transition
-[Fig.~\ref{fig:active}(b)], and their extrapolated divergence lies below
-$q^*$. Section~\ref{sec:pretrans} shows that the distance of that point
-from $q^*$ depends on the range of the extrapolation, so that it
-supports the picture without locating a limit of metastability.
-
-\input{sections/figure_active}
-
-\subsection{Front reversal and its resolution}
+\subsection{The coexistence point}
 \label{sec:fronts}
 
-In independently prepared bands the active region retreats at lower $q$
-and advances at higher $q$ [Fig.~\ref{fig:flagship}(b)]. At
-$q=0.04594$ the interior of every band retains more than $90\%$ of its
-reference activity to the end of the runs, so the fronts bound an active
-phase rather than a fragmenting remnant.
-
-For axial bands at $L=8192$, with four runs at each of $q=0.04593$,
-0.04594 and 0.04595 followed for $10^7$ steps, the velocity fitted over
-$5$--$10\times10^6$ steps changes sign at $q=0.045941$. Zeros obtained
-from the integrated interface density, the interface-site count, and the
-live mass of the same trajectories agree with this value to within
-$6\times10^{-7}$, so the crossing is insensitive to the definition of
-the front position. It lies $4.0\times10^{-6}$ above the crossing of the
-same runs over $2$--$5\times10^6$ steps; for the integrated interface
-density the shift is $2.6\times10^{-6}$ and is not resolved.
-
-Bands with tangent directions $(1,0)$, $(2,1)$ and $(1,1)$ reverse at
-the same point within $10^{-5}$. At $L=8192$ over $1$--$2\times10^6$
-steps the three crossings are 0.0459387, 0.0459396 and 0.0459398. At
-$L=16384$ over the same window the axial and $(2,1)$ crossings differ by
-$4.7\times10^{-6}$ with the profile estimator and by $2.7\times10^{-6}$
-with the integrated interface density, a contrast whose statistical
-significance depends on how the interval is constructed from four runs.
-No orientation dependence is resolved at the level of $10^{-5}$, a
-relative $2\times10^{-4}$.
-
-Figure~\ref{fig:flagship}(c) collects the crossings for all
-orientations, sizes and time windows between $10^6$ and $10^7$ steps.
-All lie within $[0.04592,0.04596]$, which is the meaning of the
-uncertainty in Eq.~\eqref{eq:qstar}: it is the spread across estimators,
-orientations and time windows, not a statistical error, and the residual
-upward drift of a few $10^{-6}$ per doubling of the window is contained
-in it. A separate set of sixteen runs per probability at $L=2048$
-brackets the reversal between the same two probabilities: between
-$5\times10^5$ and $2\times10^6$ steps all sixteen bands become narrower
-at $q=0.04592$, and fifteen of sixteen become wider at $q=0.04596$.
-Normalized quantities below use $q^*=0.04594$. The Appendix gives the
-individual measurements.
-
-A different preparation gives the same point. Bands of an absorbing
-state, 2000 lattice spacings wide, cut into stationary configurations of
-the active phase (Sec.~\ref{sec:methods}) are bounded by flat fronts
-that advance into the active phase at $4.97(23)$, $2.86(21)$,
-$1.52(25)$ and $1.39(7)\times10^{-4}$ lattice spacings per step at
-$q=0.04588$, 0.04590, 0.04592 and 0.04593, are at rest within the
-errors at $q=0.04594$ [$0.15(28)\times10^{-4}$], and retreat at
-$1.49(1)$, $2.64(33)$ and $4.47(30)\times10^{-4}$ at $q=0.04596$,
-0.04598 and 0.04600 [Fig.~\ref{fig:law}(b); two to four bands per
-probability]. Together with the droplets of Sec.~\ref{sec:drops} they
-give a front velocity
+Figure~\ref{fig:active} summarizes the transition. For $q\ge0.0459$
+random initial conditions settle on an active branch whose interface
+density is the same at all sizes from $L=1024$ to 16384 within a few
+parts in a thousand [Fig.~\ref{fig:active}(a)]. Well below, the active
+phase decays within the observation window and the lattice coarsens
+toward the absorbing states. A planar front between the active phase
+and an absorbing phase retreats at lower $q$ and advances at higher $q$
+[Fig.~\ref{fig:active}(c)]. Four determinations, described below, place
+the reversal at
 \begin{equation}
- v(q)=s\,(q-q^*),\qquad s=7.4(2),
+ q^*=0.045940(4).
+ \label{eq:qstar}
+\end{equation}
+
+\textit{The active phase at the reversal.} At $q=0.04594$ the active
+phase is stationary for $5\times10^6$ steps on $8192^2$ and $16384^2$
+sites [Fig.~\ref{fig:active}(b)]. No run is absorbed. The mean
+densities over the second half of the runs are $0.28659$ and $0.28661$
+at the two sizes, and at $L=8192$ the density changes by
+$7\times10^{-5}$ between the two halves of that window, less than its
+scatter over runs; a density decaying as the inverse logarithm of time,
+as at a generalized-voter critical point, would fall by about $0.006$
+over the same interval. The fraction of sites that flip per step is
+0.209. In a second series of eight to sixteen runs per probability on
+both sizes the densities over $0.5$--$1\times10^6$ and
+$4$--$5\times10^6$ steps are $0.28658(9)$ and $0.28663(6)$ at
+$q=0.04594$, and equally constant at $q=0.04592$ and 0.04596
+[Fig.~\ref{fig:flagship}(a); Supplemental Sec.~\ref{S-sec:sbulk}].
+
+The phase is disordered. The structure factor gives $\chi=1244(5)$ and
+$\xi=51.5(2)$ lattice spacings at $q=0.04594$, and both quantities are
+the same on the two sizes at the neighboring probabilities
+[$\xi=60.6(2.2)$ and $60.4(5)$ at $q=0.04592$; $48.0(6)$ and $47.6(2)$
+at 0.04596], so that the lattices are 135 to 340 correlation lengths
+wide. The magnetization vanishes, $\langle m\rangle=-1.8(1.8)\times10^{-4}$
+and $-0.3(9)\times10^{-4}$ at $L=8192$ and 16384, its Binder cumulant
+is zero within the noise, and there is no sublattice order
+(Supplemental Table~\ref{S-tab:mag}). The transition studied here is
+therefore direct: it connects this disordered phase with the two
+absorbing states, without an ordered active phase in between.
+
+\textit{The reversal point.} (i) Bands of the active phase prepared
+from random spins, with four runs at each of $q=0.04593$, 0.04594 and
+0.04595 on $8192^2$ sites followed for $10^7$ steps, have a front
+velocity that changes sign at $q=0.045941$ when fitted over
+$5$--$10\times10^6$ steps [Fig.~\ref{fig:flagship}(b)]. Zeros obtained
+from the integrated interface density and from the live mass of the
+same runs agree with this value within $6\times10^{-7}$. The interior
+of every band keeps more than $90\%$ of its reference density to the
+end, so that the fronts bound an intact phase. Bands with tangent
+directions $(1,0)$, $(2,1)$ and $(1,1)$, two sizes, and time windows
+between $10^6$ and $10^7$ steps give ten crossings between 0.045938 and
+0.045944 [Fig.~\ref{fig:flagship}(c); Appendix]. (ii) Bands of an
+absorbing state cut into stationary configurations of the active phase
+advance at $4.97(23)$, $2.86(21)$, $1.52(25)$ and
+$1.39(7)\times10^{-4}$ lattice spacings per step at $q=0.04588$,
+0.04590, 0.04592 and 0.04593, are at rest at $q=0.04594$
+[$0.15(28)\times10^{-4}$], and retreat at $1.49(1)$, $2.64(33)$ and
+$4.47(30)\times10^{-4}$ at $q=0.04596$, 0.04598 and 0.04600
+[Fig.~\ref{fig:law}(b)]. A straight line through these speeds has slope
+$7.5(3)$ and vanishes at $0.0459417(12)$. (iii) The growth rates of
+absorbing droplets in the active phase vanish, in the limit of infinite
+radius, at $0.0459406(5)$, and (iv) those of active patches in an
+absorbing background at $0.045937(2)$ (Sec.~\ref{sec:drops}).
+Equation~\eqref{eq:qstar} covers the four values. The front velocity
+near the reversal is
+\begin{equation}
+ v(q)=s\,(q-q^*),
  \label{eq:vlin}
 \end{equation}
-for $|q-q^*|\le6\times10^{-5}$, with a zero at $0.045940$, inside the
-range of Eq.~\eqref{eq:qstar}. One point departs from this line: at
-$q=0.04593$ the two cut bands move at twice the speed it gives. The
-axial bands at $L=8192$ described above, which start from random
-initial conditions, agree within two standard errors with the cut bands
-at the five probabilities they share
-[open squares in Fig.~\ref{fig:law}(b)]; a straight line through them
-has slope 6.8 and a zero at 0.045937.
+positive when the active phase advances, with $s\approx8$ for
+$|q-q^*|\le6\times10^{-5}$ (Sec.~\ref{sec:drops}).
 
+A front that reverses at a point where the active phase is stationary
+suggests coexistence but does not establish it, because the fronts are
+prepared by hand. The following sections show that each phase is
+metastable beyond $q^*$, that the active phase below $q^*$ ends by
+nucleation, and how the lifetime of a finite lattice reflects both.
+
+\input{sections/figure_active}
 \input{sections/figure_flagship}
-
-\subsection{The active phase at front reversal}
-\label{sec:bulk}
-
-Figure~\ref{fig:bulk_traces}(a) shows the bulk time dependence at
-$q=0.04594$ for the two largest sizes. All four random-start runs at
-$L=8192$ remain active through $5\times10^6$ steps, with mean
-$\rho=0.28659$ over the last half; at $L=16384$ the corresponding mean
-is 0.28661. None of these runs absorbs. At
-$L=8192$ and $q=0.04594$ the density changes by $7.2\times10^{-5}$
-between the two halves of the $2.5$--$5\times10^6$ window, with a
-bootstrap interval $[-8.7\times10^{-5},1.6\times10^{-4}]$ over the four
-runs, so no drift is resolved (Supplemental Fig.~\ref{S-fig:gpu_bulk}).
-For comparison, a density decaying as the inverse logarithm of time, as
-at GV criticality, would fall by about $0.006$ between those two halves.
-The measured fraction of sites flipping per step is 0.209. The active
-phase at front reversal therefore has a finite density and sustained
-microscopic activity, independently of the bound in
-Eq.~\eqref{eq:activitybound}.
-
-A second series, with eight runs at each of eleven probabilities from
-$q=0.04580$ to 0.04600 at $L=8192$ and sixteen runs at each of
-$q=0.04592$ and 0.04596 at $L=16384$, all followed for $5\times10^6$
-steps, confirms this on both sides of the reversal. At $L=8192$ the mean
-densities over $0.5$--$1\times10^6$ and $4$--$5\times10^6$ steps are
-$0.28501(5)$ and $0.28497(4)$ at $q=0.04592$, $0.28658(9)$ and
-$0.28663(6)$ at $q=0.04594$, and $0.28800(6)$ and $0.28790(3)$ at
-$q=0.04596$. At $L=16384$ all thirty-two runs remain active, and the
-density drifts by $+0.1(1.1)\times10^{-5}$ per $10^6$ steps at
-$q=0.04592$ and by $-0.4(5)\times10^{-5}$ at $q=0.04596$. The behavior
-of this series at lower probabilities is the subject of
-Sec.~\ref{sec:decay}.
-
-The phase is disordered on scales far below the system size. The
-structure factor over $t\ge1.5\times10^6$ gives $\chi=1244(5)$ and
-$\xi=51.5(2)$ lattice spacings at $q=0.04594$ and $L=8192$. At
-$q=0.04596$ the two sizes give $\chi=1104(12)$ and $1098(3)$ and
-$\xi=48.0(6)$ and $47.6(2)$; at $q=0.04592$ they give $1515(39)$ and
-$1512(10)$ and $60.6(2.2)$ and $60.4(5)$. The lattices are thus 135 to
-340 correlation lengths wide, and neither quantity depends on the size.
-In real space, $C(128)\simeq0.0046$ at both sizes at $q=0.04594$, and at
-$L=16384$ the correlation drops from 0.427 at one lattice spacing to
-$5.7\times10^{-4}$ at $\ell=256$, with fluctuations of both signs about
-zero at longer separations (Supplemental Fig.~\ref{S-fig:spatial_v2}).
-
-\input{sections/figure_bulk_traces}

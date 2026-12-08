@@ -1,5 +1,5 @@
 {
-  "description": "Verbatim copies of the reduced lifetime tables of campaign/firstorder (test 3, series lifeA, lifeB, lifeC) for fig_life_L.py; no simulation or fit is rerun.",
+  "description": "Verbatim copies of the reduced lifetime tables of campaign/firstorder (test 3, series lifeA, lifeB, lifeC) and of the turnover table of campaign/final for fig_life_L.py; no simulation or fit is rerun.",
   "commands": [
     "python3 life_reduce.py lifeA lifeB lifeC --json life_summary.json",
     "python3 life_fits.py lifeA lifeB lifeC --json life_fits.json"
@@ -18,6 +18,13 @@
       "local": "figure_data/life_L/life_fits.json",
       "local_sha256": "bcea59c2339ed058c2247824341caf4c4ab66f27cd0147d8eec234563feabfcd",
       "extracted": "fits 'q/64/power*exp' (three q) and '0.04594/64/voter': parameters, errors, deviance"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/section8/s8_6_h3.json",
+      "sha256": "48d69e078734aa4f6fe2b7a76711cb06f65e4e4d1db493f16c3bcdccfa45f96a",
+      "local": "figure_data/life_L/turnover.json",
+      "local_sha256": "48d69e078734aa4f6fe2b7a76711cb06f65e4e4d1db493f16c3bcdccfa45f96a",
+      "extracted": "per q (0.04586, 0.04588) and L: runs, mean lifetime, standard error, median, coefficient of variation; half time of the quenches; position of the maximum"
     }
   ]
 }

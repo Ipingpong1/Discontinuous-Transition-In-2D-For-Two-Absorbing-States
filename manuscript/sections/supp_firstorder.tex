@@ -1,84 +1,42 @@
-\section{Seeded droplets, quenches, and lifetimes}
-\label{sec:sfirst}
+\section{An earlier droplet series, and decay on smaller lattices}
+\label{sec:searlier}
 
-\subsection{Protocols}
+\subsection{Earlier series of seeded droplets}
 
-\textit{Seeded droplets.} The initial states are the final
-configurations, at $t=5\times10^6$, of the bulk runs of
-Sec.~\ref{M-sec:bulk} on $8192^2$ sites at $q=0.04590$ to 0.04600 and on
-$16384^2$ sites at $q=0.04592$ and 0.04596. Where no stationary state
-of the same probability and size was available ($q=0.04588$ and
-0.04593, and $q=0.04594$ on the larger lattice), that of a neighboring
-probability is used. Every site within the distance $R$ of
-a chosen center is set to one absorbing state, or, for bands, every row
-within 1000 lattice spacings of a chosen row; a band lattice holds one
-band of each absorbing state. For active patches the configuration is
-kept within the distance $R$ of each center and all other sites are set
-to one absorbing state. The modified configuration is continued with a
-new seed, with the CUDA backend of Sec.~\ref{app:numerics}. The series
-comprises 55 runs on $8192^2$ sites and five on $16384^2$; the latter
-hold the disks of radius 2000 to 5000 at $q=0.04593$ and of radius 3000
-at $q=0.04594$.
+An earlier series for rule~V at $p=1/2$, independent of the one in the
+main text, is used there as a cross-check (Sec.~\ref{M-sec:drops};
+Table~\ref{tab:lawsets}). Its initial states are the final
+configurations, at $t=5\times10^6$, of bulk runs on $8192^2$ sites at
+$q=0.04590$ to 0.04600 and on $16384^2$ sites at $q=0.04592$ and
+0.04596; where no stationary state of the same probability and size was
+available ($q=0.04588$ and 0.04593, and $q=0.04594$ on the larger
+lattice), that of a neighboring probability is used. A lattice holds
+two to sixteen disks of one radius, of both states, with edges
+initially 900 to 4200 lattice spacings apart, or one band of each
+absorbing state, 2000 lattice spacings wide. The series comprises 55
+runs on $8192^2$ sites and five on $16384^2$; the latter hold the disks
+of radius 2000 to 5000 at $q=0.04593$ and of radius 3000 at
+$q=0.04594$. The analysis is that of Sec.~\ref{sec:sseries}, with
+$t_{\min}=10^5$ steps ($2\times10^5$ on the larger lattice).
 
-Configurations stored every $5\times10^4$ steps ($10^5$ on the larger
-lattice) are reduced to the
-number of disagreeing nearest-neighbor pairs (to the east and to the
-south) and the number of live sites in blocks of $16\times16$ sites
-($32\times32$ on the larger lattice). The interface density of the
-active phase, $\rho_{\rm bulk}(t)$, is the mean over the blocks farther
-than $R+700$ lattice spacings from every center. The area of an
-absorbing droplet is $A=\sum(1-\rho_{\rm block}/\rho_{\rm bulk})\,b^2$
-over the blocks, of side $b$, within $R+400$ of its center and no
-farther than half the distance to the next center; the center follows
-the centroid of the missing pairs. The radius is $(A/\pi)^{1/2}$. The
-rate $(\ds A/\ds t)/2\pi$ of a droplet is the slope of a straight line
-through $A(t)/2\pi$ from $t=10^5$ ($2\times10^5$ on the larger lattice)
-until the droplet vanishes or the run ends, and its mean radius is taken
-over the same interval. The width of a band is the deficit of the row
-densities in its window divided by $\rho_{\rm bulk}$, and the speed of a
-front is half the slope of the width.
-
-The growth law of Eq.~(\ref{M-eq:area}) is fitted by least squares to
-every droplet with mean radius above 200 and to every band, which
-enters with the mean speed of its two fronts, with
-one standard deviation for the droplets and one for the bands, each set
-to the root mean square of the residuals of its kind. Intervals are
-$68\%$ ranges of a bootstrap in which the droplets of one lattice, and
-the bands of one probability, are resampled together.
-
-The active phase forms small absorbed patches by itself. In the
-stationary configurations used as initial states the largest connected
-set of $32\times32$ blocks without a disagreeing pair has an equivalent
-radius of 270 lattice spacings at $q=0.04590$ and 120 at $q=0.04594$.
-
-\textit{Quenches.} Two stationary configurations of $q=0.04596$ on
-$16384^2$ sites are continued at each of seven probabilities
-(Table~\ref{tab:squench}). Configurations are stored every $10^5$
-steps as block maps, with blocks of $32\times32$ sites. The interface density of the
-active phase outside the droplets excludes the droplets of radius above
-200 and a margin of 256 lattice spacings around them. The Avrami
-exponent is fitted to the fraction of the lattice in droplets of radius
-above 200 while that fraction lies between 0.02 and 0.6. The relative
-error of a nucleation rate is taken as the inverse square root of the
-largest number of droplets above the radius threshold present at one
-time during the interval over which the rate is fitted, and Eq.~(\ref{M-eq:rate}) is fitted with these weights to the
-twelve runs at $q\le0.04588$.
-
-\textit{Lifetimes on small lattices.} The fits of
-Table~\ref{tab:lifefits} maximize the likelihood for exponentially
-distributed lifetimes with censoring: a group of runs with $k$ decays in
-a total observation time $E$ contributes $-k\ln\tau-E/\tau$. Thresholds
-of 0.07 and 0.14 for the decay agree within the errors; a threshold of
-0.20 counts some excursions of the density that return to the plateau.
-
-\textit{Tables.} Tables~\ref{tab:drops}--\ref{tab:activefates} list
-the droplets, flat fronts, and active patches of
-Sec.~\ref{M-sec:drops}, Table~\ref{tab:squench} the quenches of
-Sec.~\ref{M-sec:decay}, and Tables~\ref{tab:life} and
-\ref{tab:lifefits} the lifetimes of Sec.~\ref{M-sec:lifetimes}.
+Tables~\ref{tab:drops}--\ref{tab:activefates} list the droplets, flat
+fronts, and active patches. The fate of a droplet depends on its
+radius as in the main text, with smaller numbers per point (2 to 20
+droplets that share lattices) and counts that are not monotonic at
+$q=0.04592$. None of 41 droplets grows at $q=0.04594$ and none of 33
+above it. A fit of Eq.~(\ref{M-eq:area}) to the 259 droplets with mean
+radius above 200 and the 24 bands gives $s=7.42$, $q^*=0.0459395$ and
+$D=0.132$; the same fit without the bands, and fits with the droplets
+of the main text, are in Table~\ref{tab:lawsets}. The active patches
+of this series alone (84 patches on 7 lattices) do not determine a
+reversal point. An earlier set of twelve quenches, two at each of six
+probabilities from $q=0.04582$ to 0.04588, gave
+$B=4.8(2)\times10^{-4}$ for a radius threshold of 300 with the end
+point at $0.0459395$; it is superseded by the 84 runs of the main text
+(Sec.~\ref{sec:srates}).
 
 \begin{table*}
-\caption{Absorbing droplets cut into the stationary active phase: seeded
+\caption{Earlier series. Absorbing droplets cut into the stationary active phase: seeded
 radius $R_0$, number of droplets, number that are larger at the end of
 the run than at $t=10^5$ ($2\times10^5$ for $L=16384$), number whose
 radius fell below 100, mean radius at these two times, mean rate with
@@ -95,12 +53,14 @@ $q$ & $R_0$ & Droplets & Grew & Vanished & $R$ start & $R$ end & $(\ds A/\ds t)/
 \end{ruledtabular}
 \end{table*}
 
+
 \begin{table}
-\caption{Flat fronts of bands of an absorbing state cut into the active
+\caption{Earlier series. Flat fronts of bands of an absorbing state cut into the active
 phase: number of bands (two fronts each), mean speed at which the
 absorbing phase advances in $10^{-4}$ lattice spacings per step, the
-value $s(q^*-q)$ of the pooled fit in the same units, and the critical
-radius of Eq.~(\ref{M-eq:rc}) with its $68\%$ bootstrap interval.}
+value $s(q^*-q)$ of the fit to this series ($s=7.42$,
+$q^*=0.0459395$, $D=0.132$) in the same units, and the critical radius
+of that fit with its $68\%$ bootstrap interval.}
 \label{tab:flat}
 \begin{ruledtabular}
 \begin{tabular}{llllll}
@@ -111,11 +71,12 @@ $q$ & Bands & Speed & Fit & $R_c$ & Interval \\
 \end{ruledtabular}
 \end{table}
 
+
 \begin{table}
-\caption{Patches of the active phase in an absorbing background, by $q$
+\caption{Earlier series. Patches of the active phase in an absorbing background, by $q$
 and mean radius: measured mean rate $(\ds A/\ds t)/2\pi$ against the
-prediction $s(q-q^*)R-D$ with the parameters of
-Eq.~(\ref{M-eq:fit}), which were fitted without these runs, and the
+prediction $s(q-q^*)R-D$ with the parameters of the fit to this
+series, which were fitted without these runs, and the
 predicted critical radius. Only patches with a mean radius of at least
 200 that last long enough for a slope enter; the two patches of mean
 radius 282 at $q=0.04600$ are the survivors of the group seeded with
@@ -143,75 +104,24 @@ $q$ & $R_0$ & Patches & Grew & Gone & $R$ start & $R$ end & Steps \\
 \end{ruledtabular}
 \end{table}
 
-\begin{table*}
-\caption{Quenches from the stationary state of $q=0.04596$ on $16384^2$
-sites: initial configuration, duration, time at which the interface
-density of the lattice has fallen to half, largest number of droplets of
-radius above 300 present at one time, rate at which such droplets
-appear per site and step, interface density of the active phase outside
-the droplets while $3\%$ to $70\%$ of the lattice is absorbed (mean and
-scatter over the stored configurations), Avrami exponent, and absorbed
-fraction at the end.}
-\label{tab:squench}
-\begin{ruledtabular}
-\begin{tabular}{lllllllll}
-$q$ & Config. & Steps & $t_{1/2}$ & Droplets & $J$ & $\rho_{\rm out}$ & $n$ & Absorbed \\
-\hline
-\input{sections/tab_squench}
-\end{tabular}
-\end{ruledtabular}
-\end{table*}
-
-\begin{table*}
-\caption{Mean lifetime $\tau$ of the active phase in steps, and number
-of the 64 runs that decayed within $2\times10^7$ steps, for lattice
-size $L$ at three probabilities.}
-\label{tab:life}
-\begin{ruledtabular}
-\begin{tabular}{lllllll}
- & \multicolumn{2}{c}{$q=0.04590$} & \multicolumn{2}{c}{$q=0.04594$} & \multicolumn{2}{c}{$q=0.04598$} \\
-$L$ & $\tau$ & Decays & $\tau$ & Decays & $\tau$ & Decays \\
-\hline
-\input{sections/tab_life}
-\end{tabular}
-\end{ruledtabular}
-\end{table*}
-
-\begin{table*}
-\caption{Fits of the lifetime at $q=0.04594$ against the lattice size
-(maximum likelihood for exponentially distributed lifetimes with
-censoring). Entries are the Poisson deviance and the degrees of
-freedom, with fitted parameters where quoted in the main text.}
-\label{tab:lifefits}
-\begin{ruledtabular}
-\begin{tabular}{llll}
-$\ln\tau=$ & All sizes & $L\ge128$ & $L\ge192$ \\
-\hline
-$a+\ln(L^2\ln L)$ & 552/7 & 372/6 & 216/5 \\
-$a+z\ln L$ & 63/6, $z=4.00(7)$ & 16.5/5, $z=4.73(13)$ & 10.6/4, $z=5.11(20)$ \\
-$a+cL$ & 48/6 & 15.9/5 & 3.5/4, $c=0.0171(8)$ \\
-$a+\ln(L^2\ln L)+cL$ & 5.4/6, $c=0.0098(4)$ & 4.1/5 & 3.5/4 \\
-$a+b\ln L+cL$ & 4.5/5, $b=2.0(3)$, $c=0.011(2)$ & 4.0/4 & 3.0/3 \\
-\end{tabular}
-\end{ruledtabular}
-\end{table*}
 
 \subsection{Decay on lattices of $L=512$ to 4096}
 \label{sec:swindow}
 
-This section gives the runs on lattices of $L=512$ to 4096 that are
-summarized at the end of Sec.~\ref{M-sec:decay}. Bulk runs from random
+This section gives runs on lattices of $L=512$ to 4096 from random
+initial conditions, farther below $q^*$ than the quenches of
+Sec.~\ref{M-sec:decay}; ratios use $q^*=0.04594$. Bulk runs from random
 initial conditions at lower $q$ measure how the
 active phase decays (Fig.~\ref{fig:window}). We record the time $\tau$ at
 which the interface density first falls below 0.145, half its value near
 $q^*$, and use $\delta=1-q/q^*$. Domains of opposite type leave active
-walls between them (Sec.~\ref{M-sec:wall}), so the loss of half the density
+walls between them (Sec.~\ref{sec:swall}), so the loss of half the density
 precedes consensus.
 
 At $q\le0.045441$ the density does not settle on
 the active branch. It decreases continuously, with a shoulder rather than
 a plateau, and then collapses as domains of the two absorbing phases grow
-[Figs.~\ref{M-fig:snap}(b) and \ref{M-fig:bulk_traces}(b)]. The mean
+[Fig.~\ref{M-fig:snap}(b) and Fig.~\ref{fig:bulk}(a)]. The mean
 half-density time is $\tau=3.4\times10^3$, $8.0\times10^3$,
 $1.6\times10^4$, $2.6\times10^4$ and $7.0\times10^4$ steps at
 $\delta=0.101$, 0.051, 0.031, 0.021 and 0.011, approximately
@@ -236,8 +146,8 @@ for the power law. From $q=0.04578$ upward the density first settles on a
 plateau that continues the active branch. At $q=0.04586$ and $L=1024$
 the second half of the runs gives $\rho=0.278(1)$ and a magnetic second
 moment $\chi_L=2.7(5)\times10^3$, compared with $1.9\times10^3$ from
-Eq.~(\ref{M-eq:curieweiss}) [open square in the inset of
-Fig.~\ref{M-fig:active}(b)]. The plateau ends at a time that varies from
+Eq.~(\ref{eq:curieweiss}) [open square in the inset of
+Fig.~\ref{fig:pretrans}(b)]. The plateau ends at a time that varies from
 run to run, between $3\times10^5$ and $1.3\times10^6$ steps at
 $q=0.04578$, and the density then falls over a further
 $2\times10^5$ steps.
@@ -302,7 +212,7 @@ runs and is not determined.
 These runs do not reach the regime in which a single droplet ends the
 active phase on a lattice much larger than the droplet; that regime is
 the subject of Sec.~\ref{M-sec:decay}. At $L=512$ the critical droplet
-at $q=0.04586$, of radius about 220 by Eq.~(\ref{M-eq:rc}), is
+at $q=0.04586$, of radius 233 by Eq.~(\ref{M-eq:rc}), is
 comparable to the system, and there three of eight runs decay within
 $2\times10^6$ steps: the small system leaves the active phase through a
 fluctuation of its total magnetization, not through a localized
@@ -312,7 +222,7 @@ droplet (Sec.~\ref{M-sec:lifetimes}).
 \includegraphics[width=\textwidth]{figs/fig_window_lifetimes}
 \caption{Decay of the active phase below $q^*$ at $p=\alpha=1/2$, from
 random initial conditions. The gray band is the range of $q_s$ from the
-fits of Eq.~(\ref{M-eq:curieweiss}) to the wide range of probabilities. (a) Mean time at which the interface density first
+fits of Eq.~(\ref{eq:curieweiss}) to the wide range of probabilities. (a) Mean time at which the interface density first
 falls below 0.145, against $\delta=1-q/q^*$. Filled symbols: all runs
 decayed (eight runs for $\delta<0.01$, four at $L=4096$; two to eight
 otherwise). Open

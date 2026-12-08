@@ -1,54 +1,99 @@
-\section{Model}
+\section{Models}
 \label{sec:model}
 
-\subsection{Definition}
+\subsection{Two rules}
 
-Each site $i$ of an $L_x\times L_y$ square lattice with periodic boundaries carries a state
-$\sigma_i\in\{0,1\}$. Let $j_i$ be the number of sites among the eight Moore neighbors of $i$
-whose state differs from $\sigma_i$. In one time step every site is updated simultaneously and
-flips with probability $w(j_i)$, independently of the others, where
+Each site $i$ of an $L\times L$ square lattice with periodic boundaries
+carries a state $\sigma_i\in\{0,1\}$. Let $j_i$ be the number of sites
+among the eight Moore neighbors of $i$ whose state differs from
+$\sigma_i$. In one time step every site flips with probability
+$w(j_i)$, independently of the others and simultaneously. The flip
+table $w(j)$, $j=0,\dots,8$, defines the rule. All rules studied here
+have $w(0)=0$, so that the two uniform configurations are absorbing,
+and all are invariant under $\sigma\to1-\sigma$.
+
+The first rule, rule~V, is
 \begin{equation}
 w(j) = (1-p)\,\alpha\,R(j) + p\,\frac{j}{8} + q\,\delta_{j,2},
 \label{eq:rule}
 \end{equation}
-with $R(j) = 1$ for $j\in\{3,6,7,8\}$ and $R(j) = 0$ otherwise. The first term is the D\&N rule
-B3678/S34678~\cite{eppstein2010}: a dead site becomes alive if it has 3, 6, 7, or 8
-live neighbors, and a live site survives if it has 3, 4, 6, 7, or 8. The rule is
-self-complementary, so in terms of disagreeing neighbors a site flips if and only if
-$j\in\{3,6,7,8\}$, whatever its state. With probability $\alpha$ a site applies this flip
-($\alpha$-asynchronous updating~\cite{fates2005,blok1999}). The second term is the synchronous
-voter model on the Moore neighborhood: with probability $p$ the site copies a randomly chosen
-neighbor. Since $w$ depends on the configuration only through $j$, Eq.~\eqref{eq:rule} is a
-synchronous nonlinear voter model~\cite{cox1991,molofsky1999,schweitzer2009} with a nonmonotone
-rate. The third term is a minority flip: a site with exactly two disagreeing neighbors flips
-with additional probability $q$. The D\&N rule leaves such a site unchanged; flipping it
-replaces two disagreeing neighbors by six, so this term creates disorder where the
-neighborhood is nearly uniform, and increasing $q$ favors the active phase. It is the only
-entry of the flip table that we vary. We fix $\alpha = 1/2$ unless stated otherwise;
-$p$ interpolates between the D\&N and voter contributions, and the voter point itself is
-$(p,q)=(1,0)$. The probability range is $0\le p,\alpha\le1$ and $0\le q\le1-p/4$;
-all simulated points lie within it.
+with $R(j) = 1$ for $j\in\{3,6,7,8\}$ and $R(j)=0$ otherwise. The first
+term is the D\&N automaton B3678/S34678~\cite{eppstein2010}, applied
+with probability $\alpha$~\cite{fates2005,blok1999}: a dead site becomes
+alive if it has 3, 6, 7, or 8 live neighbors, and a live site survives
+if it has 3, 4, 6, 7, or 8. The rule is self-complementary, so that in
+terms of disagreeing neighbors a site flips if and only if
+$j\in\{3,6,7,8\}$, whatever its state. The second term is the
+synchronous voter model on the Moore neighborhood: with probability $p$
+the site copies a randomly chosen neighbor. The third term is a minority
+flip. A site with exactly two disagreeing neighbors, which D\&N leaves
+unchanged, flips with additional probability $q$; this replaces two
+disagreeing neighbors by six, creates disorder where the neighborhood
+is nearly uniform, and favors the active phase. We fix $\alpha=1/2$ and
+use $q$ as the control parameter at voter weights $p=1/2$ and $p=0.9$.
+Since $w$ depends on the configuration only through $j$, rule~V is a
+synchronous nonlinear voter
+model~\cite{cox1991,molofsky1999,schweitzer2009} with a nonmonotone
+flip table. The three terms have separate roles: D\&N treats the two
+states alike and drives the dynamics at interfaces, the voter term
+removes every frozen configuration other than the uniform ones
+(Sec.~\ref{sec:lemma}), and the minority flip tunes the balance between
+the active and the absorbing phases.
 
-Equation~\eqref{eq:rule} is a probabilistic cellular automaton: all
-sites are updated in parallel. To examine the role of this synchrony
-(Sec.~\ref{sec:lazy}) we also use the rule $r\,w(j)$, in which each site
-is updated with probability $r$ per step. The physical time is then $rt$,
-and $r\to0$ at fixed $rt$ is the continuous-time limit. Unless stated
-otherwise, $r=1$.
+The second rule, rule~U, has no voter term:
+\begin{equation}
+w(j) = \alpha R(j) + \eta\,[\,j\in\{1,2,4,5\}\,],
+\label{eq:eta}
+\end{equation}
+so that every flip that D\&N forbids, except at $j=0$, happens with the
+same small probability $\eta$, the control parameter. Again
+$\alpha=1/2$.
 
-Since $w(0) = 0$, the uniform states (all 0, all 1) are absorbing, and Eq.~\eqref{eq:rule} is
-invariant under $\sigma\to 1-\sigma$. At $p=\alpha=1/2$, runs at small $q$ coarsen toward the
-absorbing states, and runs at larger $q$ sustain a disordered active phase with
-finite interface density and magnetization near zero (Fig.~\ref{fig:snap}).
+To approach continuous time we also use the flip table $r\,w(j)$ with
+$0<r\le1$: each site is updated with probability $r$ per step, and the
+physical time is $rt$. This is again a parallel rule. For rule~V at
+$p=\alpha=1/2$ it is Eq.~\eqref{eq:rule} itself at the parameters
+$p'=r/2$, $\alpha'=(r/4)/(1-r/2)$, and $q'=rq$; the case $r=3/4$ is the
+point $(p',\alpha')=(0.375,0.30)$. The update probability is thus the
+overall scale of the flip table, and continuous time is the limit in
+which all flip probabilities vanish at fixed ratios. We quote $q$ and
+not $q'$.
+
+Table~\ref{tab:tables} lists the four flip tables on which the paper
+rests. We write $g$ for the control parameter, $q$ or $\eta$, and $g^*$
+for its value at the transition; for rule~V at $p=1/2$ and $r=1$, the
+case studied in most detail, we write $q$ and $q^*$.
+
+\begin{table*}
+\caption{Flip probabilities $w(j)$ of the four conditions for $j$
+disagreeing Moore neighbors; $w(0)=0$. V: Eq.~\eqref{eq:rule}; U:
+Eq.~\eqref{eq:eta}; both with $\alpha=1/2$. The last row is $3/4$ times
+the first.}
+\label{tab:tables}
+\begin{ruledtabular}
+\begin{tabular}{lllllllll}
+ & $j=1$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+V, $p=\tfrac12$ & $\tfrac1{16}$ & $\tfrac18+q$ & $\tfrac7{16}$ & $\tfrac14$ & $\tfrac5{16}$ & $\tfrac58$ & $\tfrac{11}{16}$ & $\tfrac34$ \\[2pt]
+V, $p=0.9$ & 0.1125 & $0.225+q$ & 0.3875 & 0.45 & 0.5625 & 0.725 & 0.8375 & 0.95 \\[2pt]
+U & $\eta$ & $\eta$ & $\tfrac12$ & $\eta$ & $\eta$ & $\tfrac12$ & $\tfrac12$ & $\tfrac12$ \\[2pt]
+V, $p=\tfrac12$, $r=\tfrac34$ & $\tfrac3{64}$ & $\tfrac3{32}+\tfrac34q$ & $\tfrac{21}{64}$ & $\tfrac3{16}$ & $\tfrac{15}{64}$ & $\tfrac{15}{32}$ & $\tfrac{33}{64}$ & $\tfrac9{16}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+At small $g$ random initial conditions coarsen toward the absorbing
+states, and at larger $g$ they settle in a disordered active phase with
+a finite interface density and zero magnetization (Fig.~\ref{fig:snap}).
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{figs/fig_snap}
-\caption{Configurations at $p = \alpha = 1/2$. Sites without a disagreeing Moore
+\caption{Configurations of rule~V at $p = \alpha = 1/2$. Sites without a disagreeing Moore
 neighbor are white (dead) or gray (alive); sites with at least one are orange (dead) or red
 (alive). (a) The active phase, $q = 0.048195$, $t = 5000$, $L = 256$. (b) Decay of the
-active phase through the growth of domains of the two absorbing phases, $q = 0.043605$, $t = 7000$
+active phase far below the transition through the growth of domains of the two absorbing phases, $q = 0.043605$, $t = 7000$
 ($256^2$ window of $L = 512$). (c) A wall between the two absorbing phases, wetted by a layer of the
-active phase, $q = 0.044982$, $t = 10^5$. (d) A supercritical droplet, $q = 0.05049$, $t = 1500$,
+active phase, $q = 0.044982$, $t = 10^5$. (d) A supercritical patch of the active phase, $q = 0.05049$, $t = 1500$,
 grown from a disordered disk of radius 20.}
 \label{fig:snap}
 \end{figure*}
@@ -62,73 +107,48 @@ A configuration is absorbing when no site can flip, i.e., when $w(j_i) = 0$ for 
 all $j\in\{3,\dots,8\}$ has exactly two absorbing configurations, the two uniform ones,
 whatever the values of $w(1)$ and $w(2)$.
 
-\textit{Proof.} A nonuniform configuration contains two nearest neighbors $x$ and $y$ (sharing an
-edge) in different states. They disagree with each other, and they share four further Moore
+\textit{Proof.} A nonuniform configuration contains two nearest neighbors $x$ and $y$
+in different states. They disagree with each other, and they share four further Moore
 neighbors, each of which disagrees with exactly one of them. Hence $j_x + j_y \ge 2 + 4 = 6$, so
 $j_x\ge 3$ or $j_y\ge 3$, and that site flips with positive probability. $\square$
 
-For $p>0$, Eq.~\eqref{eq:rule} gives $w(j)\ge pj/8>0$ for every $j\ge 1$, so the lemma applies.
-For $0<p<1$ and $0<\alpha<1$ in the parameter range studied, $w(j)<1$ as well. Every configuration of a finite lattice then reaches consensus with
-positive probability (by repeatedly flipping only the boundary sites of the live clusters), so
-the two uniform states are the only recurrent ones.
-At $p=0$, additional frozen configurations exist in exponentially large
-number (Supplemental Sec.~\ref{S-app:frozen}); that directly simulated reference
-lies outside the exactly-two-state regime. The representative point $p=1/2$
-is nonmonotone; the conditions for attractiveness and the pair approximation
-are given in Supplemental Secs.~\ref{S-sec:mf} and \ref{S-app:pa}.
+The lemma applies to all four rows of Table~\ref{tab:tables}, for
+rule~U whenever $\eta>0$. In each of them $0<w(j)<1$ for every $j\ge1$,
+so that every configuration of a finite lattice reaches consensus with
+positive probability and the two uniform states are the only recurrent
+ones. Rule~V at $p=0$ has additional frozen configurations. The flip
+tables of rule~V at $p=1/2$ and of rule~U are not monotone in $j$; the
+conditions for attractiveness and the pair approximation are in
+Supplemental
+Secs.~\ref{S-sec:mf}--\ref{S-app:pa}~\cite{supplement}.
 
-\subsection{Observables}
+\subsection{Observables and the meaning of a discontinuous transition}
 \label{sec:observables}
 
-We measure the density $\rho$ of disagreeing nearest-neighbor bonds (the interface density per
-bond), the fraction $\iota$ of sites with at least one disagreeing Moore neighbor, and the
-magnetization $m = 2n-1$, where $n$ is the fraction of live sites. In the active phase
-$\rho\approx 0.2$--$0.4$ and $m$ fluctuates around zero; in either uniform
-absorbing phase $\rho = \iota = 0$.
-The interface density is our activity order parameter. If $a$ denotes the expected
-fraction of sites flipping in one step, then
-\begin{equation}
- a=\frac{1}{L^2}\sum_i w(j_i)\ge\frac{p}{8L^2}\sum_i j_i\ge\frac{p}{2}\rho .
- \label{eq:activitybound}
-\end{equation}
-The last inequality counts just the four axial neighbors. Thus, for $p>0$,
-a positive interface density implies positive microscopic flip activity.
-Magnetic fluctuations are characterized by
-\begin{equation}
- \chi_L=L_xL_y\,\langle m^2\rangle ,
- \label{eq:chi}
-\end{equation}
-averaged over the late part of each run and then over runs. In a
-disordered phase $\chi_L$ is independent of system size and equals the
-susceptibility $\chi$, the limit of small wave number of the structure
-factor of the magnetization (Sec.~\ref{sec:methods}).
+We measure the density $\rho$ of disagreeing nearest-neighbor pairs
+(the interface density per bond) and the magnetization $m = 2n-1$,
+where $n$ is the fraction of live sites. In either absorbing state
+$\rho=0$. The interface density is the activity order parameter: for
+rule~V the expected fraction of sites that flip in one step is at least
+$p\rho/2$, and for rule~U a positive $\rho$ likewise implies a positive
+flip rate. Fluctuations of the magnetization are characterized by the
+susceptibility $\chi$ and the correlation length $\xi$ obtained from
+the structure factor (Sec.~\ref{sec:methods}).
 
-Since every finite lattice ultimately absorbs at the interior parameters,
-the active branch refers to the order of limits
+Every finite lattice is eventually absorbed, so the active phase is
+defined through the order of limits
 \begin{equation}
- \rho_{\rm act}(q)=\lim_{t\to\infty}\lim_{L\to\infty}
-     \mathbb E_{1/2}[\rho_L(t;q)],
+ \rho_{\rm act}(g)=\lim_{t\to\infty}\lim_{L\to\infty}
+     \mathbb E[\rho_L(t;g)],
  \label{eq:limits}
 \end{equation}
-when this limit exists, starting from independent density-$1/2$ spins.
-A discontinuous transition means that $\rho_{\rm act}$ has a positive limit
-on approaching the phase boundary from the active side. Simulations probe
-this property at finite size and time. We denote by $q^*$ the probability at
-which a measured planar-front velocity changes sign.
-At generalized voter criticality $\rho$ vanishes logarithmically, while a
-magnetization jump can still occur~\cite{dornic2001,alhammal2005}.
-We therefore combine the density with front reversal, the response of
-each phase to droplets of the other, the decay after a quench, lifetimes
-on small lattices, and magnetic fluctuations.
-
-Spatial correlations at separation $\ell$ use $s_i=2\sigma_i-1$ and the axis average
-\begin{equation}
-C(\ell)=\frac{1}{2L^2}\left\langle\sum_i s_i
-\bigl(s_{i+\ell\hat x}+s_{i+\ell\hat y}\bigr)\right\rangle.
-\label{eq:correlation}
-\end{equation}
-The random-start ensemble is exactly spin symmetric, so $\langle s_i\rangle=0$.
-We retain the raw spin product, including $C(\ell)=1$ in absorbed configurations,
-and do not subtract a separately estimated mean from each realization.
-
-%=====================================================================================
+starting from independent spins of density $1/2$. At a
+generalized-voter critical point the magnetization jumps from zero to
+$\pm1$ while $\rho_{\rm act}$ vanishes continuously, as an inverse
+logarithm of time at the critical
+point~\cite{dornic2001,alhammal2005}. By a discontinuous transition we
+mean a jump of $\rho_{\rm act}$ itself: at $g^*$ the active phase has a
+finite interface density and a finite correlation length, it coexists
+with the absorbing phases, and each phase is metastable on the far side
+of $g^*$. A jump of the magnetization alone does not distinguish the
+two cases.

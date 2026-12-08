@@ -1,63 +1,31 @@
-\section{Front crossings for different orientations, time windows, and estimators}
+\section{Front crossings of bands prepared from random spins}
 \label{app:fronts}
 
-This Appendix gives the measurements behind Eq.~\eqref{eq:qstar}. The
-band geometry and front tracking are described in
-Sec.~\ref{sec:methods} and Supplemental Sec.~\ref{S-app:numerics}.
+This Appendix gives the measurements behind determination (i) of
+Sec.~\ref{sec:fronts}: the dependence of the front crossing on the
+orientation of the band, the time window, the number of runs, and the
+estimator. The band geometry and the tracking of the fronts are
+described in Sec.~\ref{sec:methods} and Supplemental
+Sec.~\ref{S-app:numerics}; a survey at shorter times and at other
+voter weights is in Supplemental Sec.~\ref{S-sec:sorient}.
 
-\subsection{Orientation survey}
-
-A band of the active phase next to the absorbing state grows on one side
-of the transition and shrinks on the other. Behind a retreating front the
-interior keeps a substantial interface-site fraction
-($\iota\simeq0.71$ at $q\simeq0.0436$, compared with about 0.76 near
-reversal), so the active region is invaded before it disappears. Front
-reversal also locates phase competition in the four-species alliance
-model~\cite{szabo2004} and in spatial bistable
-systems~\cite{durrett1994,durrett2009}.
-
-Out of equilibrium the reversal point can depend on the orientation of
-the front. Between the extreme crossings, an interval of generic
-coexistence can open in which sufficiently large droplets of either phase
-shrink~\cite{toom1980,bennett1985,wang2015}. We compare bands with
-tangent directions $(1,0)$, $(2,1)$, and $(1,1)$, at $0^\circ$,
-$26.6^\circ$, and $45^\circ$ to the $x$ axis. Figure~\ref{fig:orient}
-shows a first survey at $p=0.1$, $1/2$, and $0.9$, with $L=4096$, eight
-runs per point, and $T=2\times10^5$. At $p=1/2$, interpolation between
-the two points bracketing reversal, using $t\ge2\times10^4$, gives
-$q^*=0.045919$, 0.045911, and 0.045923 for the three directions, with
-95\% bootstrap intervals $[0.045912,0.045927]$, $[0.045902,0.045921]$,
-and $[0.045912,0.045933]$. These short-window values lie about
-$2\times10^{-5}$ below the later ones; the observation time therefore
-enters the uncertainty of $q^*$.
-
-\begin{figure*}
-\includegraphics[width=\textwidth]{figs/fig_orient}
-\caption{Normal velocity of a band of the active phase against the absorbing state, for band
-directions $(1,0)$, $(2,1)$, and $(1,1)$, at $p = 0.1$, $1/2$, and $0.9$; $L = 4096$, $T = 2\times10^5$,
-eight runs per point, velocity from the width of the band tracked along its normal for
-$t\ge2\times10^4$.
-Lines interpolate the two run-averaged velocities bracketing reversal;
-shaded bands are 95\% bootstrap intervals over runs for the crossing.
-Smoothing uses the same physical normal length for all orientations.
-Farther below reversal the band interior itself decays,
-so the velocity curve over the full range need not be linear.}
-\label{fig:orient}
-\end{figure*}
-
-\subsection{Large lattices and long windows}
-
-Runs at $L=8192$ and 16384 with $T=2\times10^6$ refine the comparison
-(Fig.~\ref{fig:gpu_fronts}). At $L=8192$, all five probabilities and
-all three orientations have four independent runs. Over
-$10^6\le t\le2\times10^6$ the crossings are 0.0459387, 0.0459396, and
-0.0459398 for the directions $(1,0)$, $(2,1)$, and $(1,1)$. Their spread
-is $1.0\times10^{-6}$, with a 95\% bootstrap upper value of
-$1.02\times10^{-5}$, and the simultaneous pairwise intervals include
-zero. Varying the profile threshold from 0.2 to 0.5 gives crossings
-between 0.0459371 and 0.0459442 at this size and window. At $L=16384$
-the axial and $(2,1)$ crossings differ by $4.7\times10^{-6}$, with a
-simultaneous 95\% bootstrap interval $[2.3,8.5]\times10^{-6}$.
+\textit{Orientation.} Out of equilibrium the reversal point can depend
+on the orientation of the front~\cite{toom1980,bennett1985,wang2015}.
+We compare bands with tangent directions $(1,0)$, $(2,1)$, and $(1,1)$
+on $8192^2$ and $16384^2$ sites, four runs per probability and
+direction, followed for $2\times10^6$ steps
+(Fig.~\ref{fig:gpu_fronts}). At $L=8192$ the crossings over
+$1$--$2\times10^6$ steps are 0.0459387, 0.0459396, and 0.0459398 for
+the three directions; their spread is $10^{-6}$, and the pairwise
+differences are consistent with zero. Profile thresholds from 0.2 to
+0.5 give crossings between 0.0459371 and 0.0459442. At $L=16384$ the
+axial and $(2,1)$ crossings differ by $4.7\times10^{-6}$ with the
+profile threshold and by $2.7\times10^{-6}$ with the integrated
+interface density. A bootstrap interval of the former excludes zero,
+whereas an interval with Welch--Satterthwaite degrees of freedom and a
+Bonferroni adjustment over the three pairs,
+$[-0.1,9.5]\times10^{-6}$, does not. No dependence on the orientation
+is resolved at the level of $10^{-5}$, a relative $2\times10^{-4}$.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{figs/fig_gpu_fronts}
@@ -77,21 +45,22 @@ window.}
 \label{fig:gpu_fronts}
 \end{figure*}
 
-A separate set of $L=8192$ runs followed to $5\times10^6$ steps tests
-the remaining time dependence (Fig.~\ref{fig:gpu_fronts5m}). For axial
-bands, four runs at each of $q=0.04593$, 0.04594, and 0.04595 give a
-crossing of 0.0459340 over $2$--$3.5\times10^6$ and 0.0459435 over
-$3.5$--$5\times10^6$. The paired shift is $9.4\times10^{-6}$, with a
-95\% bootstrap interval $[4.9,12.1]\times10^{-6}$, and has the same sign
-at profile thresholds 0.2 and 0.5. At $q=0.04594$ all four band interiors
-retain more than 90\% of the reference activity at the final time, so
-this is a residual time dependence of an intact front. The late-window
-crossings for the $(1,1)$ and $(2,1)$ bands are 0.0459410 and 0.0459390.
-The paired change of the $(1,1)$ crossing is not resolved. One $(2,1)$
-run at $q=0.04595$ exceeds the band-width limit of the fit at
-$t=4.5\times10^6$ with threshold 0.3; the zero remains bracketed by the
-complete $q=0.04593$ and 0.04594 groups, and at threshold 0.5, where all
-three groups are complete, the paired shift is not resolved either.
+\textit{Time window.} The crossing of these bands moves upward with
+the time window and settles at the value found with the stationary
+preparations. In a set of runs at $L=8192$ followed to
+$5\times10^6$ steps (Fig.~\ref{fig:gpu_fronts5m}), the axial crossing
+is 0.0459340 over $2$--$3.5\times10^6$ steps and 0.0459435 over
+$3.5$--$5\times10^6$, a shift of $9.4\times10^{-6}$ with a $95\%$
+bootstrap interval $[4.9,12.1]\times10^{-6}$; the crossings of the
+$(1,1)$ and $(2,1)$ bands in the later window are 0.0459410 and
+0.0459390, and their shifts are not resolved. In a third, independent
+set of axial runs to $10^7$ steps the crossing is 0.0459372 over
+$2$--$5\times10^6$ and 0.0459412 over $5$--$10\times10^6$, a shift of
+$4.0\times10^{-6}$ $[2.4,5.6]$. In all of these runs the interior of
+the band keeps more than $90\%$ of its reference density, so that the
+shift belongs to an intact front. The latest window gives 0.045941, and
+the bands and droplets cut into stationary configurations, which need
+no such relaxation, give 0.0459417(12) and 0.0459406(5).
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{figs/fig_gpu_fronts5m}
@@ -109,73 +78,27 @@ both windows contribute.}
 \label{fig:gpu_fronts5m}
 \end{figure*}
 
-A third, independent set of axial runs extends the same three
-probabilities to $10^7$ steps, with four runs per probability. All twelve
-runs keep both fronts in the $2$--$5\times10^6$ and $5$--$10\times10^6$
-windows at all three thresholds. At threshold 0.3 the crossing changes
-from 0.0459372 to 0.0459412, a paired shift of $4.0\times10^{-6}$ with a
-95\% bootstrap interval $[2.4,5.6]\times10^{-6}$. The shift remains
-positive at thresholds 0.2 and 0.5, whose late crossings are 0.0459413
-and 0.0459407.
+\textit{Estimator.} For the $10^7$-step axial runs over
+$5$--$10\times10^6$ steps, the crossings from the profile threshold and
+from the slopes of the live-site fraction, the interface density, and
+the fraction of sites with a disagreeing neighbor are 0.04594117,
+0.04594063, 0.04594075, and 0.04594075. These observables share the
+same runs and are not independent confirmations; they show that the
+definition of the front position does not move the crossing.
 
-\subsection{Sixteen runs per probability}
-\label{app:sixteen}
+\textit{Sixteen runs per probability.} As a check with more runs,
+sixteen axial bands at each of $q=0.04592$, 0.04594 and 0.04596 were
+followed for $2\times10^6$ steps on $2048^2$ sites, where the fronts
+are shorter and wander more. Between $5\times10^5$ and $2\times10^6$
+steps all sixteen bands at $q=0.04592$ become narrower and seven
+disappear; at $q=0.04596$ fifteen of sixteen become wider and nine fill
+the lattice; at $q=0.04594$ seven become narrower and nine wider. The
+zero of the change of the width over $0.5$--$1\times10^6$ steps,
+evaluated for all 48 bands, is 0.045938 with a $95\%$ interval
+$[0.045933,0.045943]$.
 
-The crossings above come from four or eight runs per probability. As a
-check with more runs, sixteen axial bands at each of $q=0.04592$,
-0.04594 and 0.04596 were followed for $2\times10^6$ steps on a smaller
-lattice, $L_x=L_y=2048$. The fronts are shorter there and wander more:
-at $q=0.04594$ the standard deviation of the band width over runs is 180
-sites at $10^6$ steps. By the end of the runs many bands have
-disappeared or filled the lattice, so that late fit windows retain only
-part of the runs.
-
-Over $0.5$--$1\times10^6$ steps, the last window in which all sixteen
-bands at the two lower probabilities stay within the tracking range, the
-fitted velocities are $-1.9(5)\times10^{-4}$ at $q=0.04592$ and
-$0.1(5)\times10^{-4}$ at $q=0.04594$. At $q=0.04596$ four bands have
-already outgrown the range and the other twelve give
-$2.1(4)\times10^{-4}$. The zero interpolated between the two complete
-groups is 0.045939, with a 95\% bootstrap interval
-$[0.045932,0.045962]$. The change of the width between the two ends of
-that window, which can be evaluated for all 48 bands, gives 0.045938
-with interval $[0.045933,0.045943]$.
-
-The fate of the bands gives the same bracket without a fit. Between
-$5\times10^5$ and $2\times10^6$ steps all sixteen bands at $q=0.04592$
-become narrower, and seven disappear. At $q=0.04596$ fifteen of sixteen
-become wider, and nine fill the lattice. At $q=0.04594$ seven become
-narrower and nine wider, one disappears and one fills the lattice, and
-the mean width is 1140(30) sites at $5\times10^5$ steps and 1110(120) at
-$2\times10^6$. These runs place the reversal between 0.04592 and
-0.04596, in agreement with Eq.~\eqref{eq:qstar}.
-
-\subsection{Sensitivity to the estimator}
-
-We compare the velocities from the profile threshold with the slopes of
-three integrated observables: twice the live-site fraction, the
-interface density, and the fraction of sites with a disagreeing
-neighbor. Their normalizations set equivalent width units but do not move
-a velocity zero. For the $10^7$-step axial runs over $5$--$10\times10^6$
-steps the four crossings are 0.04594117, 0.04594063, 0.04594075, and
-0.04594075. These observables share the same trajectories and are not
-independent confirmations.
-
-At $L=16384$ over $1$--$2\times10^6$ steps, the difference between the
-axial and $(2,1)$ crossings changes from $4.66\times10^{-6}$ for the
-profile threshold to $2.70\times10^{-6}$ for the integrated interface
-density. The bootstrap interval of the former excludes zero, while a
-delta-method interval with Welch--Satterthwaite degrees of freedom and a
-Bonferroni adjustment over the three pairs of directions,
-$[-0.13,9.45]\times10^{-6}$, does not. The apparent angular separation is
-thus sensitive to the estimator and to the way an interval is built from
-four runs. For the $10^7$-step runs, the shift between windows is
-$4.00\times10^{-6}$ with delta-method interval $[1.66,6.34]\times10^{-6}$
-for the profile threshold, and $2.61\times10^{-6}$ with interval
-$[-0.64,5.85]\times10^{-6}$ for the integrated interface density.
-
-The range $[0.04592,0.04596]$ of Eq.~\eqref{eq:qstar} contains all the
-crossings of this Appendix measured over windows beyond $10^6$ steps,
-together with the bootstrap intervals quoted for them; intervals
-constructed in other ways from four runs can extend beyond it. It is not
-a pooled confidence interval, and it does not bound a later drift.
+In summary, the ten crossings of Fig.~\ref{fig:flagship}(c) lie
+between 0.045938 and 0.045944; the window $2$--$3.5\times10^6$ of the
+second set gives 0.045934, and the drift with the window is upward.
+Equation~\eqref{eq:qstar} is centered on the values from the latest
+window and from the stationary preparations.

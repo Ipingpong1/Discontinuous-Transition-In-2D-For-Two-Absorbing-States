@@ -1,0 +1,195 @@
+\section{Generality}
+\label{sec:general}
+
+The result of Sec.~\ref{sec:flagship} is not a property of one flip
+table. We repeated the same sequence of measurements at three further
+conditions: rule~V at voter weight $p=0.9$, where the transition lies
+at a quarter of the flip probability; rule~U, which has no voter term
+and a different perturbation of D\&N; and rule~V at $p=1/2$ with update
+probability $r=3/4$. At each condition a scan of bulk runs and of
+bands cut into their final states locates the reversal and supplies
+stationary configurations; absorbing droplets are then seeded at three
+values of $g$ below $g^*$ and at two values at or above it, active
+patches at two values above it, and the active phase is quenched to
+five values below it. The criteria by which these series were to be
+judged were fixed before they were run; they are listed with their
+outcomes in Supplemental Sec.~\ref{S-sec:srules}. Table~\ref{tab:cond}
+collects the results together with those of Sec.~\ref{sec:flagship}.
+
+\begin{table*}
+\caption{The four conditions. $g^*$: reversal point from the zero of
+the speed of flat fronts of cut bands, from the growth rates of
+absorbing droplets [Eq.~\eqref{eq:area}], from the zero of $1/R_{50}$
+of absorbing droplets, and from the growth rates of active patches.
+$\rho$, $\xi$: interface density and correlation length of the active
+phase at $g^*$. $s$, $D$: slope of the front velocity and curvature
+coefficient per step from the fit of Eq.~\eqref{eq:area} to the
+absorbing droplets, and $D$ from the same fit to the active patches
+alone. Brackets are $16\%$--$84\%$ bootstrap intervals over lattices.
+Last rows: range of $1-g/g^*$ and of $R_{50}$ over which a critical
+radius was measured below $g^*$.}
+\label{tab:cond}
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+ & V, $p=1/2$ & V, $p=0.9$ & U & V, $p=1/2$, $r=3/4$ \\
+\hline
+$g^*$, flat fronts & 0.0459417(12) & 0.012019(1) & 0.012849(1) & 0.043493(1) \\
+$g^*$, droplets, rates & 0.0459406(5) & 0.0120210(6) & 0.0128490(3) & 0.0434938(5) \\
+$g^*$, droplets, counts & 0.0459403(8) & 0.012022(1) & 0.0128493(5) & 0.043494(2) \\
+$g^*$, active patches & 0.045937(2) & 0.012020(2) & 0.012846(1) & 0.043490(3) \\
+$\rho$ at $g^*$ & 0.287 & 0.275 & 0.220 & 0.236 \\
+$\xi$ at $g^*$ & 51.5(2) & 103(1) & 110(2) & 115(10) \\
+$s$ & 8.05 [7.87, 8.24] & 16.5 [15.7, 17.5] & 11.9 [11.6, 12.2] & 8.21 [7.99, 8.44] \\
+$D$ & 0.151 [0.145, 0.157] & 0.215 [0.208, 0.224] & 0.066 [0.061, 0.070] & 0.113 [0.110, 0.117] \\
+$D$, active patches & 0.189 [0.180, 0.198] & 0.278 [0.263, 0.294] & 0.115 [0.105, 0.125] & 0.177 [0.167, 0.187] \\
+Absorbing droplets / lattices & 388 / 388 & 528 / 167 & 588 / 191 & 579 / 178 \\
+Active patches & 207 & 203 & 154 & 143 \\
+$1-g/g^*$ ($10^{-4}$) & 2.3--13 & 6.7--15 & 3.1--11 & 2.0--4.3 \\
+$R_{50}$ & 313--1866 & 803--1714 & 433--1465 & 773--1648 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Coexistence point and active phase}
+
+At each condition the active phase is stationary at and just above the
+reversal on $8192^2$ and $16384^2$ sites, with zero magnetization and a
+susceptibility and correlation length that do not depend on the size
+(Supplemental Table~\ref{S-tab:mag}). The interface density at $g^*$ is
+between 0.22 and 0.29. The correlation length is about twice that of
+Sec.~\ref{sec:flagship}: $\xi=100.5(1.3)$ and $103.3(9)$ on the two
+sizes at $p=0.9$, $106.7(2.6)$ and $109.5(1.6)$ for rule~U, and
+$115(10)$ at $r=3/4$. Flat fronts of cut bands reverse at the values of
+Table~\ref{tab:cond}, which are known to $10^{-6}$; the absorbing
+phase advances at $3.05(23)\times10^{-4}$ lattice spacings per step at
+$q=0.01200$ and retreats at $0.25(14)\times10^{-4}$ at $0.01202$ for
+$p=0.9$, and correspondingly at the other conditions (Supplemental
+Table~\ref{S-tab:bands}).
+
+\subsection{Critical droplets}
+
+Below $g^*$ the fate of an absorbing droplet is again decided by its
+radius (Fig.~\ref{fig:general}, top). At each of the nine values of $g$
+the fraction that grows rises from at most $19\%$ at the smallest
+radius to at least $87\%$ at the largest. The radii $R_{50}$ are listed
+in Table~\ref{tab:rc}. At each condition $1/R_{50}$ is linear in $g$
+and extrapolates to zero within a few $10^{-6}$ of the reversal of the
+flat fronts (Table~\ref{tab:cond}), and $R_{50}\,(g^*-g)$ is constant
+within $10\%$ over a factor of two to three in radius. At the reversal and above
+it no droplet grows at $p=0.9$ (none of 80) and at $r=3/4$ (none of
+80), up to radius 3000; for rule~U none of 40 grows at $\eta=0.01286$
+and 5 of 40 count as grown at $\eta=0.01285$, which lies $10^{-6}$ above
+the fitted reversal (Sec.~\ref{sec:limits}).
+
+The growth rates follow Eq.~\eqref{eq:area} with parameters that depend
+on the rule (Table~\ref{tab:cond}): the slope $s$ varies by a factor of
+two and the curvature coefficient by a factor of three. In the scaled
+variables of Fig.~\ref{fig:collapse}(a) the droplets of all four
+conditions fall on one line. The reversal point of each fit agrees with
+that of the flat fronts within $2.5\times10^{-6}$. At these
+conditions $R_{50}$ exceeds the critical radius of the law by $5\%$ to
+$19\%$ [Fig.~\ref{fig:collapse}(b)], against $0\%$ to $5\%$ in
+Sec.~\ref{sec:drops}; we take this difference as the uncertainty of
+the critical radii there, $10\%$ to $15\%$.
+
+Above $g^*$ a patch of the active phase has a critical radius at every
+condition (Fig.~\ref{fig:general}, bottom). At $p=0.9$, as at $p=1/2$,
+the law of the absorbing droplets predicts it without a further
+parameter: the ratio of $R_{50}$ to the prediction is 0.95 at radius
+1400 and 1.13 at radius 780 (Table~\ref{tab:rc}). For rule~U and at
+$r=3/4$ the patches need a larger radius than predicted, by $23\%$ and
+$71\%$ and by $13\%$ and $21\%$, and their growth rates give a larger
+curvature coefficient than those of the absorbing droplets
+(Table~\ref{tab:cond}); in Fig.~\ref{fig:collapse}(a) their symbols lie
+below the line. The existence of a critical radius on both sides of
+$g^*$, which is what metastability of both phases means, holds at all
+four conditions. A single curvature coefficient for both phases holds
+for large patches of rule~V at $r=1$ and is not general.
+
+\subsection{Quenches}
+
+After a quench below $g^*$ on $16384^2$ sites, with four runs at each
+of five values, compact droplets of both absorbing states nucleate and
+grow at all three conditions, in numbers that increase with the depth
+of the quench: from at most 2 regions of radius above 500 per run at
+$q=0.01200$ to 23--31 at $q=0.01196$ for $p=0.9$, from 12--18 at
+$\eta=0.01283$ to 31--42 at $\eta=0.01279$ for rule~U, and from 1--4 at
+$q=0.04347$ to 26--31 at $q=0.04343$ at $r=3/4$. The two states
+nucleate equally often (225 and 231 regions, 564 and 527, 243 and 255).
+The density of the active phase outside the droplets stays within $1\%$
+of its value after the quench at $p=0.9$ and at $r=3/4$; for rule~U it
+falls by $2\%$ at $\eta=0.01283$ and by $7\%$ at $\eta=0.01279$. With
+four runs per value we did not fit a rate law.
+
+\input{sections/figure_general}
+\input{sections/figure_collapse}
+
+\subsection{Toward continuous time}
+\label{sec:lazy}
+
+All four conditions are parallel rules. The update probability $r$
+scales the flip table (Sec.~\ref{sec:model}), and it is the one
+parameter along which the transition weakens systematically. Parallel
+and sequential versions of a lattice rule can differ in their phase
+diagrams~\cite{fates2005,blok1999} and in the order of an absorbing
+transition~\cite{hurtado2000,saif2009}, and the Langevin description of
+transitions into two symmetric absorbing states~\cite{alhammal2005}
+refers to continuous time.
+
+Between $r=1$ and $r=3/4$ the transition remains discontinuous by the
+droplet test, and three things change. Per unit of physical time $rt$,
+the curvature coefficient of the absorbing droplets is $D=0.151$ at
+both update probabilities, while the slope of the front velocity rises
+from 8.05 to 10.9. The correlation length at the reversal doubles, from
+51 to 115. The quench rates at $r=3/4$, too few for a fit of their
+functional form, correspond to a coefficient $B$ of
+Eq.~\eqref{eq:rate} about three times smaller than at $r=1$
+(Supplemental Sec.~\ref{S-sec:srates}). The front thus responds to
+curvature in the same way, and what changes is how easily the
+metastable phase is left.
+
+Bulk runs and fronts at lower update probabilities continue the trend
+(Table~\ref{tab:lazy}, Fig.~\ref{fig:sync}). The reversal point
+decreases smoothly and converges in the limit of continuous time
+[$0.03883(15)$ at $r=1/8$ and $0.03876(26)$ at $r=1/16$]. At the
+reversal the active phase remains stationary on $8192^2$ sites, with a
+density that falls from 0.287 to 0.170 and a correlation length that
+grows to 216(23) at $r=1/2$ and to 320(40) at $r=1/4$; there the
+density at $q=0.03972$ is 0.170 on lattices of 4096, 8192 and 16384
+(Supplemental Sec.~\ref{S-sec:slazy}). No droplet test was made at
+$r\le1/2$. A critical radius of four correlation lengths, the smallest
+ratio resolved above, would be near 900 lattice spacings at $r=1/2$ and
+1300 at $r=1/4$, in a window of metastability that is only about
+$2\times10^{-5}$ wide already at $r=3/4$.
+
+\begin{table}
+\caption{Update probability $r$ for rule~V at $p=\alpha=1/2$: reversal
+point of planar fronts, interface density and correlation length of
+the stationary active phase at the reversal (at $q=0.03972$, $0.02\%$
+above it, for $r=1/4$), and whether the droplet test was made.}
+\label{tab:lazy}
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+$r$ & $q^*$ & $\rho$ & $\xi$ & Droplets \\
+\hline
+1 & 0.045940(4) & 0.287 & 51.5(2) & yes \\
+3/4 & 0.043493(1) & 0.236 & 115(10) & yes \\
+1/2 & 0.04138(1) & 0.197 & 216(23) & no \\
+1/4 & 0.039713(5) & 0.170 & 320(40) & no \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/fig_sync}
+\caption{Update probability $r$ per site and step for rule~V at
+$p=\alpha=1/2$; $r=1$ is Eq.~\eqref{eq:rule}. (a) Correlation length
+$\xi$ (circles, left scale) and susceptibility $\chi$ (squares, right
+scale) of the stationary active phase at the front reversal, from the
+structure factor on $8192^2$ sites; at $r=3/4$ interpolated between
+$q=0.04349$ and 0.04350, at $r=1/4$ measured $0.02\%$ above the
+reversal. (b) Interface density at the reversal. Filled symbols and
+the shaded range: update probabilities at which the droplet test of
+Sec.~\ref{sec:general} was made.}
+\label{fig:sync}
+\end{figure}

@@ -6,33 +6,34 @@
 \affiliation{\todo{Affiliation}}
 \date{\today}
 \begin{abstract}
-A magnetization jump at a transition into two symmetric absorbing states
-does not by itself distinguish a discontinuous loss of activity from
-generalized voter criticality. We study a two-dimensional probabilistic
-cellular automaton with binary sites that combines the self-complementary
-Day \& Night rule, voter copying, and a local minority flip, and present
-numerical evidence that its active--absorbing transition under parallel
-updating is discontinuous. Planar fronts between the active phase and an
-absorbing phase reverse direction at flip probability $q^*=0.04594(2)$,
-at the same point within $10^{-5}$ for three orientations. There the
-active phase is stationary on up to $16384^2$ sites for $5\times10^6$
-steps, with interface density 0.287 and a correlation length of 51
-lattice spacings. Below $q^*$ an absorbing droplet cut into the active
-phase heals if its radius is below a critical value and grows if it is
-above; that value rises from about 300 lattice spacings at $q=0.04588$
-to about 2000 at $0.04593$, and at $q^*$ and above no droplet grows.
-Above $q^*$ patches of the active phase in an absorbing background
-behave in the mirrored way, with critical radii close to those of the
-same growth law without a further parameter. After a quench below $q^*$ the active
-phase decays through nucleation and growth of compact absorbing
-droplets, at a rate proportional to $\exp[-B/(q^*-q)]$, while its
-density between the droplets changes little. On small lattices the
-lifetime at $q^*$ contains a factor exponential in the linear size,
-which excludes the generalized-voter law. A wall between the two
-absorbing phases is wetted by an active layer. When each site is updated
-with probability $r<1$ per step the transition weakens: the correlation
-length at the reversal reaches about 300 lattice spacings at $r=1/4$,
-where the order of the transition is not decided by our data.
+At a generalized-voter transition into two symmetric absorbing states
+the magnetization jumps while the density of interfaces vanishes
+continuously. In two dimensions that critical point, or a pair of
+separate Ising and directed-percolation transitions, has been the
+established outcome; a direct transition at which the interface density
+jumps as well has been reported in three dimensions. We show that this
+fully first-order transition occurs in two dimensions, in probabilistic cellular automata with binary sites
+and parallel update that are built on the self-complementary
+Day \& Night rule and have exactly two absorbing configurations. In the
+main case, planar fronts between the disordered active phase and an
+absorbing phase reverse at a flip probability $q^*=0.045940(4)$, where
+the active phase is stationary on $16384^2$ sites with interface
+density 0.287 and a correlation length of 51 lattice spacings. Below
+$q^*$ an absorbing droplet cut into the active phase heals if its
+radius is below a critical value and grows if it is above; above $q^*$
+a patch of the active phase in an absorbing background does the same.
+The critical radius is proportional to $1/|q-q^*|$, from 310 to 1780
+lattice spacings, and fronts, droplets and patches reverse within
+$5\times10^{-6}$ of one another. After a quench below $q^*$ compact
+droplets of both absorbing states nucleate, at a rate consistent with
+$\exp[-B/(q^*-q)]$, and the lifetime of a finite lattice is largest at
+a size near three critical radii. The same droplet test gives the same
+result at a second voter weight, for a second rule without a voter
+term, and when each site is updated with probability $3/4$ per step.
+All four cases are parallel rules. As the update probability is lowered
+toward continuous time the correlation length at the reversal grows,
+to about 300 lattice spacings at $1/4$, where no droplet test was made
+and the order of the transition is open.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -46,8 +47,7 @@ where the order of the transition is not decided by our data.
 \input{sections/nucleation}
 \input{sections/lifetimes}
 \input{sections/fluctuations}
-\input{sections/wetting}
-\input{sections/robustness}
+\input{sections/generality}
 \input{sections/discussion}
 % References cited only in the Supplemental Material; APS asks that they
 % appear in the reference list of the article.
@@ -63,11 +63,11 @@ University.
 The data that support the findings of this article are openly
 available~\todo{repository DOI; cite the deposit in the reference list}.
 The deposit contains the CPU and CUDA source code, parameter and seed
-manifests, the trajectories, profiles and final configurations analyzed
-here, reduced tables, analysis and figure scripts, and a documented rebuild
-procedure with per-file checksums. For part of the parameter survey and for
-the wall-edge statistics, it holds reduced profiles and tables rather than
-the full configurations.
+manifests, the time series, block maps and final configurations
+analyzed here, reduced tables, analysis and figure scripts, and a
+documented rebuild procedure with per-file checksums. For part of the
+parameter survey and for the wall-edge statistics, it holds reduced
+profiles and tables rather than the full configurations.
 
 \appendix*
 \input{sections/app_fronts}

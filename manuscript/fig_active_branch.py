@@ -3,7 +3,9 @@
     python3 fig_active_branch.py --copy     copy oz_late.json from the campaign directory, then plot
     python3 fig_active_branch.py            plot from figure_data/active_branch
 
-Run from any directory; the outputs are figs/fig_active_branch.{pdf,png} and
+Run from any directory.  Outputs: figs/fig_pretrans.{pdf,png} (density, inverse susceptibility, front velocity;
+Supplemental Material), figs/fig_active_branch.{pdf,png} (main text: density, the bulk trace at q = 0.04594 from
+figure_data/bulk_active_curves.csv as in fig_bulk_traces.py, front velocity) and
 figure_data/active_branch/fit_summary.json.
 
 The CSVs in figure_data/active_branch are row subsets (p = 0.5) of the existing
@@ -349,9 +351,46 @@ for ax, tag, x in ((a, "(a)", 0.04), (b, "(b)", 0.16), (c, "(c)", 0.04)):
     ax.text(x, 0.95, tag, transform=ax.transAxes, ha="left", va="top", fontsize=8)
     ax.ticklabel_format(axis="x", style="plain")
     ax.tick_params(axis="x", labelsize=6.3)
-for extension in ("pdf", "png"):
-    fig.savefig(BASE / "figs" / f"fig_active_branch.{extension}",
+for extension in ("pdf", "png"):       # the three panels with the inverse susceptibility: Supplemental Material
+    fig.savefig(BASE / "figs" / f"fig_pretrans.{extension}",
                 **({"dpi": 220} if extension == "png" else {}))
+
+# ---- main-text figure: density, bulk trace at the reversal, front velocity ---------------
+QS_MAIN, QS_ERR = 0.045940, 4e-6            # q* of the main text
+import fig_bulk_traces as _bt
+fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.25), gridspec_kw=dict(wspace=0.36))
+handles = {}
+for pt in rho_pts:
+    marker, color = style[(pt["source"], pt["L"])]
+    stable = pt["q"] >= 0.0459 - 1e-12
+    h = a.errorbar(pt["q"], pt["rho"], pt["sem"], fmt=marker, color=color, ms=3.3, capsize=1.0, mfc=color if stable else "w", mew=0.7)
+    if stable:
+        handles.setdefault(pt["L"], h)
+a.set(xlabel=r"$q$", ylabel=r"late-window $\rho$", xlim=(0.0409, 0.0509), ylim=(-0.01, 0.36))
+a.legend([handles[L] for L in sorted(handles)], [fr"$L={L}$" for L in sorted(handles)], loc="lower right",
+         bbox_to_anchor=(0.985, 0.10), handletextpad=0.2, borderpad=0.1)
+a.text(0.0412, 0.075, "after decay\n(finite window)", fontsize=6, color="0.3")
+a.text(0.0468, 0.262, "active branch", fontsize=6, color="0.3")
+active = _bt.read_rows("bulk_active_curves.csv")
+for length, color in ((8192, "C3"), (16384, "C4")):
+    t, mean, low, high = _bt.grouped_curves([row for row in active if int(row["L"]) == length])
+    shown = t >= 1000
+    b.plot(t[shown] / 1e6, mean[shown], color=color, lw=0.95, label=rf"$L={length}$")
+    b.fill_between(t[shown] / 1e6, low[shown], high[shown], color=color, alpha=0.12, lw=0)
+b.set(xlabel=r"$t$ ($10^6$ steps)", ylabel=r"$\rho$ at $q=0.04594$", xlim=(0, 5), ylim=(0.280, 0.300))
+b.legend(loc="upper right", fontsize=6.5)
+c.axhline(0, color="0.4", lw=0.5)
+c.errorbar(fr[:, 0], 1e3 * fr[:, 1], 1e3 * fr[:, 2], fmt="o", color="C0", ms=3.3, capsize=1.0)
+c.set(xlabel=r"$q$", ylabel=r"front velocity $v$ ($10^{-3}$)", xlim=(0.0438, 0.0489), ylim=(-12.5, 12.5))
+c.text(QS_MAIN + 0.00012, -11.3, r"$q^*$", fontsize=7, ha="left")
+for ax, tag in ((a, "(a)"), (b, "(b)"), (c, "(c)")):
+    ax.text(0.04, 0.95, tag, transform=ax.transAxes, ha="left", va="top", fontsize=8)
+for ax in (a, c):
+    ax.axvline(QS_MAIN, color="0.55", lw=0.9, zorder=0)
+    ax.ticklabel_format(axis="x", style="plain")
+    ax.tick_params(axis="x", labelsize=6.3)
+for extension in ("pdf", "png"):
+    fig.savefig(BASE / "figs" / f"fig_active_branch.{extension}", **({"dpi": 220} if extension == "png" else {}))
 
 print(json.dumps({k: summary[k] for k in ("q_s", "q_s_fit_range_spread", "one_minus_qs_over_qstar",
                                          "free_exponent_fit")}, indent=1))
