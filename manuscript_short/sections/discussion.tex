@@ -1,0 +1,91 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The model meets the premises of the generalized-voter picture: two
+absorbing states related by a symmetry, and no noise inside them. Three
+outcomes are then on record for the transition between the disordered
+phase and the absorbing states, and Table~\ref{tab:scen} sets the
+measurements against them. They select the fully first-order one at all
+three conditions. The active phase at the transition is stationary and
+disordered, with a finite density and a finite correlation length; each
+phase heals small droplets of the other and gives way to large ones;
+and below the transition the active phase ends by nucleation.
+
+\begin{table*}
+\caption{The three outcomes for a transition into two symmetric
+absorbing states in two dimensions, and the measurements. GV:
+generalized-voter critical point~\cite{dornic2001}. Split: a
+symmetry-breaking transition followed by a directed-percolation
+transition~\cite{droz2003,alhammal2005}. The last column gives the
+range over the three conditions; rows 5 to 7 are quantitative for
+$p=1/2$, $r=1$ only.}
+\label{tab:scen}
+\begin{ruledtabular}
+\begin{tabular}{p{0.19\textwidth}p{0.15\textwidth}p{0.14\textwidth}p{0.18\textwidth}p{0.22\textwidth}}
+ & GV & Split & Fully first order & Measured \\
+\hline
+1. Interface density of the active phase at the transition & vanishes, as $1/\ln t$ at the critical point & vanishes continuously & finite & 0.24 to 0.29, stationary \\
+2. Correlation length at the transition & diverges & diverges & finite & 51 to 115, the same on $8192^2$ and $16384^2$ sites \\
+3. Magnetization of the active phase next to the absorbing phases & zero & nonzero & zero & zero \\
+4. Absorbing droplet in the active phase below the transition & no stationary active phase & no stationary active phase & heals below $R_c\propto1/(q^*-q)$, grows above & heals below $R_{50}$, grows above; $R_{50}(q^*-q)$ constant within 4\% to 10\% \\
+5. Active patch in an absorbing phase above the transition & survival scale of order $\xi$ & survival scale of order $\xi$ & dies below $R_c\propto1/(q-q^*)$, grows above & $R_{50}$ within 1\% to 11\% of the law of the absorbing droplets \\
+6. Decay below the transition & sets in everywhere at once & sets in everywhere at once & nucleation and growth of droplets; two densities side by side & compact droplets of both states; density outside them constant \\
+7. Lifetime of a finite lattice & $L^2\ln L$ at the critical point & & maximum at a size of a few $R_c$ below the transition & maximum at $3.3\,R_c$; factor exponential in $L$ at $q^*$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Row 5 needs a comment. A patch of activity placed in an absorbing phase
+also has a size below which it is likely to die above a continuous
+transition. That size is of the order of the correlation length, which
+diverges with the exponent $\nu_\perp$ of the class, $1/2$ at a GV
+point up to logarithms~\cite{dornic2001} and $0.73$ for directed
+percolation in two dimensions~\cite{hinrichsen2000}. The patches of
+Secs.~\ref{sec:drops} and \ref{sec:general} differ from that by the
+exponent 1 of their critical radius and by growth rates that are linear
+in the radius with a negative intercept. The decisive test is the other
+one. An absorbing droplet can be placed, and can heal, only in an
+active phase that is stationary below the transition, and a continuous
+transition does not provide one.
+
+Al Hammal \emph{et al.} found the fully first-order transition in their
+Langevin equation in three dimensions and a GV point or a split in two,
+and read this as consistent with two being the upper critical dimension
+of GV behavior~\cite{alhammal2005}. The present model shows that in two
+dimensions the first-order outcome is excluded neither by the dimension
+nor by the symmetry. It differs from that equation in its update: all
+sites are updated in parallel, whereas the equation is in continuous
+time. That difference can matter. Hurtado and Mu\~noz found that
+Lipowski's two-dimensional model with infinitely many absorbing states,
+continuous under sequential update, becomes first order under parallel
+update~\cite{hurtado2000}, and synchrony changes the phase diagrams of
+other stochastic automata~\cite{fates2005,blok1999,saif2009}. In our
+series the correlation length at the transition grows sixfold between
+$r=1$ and $r=1/4$.
+
+The absence of surface tension that characterizes the voter class
+refers to the wall between the two ordered
+phases~\cite{dornic2001}. Here that wall is wetted by a layer of the
+active phase near the transition (Supplemental
+Sec.~\ref{S-sec:swall}), and the front that matters separates the
+active phase from an absorbing one. Its curvature coefficient $D$ is a
+kinetic quantity, and it is a property of the transition, not its
+cause: $D$ does not change while the transition weakens between $r=1$
+and $r=3/4$.
+
+First-order transitions of probabilistic cellular automata with a
+single absorbing state have been known since the work of Bidaux,
+Boccara and Chat\'e~\cite{bidaux1989,odor1996,grassberger2006}, and
+front reversal, critical droplets and metastability have been analyzed
+in detail for the quadratic contact process and related
+models~\cite{liu2007,wang2015,liu2018,wang2020} and for competing
+alliances~\cite{szabo2004,guisoni2013}. A discontinuous line for two
+symmetric absorbing states was reported from the
+magnetization~\cite{rodrigues2015}. What the present work adds is the
+combination of exactly two symmetric absorbing configurations with a
+test of metastability by droplets of each phase in the other. We did
+not use quasi-stationary finite-size
+scaling~\cite{deoliveira2015} or a hysteresis loop. An absorbed lattice
+stays absorbed, so a loop has a single branch, the metastable one of
+Sec.~\ref{sec:decay}, and the finite-size signature of a phase that is
+left by nucleation is the turnover of Sec.~\ref{sec:lifetimes}.

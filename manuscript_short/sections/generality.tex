@@ -1,0 +1,138 @@
+\section{Other conditions}
+\label{sec:general}
+
+One flip table is one point in the space of rules. We repeated the
+measurements at two more: at voter weight $p=0.9$, where the transition
+lies at about a quarter of the flip probability, and at $p=1/2$ with
+update probability $r=3/4$. At each of them absorbing droplets are
+seeded at three values of $q$ below $q^*$ and at two values at or above
+it, active patches at two values above it, and the active phase is
+quenched to five values below it. In these series a lattice of
+$16384^2$ sites holds four, two or one disks of the same radius, with
+edges at least 4992 lattice spacings (more than 40 correlation lengths)
+apart. The criteria by which the series were to be judged were fixed
+before they were run and are listed with their outcomes in Supplemental
+Sec.~\ref{S-sec:srules}. Table~\ref{tab:cond} collects the results.
+
+\begin{table*}
+\caption{The three conditions. $q^*$: reversal point from the zero of
+the speed of flat fronts of cut bands, from the growth rates of
+absorbing droplets [Eq.~\eqref{eq:area}], from the zero of $1/R_{50}$
+of absorbing droplets, and from the growth rates of active patches.
+$s$, $D$: slope of the front velocity and curvature coefficient per
+step from the fit of Eq.~\eqref{eq:area} to the absorbing droplets, and
+$D$ from the same fit to the active patches alone. Last rows: range of
+$1-q/q^*$ and of $R_{50}$ over which a critical radius was measured
+below $q^*$.}
+\label{tab:cond}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+ & $p=1/2$, $r=1$ & $p=0.9$, $r=1$ & $p=1/2$, $r=3/4$ \\
+\hline
+$q^*$, flat fronts & 0.0459417(12) & 0.012019(1) & 0.043493(1) \\
+$q^*$, droplets, rates & 0.0459406(5) & 0.0120210(6) & 0.0434938(5) \\
+$q^*$, droplets, counts & 0.0459403(8) & 0.012022(1) & 0.043494(2) \\
+$q^*$, active patches & 0.045937(2) & 0.012020(2) & 0.043490(3) \\
+$\rho$ at $q^*$ & 0.287 & 0.275 & 0.236 \\
+$\xi$ at $q^*$ & 51.5(2) & 103(1) & 115(10) \\
+$s$ & 8.05 [7.87, 8.24] & 16.5 [15.7, 17.5] & 8.21 [7.99, 8.44] \\
+$D$ & 0.151 [0.145, 0.157] & 0.215 [0.208, 0.224] & 0.113 [0.110, 0.117] \\
+$D$, active patches & 0.189 [0.180, 0.198] & 0.278 [0.263, 0.294] & 0.177 [0.167, 0.187] \\
+Absorbing droplets / lattices & 388 / 388 & 528 / 167 & 579 / 178 \\
+Active patches & 207 & 203 & 143 \\
+$1-q/q^*$ ($10^{-4}$) & 2.3--13 & 6.7--15 & 2.0--4.3 \\
+$R_{50}$ & 313--1866 & 803--1714 & 773--1648 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+At both conditions the active phase is stationary at and just above the
+reversal on $8192^2$ and $16384^2$ sites, with zero magnetization and a
+susceptibility and correlation length that do not depend on the size
+(Supplemental Table~\ref{S-tab:mag}). The correlation length is about
+twice that of Sec.~\ref{sec:fronts}.
+
+Below $q^*$ the fate of an absorbing droplet is again decided by its
+radius. At each of the six values of $q$ the fraction that grows rises
+from at most 1 droplet of 32 at the smallest radius to $87\%$ or more
+at the largest (Supplemental Fig.~\ref{S-fig:general}). At both conditions
+$1/R_{50}$ is linear in $q$ and extrapolates to zero within a few
+$10^{-6}$ of the reversal of the flat fronts, and $R_{50}\,(q^*-q)$ is
+constant within $10\%$ over a factor of two in radius. At the reversal
+and above it no droplet grows, none of 80 at $p=0.9$ and none of 80 at
+$r=3/4$, for radii up to 3000.
+
+The growth rates follow Eq.~\eqref{eq:area} with parameters that depend
+on the condition (Table~\ref{tab:cond}), and in the scaled variables of
+Fig.~\ref{fig:collapse}(a) the droplets of all three fall on one line.
+The reversal point of each fit agrees with that of the flat fronts
+within $2.5\times10^{-6}$. Here $R_{50}$ exceeds the critical radius of
+the law by $5\%$ to $12\%$ [Fig.~\ref{fig:collapse}(b)], against $0\%$
+to $5\%$ in Sec.~\ref{sec:drops}, and we take this difference as the
+uncertainty of the critical radii at these two conditions, $10\%$ to
+$15\%$.
+
+Above $q^*$ a patch of the active phase has a critical radius at every
+condition. At $p=0.9$, as at $p=1/2$, the law of the absorbing droplets
+predicts it without a further parameter: the ratio of $R_{50}$ to the
+prediction is 0.95 at radius 1400 and 1.13 at radius 780. At $r=3/4$
+the patches need a larger radius than predicted, by $13\%$ and $21\%$,
+and their growth rates give a larger curvature coefficient than those
+of the absorbing droplets; in Fig.~\ref{fig:collapse}(a) their symbols
+lie below the line. A critical radius on both sides of $q^*$, which is
+what metastability of both phases means, is found at all three
+conditions. A single curvature coefficient for both phases holds for
+large patches at $r=1$ and is not general.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_collapse3}
+\caption{One growth law at three conditions. (a) Growth rate
+$(\ds A/\ds t)/2\pi$ in units of $D$ against $u=\pm s(q^*-q)R/D$, with
+the upper sign for absorbing droplets and the lower for active patches;
+$u=R/R_c$ where the flat front favors the droplet and $u<0$ where it
+opposes it. Each condition has its own $s$, $q^*$ and $D$
+(Table~\ref{tab:cond}), fitted to its absorbing droplets (filled
+symbols). The active patches (open symbols) are scaled with the same
+three numbers. Line: $u-1$, Eq.~\eqref{eq:area}. Symbols are means over
+bins of equal numbers of droplets, with standard errors. (b) $R_{50}$
+against the critical radius of the fitted law.}
+\label{fig:collapse}
+\end{figure*}
+
+After a quench below $q^*$, with four runs at each of five values,
+compact droplets of both absorbing states nucleate and grow at both
+conditions, in numbers that increase with the depth of the quench: from
+at most 2 regions of radius above 500 per run at $q=0.01200$ to 23--31
+at $q=0.01196$ for $p=0.9$, and from 1--4 at $q=0.04347$ to 26--31 at
+$q=0.04343$ at $r=3/4$. The two states nucleate equally often (225 and
+231 regions; 243 and 255), and the density of the active phase outside
+the droplets stays within $1\%$ of its value after the quench. With
+four runs per value we did not fit a rate law.
+
+A second rule, without a voter term and with one small probability for
+every flip that D\&N forbids, was put through the same sequence. Its
+absorbing droplets have a critical radius that follows the same law
+below the reversal, but its controls are weaker, and we rest no
+conclusion on it (Supplemental Sec.~\ref{S-sec:sruleu}).
+
+\subsection*{Toward continuous time}
+
+The update probability $r$ is the one parameter along which the
+transition weakens systematically. Between $r=1$ and $r=3/4$ it remains
+discontinuous by the droplet test. Per unit of physical time $rt$, the
+curvature coefficient of the absorbing droplets is $D=0.151$ at both
+update probabilities, the slope of the front velocity rises from 8.05
+to 10.9, and the correlation length at the reversal doubles, from 51 to
+115. Bulk runs and fronts at lower update probabilities continue the
+trend (Supplemental Sec.~\ref{S-sec:slazy}). The reversal point
+decreases smoothly, to $0.04138(1)$ at $r=1/2$ and $0.039713(5)$ at
+$r=1/4$, and converges in the limit of continuous time. At the reversal
+the active
+phase remains stationary on $8192^2$ sites, with a density that falls
+from 0.287 to 0.170 and a correlation length that grows to 216(23) at
+$r=1/2$ and to 320(40) at $r=1/4$, the latter measured $0.02\%$ above
+the reversal. No droplet test was made at
+$r\le1/2$. A critical radius of four correlation lengths, the smallest
+ratio resolved above, would be near 900 lattice spacings at $r=1/2$ and
+1300 at $r=1/4$, in a window of metastability that is only about
+$2\times10^{-5}$ wide already at $r=3/4$.

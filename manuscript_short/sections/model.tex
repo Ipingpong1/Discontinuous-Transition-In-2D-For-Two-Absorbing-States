@@ -1,0 +1,136 @@
+\section{Model and methods}
+\label{sec:model}
+
+\subsection{Rule}
+
+Each site $i$ of an $L\times L$ square lattice with periodic boundaries
+carries a state $\sigma_i\in\{0,1\}$. Let $j_i$ be the number of sites
+among the eight Moore neighbors of $i$ whose state differs from
+$\sigma_i$. In one time step every site flips with probability
+$w(j_i)$, independently of the others and simultaneously, with
+\begin{equation}
+w(j) = (1-p)\,\alpha\,R(j) + p\,\frac{j}{8} + q\,\delta_{j,2},
+\label{eq:rule}
+\end{equation}
+where $R(j) = 1$ for $j\in\{3,6,7,8\}$ and $R(j)=0$ otherwise. The
+first term is the D\&N automaton B3678/S34678~\cite{eppstein2010},
+applied with probability $\alpha$~\cite{fates2005,blok1999}. D\&N is
+self-complementary, so that in terms of disagreeing neighbors a site
+flips if and only if $j\in\{3,6,7,8\}$, whatever its state. The second
+term is the synchronous voter model on the Moore neighborhood: with
+probability $p$ the site copies a randomly chosen neighbor. The third
+term is a minority flip. A site with exactly two disagreeing neighbors,
+which D\&N leaves unchanged, flips with additional probability $q$;
+this replaces two disagreeing neighbors by six, creates disorder where
+the neighborhood is nearly uniform, and favors the active phase. We fix
+$\alpha=1/2$ and use $q$ as the control parameter, at voter weight
+$p=1/2$ except in Sec.~\ref{sec:general}. Since $w$ depends on the
+configuration only through $j$, the rule is a synchronous nonlinear
+voter model~\cite{cox1991,molofsky1999,schweitzer2009}, invariant under
+$\sigma\to1-\sigma$.
+
+Because $w(0)=0$ the two uniform configurations are absorbing, and
+there are no others. A nonuniform configuration contains two nearest
+neighbors $x$ and $y$ in different states. They disagree with each
+other, and they share four further Moore neighbors, each of which
+disagrees with exactly one of them. Hence $j_x+j_y\ge6$, one of the two
+sites has $j\ge3$, and it flips with positive probability, since
+$w(j)>0$ for $j\ge3$. Moreover $0<w(j)<1$ for every $j\ge1$, so that
+every configuration of a finite lattice reaches consensus with positive
+probability and the two uniform states are the only recurrent ones.
+
+To approach continuous time we also use the flip table $r\,w(j)$ with
+$0<r\le1$: each site is updated with probability $r$ per step, and the
+physical time is $rt$. This is again a parallel rule. At $p=\alpha=1/2$
+it is Eq.~\eqref{eq:rule} itself at the parameters $p'=r/2$,
+$\alpha'=(r/4)/(1-r/2)$ and $q'=rq$. The update probability is thus the
+overall scale of the flip table, and continuous time is the limit in
+which all flip probabilities vanish at fixed ratios. We quote $q$ and
+not $q'$.
+
+\subsection{What a discontinuous transition means here}
+\label{sec:observables}
+
+We measure the density $\rho$ of disagreeing nearest-neighbor pairs,
+the interface density per bond, and the magnetization $m = 2n-1$, where
+$n$ is the fraction of live sites. In either absorbing state $\rho=0$,
+and $\rho$ is the activity order parameter: the expected fraction of
+sites that flip in one step is at least $p\rho/2$. Every finite lattice
+is eventually absorbed, so the active phase is defined through the
+order of limits
+\begin{equation}
+ \rho_{\rm act}(q)=\lim_{t\to\infty}\lim_{L\to\infty}
+     \mathbb E[\rho_L(t;q)],
+ \label{eq:limits}
+\end{equation}
+starting from independent spins of density $1/2$. At a GV critical
+point the magnetization jumps from zero to $\pm1$ while $\rho_{\rm
+act}$ vanishes continuously, as an inverse logarithm of time at the
+critical point~\cite{dornic2001,alhammal2005}. By a discontinuous
+transition we mean a jump of $\rho_{\rm act}$ itself: at $q^*$ the
+active phase has a finite interface density and a finite correlation
+length, it coexists with the absorbing phases, and each phase is
+metastable on the far side of $q^*$. A jump of the magnetization alone
+does not distinguish the two cases.
+
+\subsection{Simulations and measurements}
+\label{sec:methods}
+
+One step is one simultaneous update of the lattice. A bit-parallel CPU
+simulator and a CUDA backend use the same position- and time-indexed
+Philox random numbers~\cite{salmon2011} and agree bit for bit in the
+validation cases (Supplemental
+Secs.~\ref{S-sec:protocols} and \ref{S-app:numerics}). Bulk runs start
+from independent spins of density $1/2$. The structure factor $S(k)$ of
+the magnetization, averaged over directions, is fitted with the
+Ornstein--Zernike form $S(k)=\chi/(1+\xi^2k^2)$ for $k\xi<1$, which
+gives the susceptibility $\chi$ and the correlation length $\xi$.
+
+Planar fronts are prepared in two ways. In the first, a band of random
+spins occupies half of an absorbed lattice, and half the rate of change
+of the band width is the normal velocity $v$, positive when the active
+phase advances. In the second, a band of an absorbing state, 2000
+lattice spacings wide, is cut into a stationary configuration of the
+active phase.
+
+For a seeded droplet we take a stationary configuration of the active
+phase, the final state of a bulk run on $8192^2$ or $16384^2$ sites,
+set every site inside a disk of radius $R_0$ to one of the two
+absorbing states, and continue with a new seed. In the mirrored
+experiment the configuration is kept inside the disk and the rest of
+the lattice is set to an absorbing state. At $p=1/2$ and $r=1$ every
+lattice holds one droplet, and each pair $(q,R_0)$ has 16 independent
+lattices, 8 at $q\ge0.04594$. Unseeded copies of the source
+configurations, four per value of $q$, are continued under the same
+conditions as a control. The area $A$ of an absorbing droplet is the
+deficit of disagreeing pairs in a window that follows its centroid,
+relative to the density of the active phase far from all droplets at
+the same time, and its radius is $R=(A/\pi)^{1/2}$, which involves no
+threshold; the area of an active patch is obtained in the same way from
+the pairs present. A droplet counts as grown if its radius at the end
+of the run, after $1$ to $5\times10^6$ steps, exceeds its radius at a
+time $t_{\min}$ after seeding ($1$ to $4\times10^5$ steps). The radius
+$R_{50}$ at which half of the droplets grow is the midpoint of a
+logistic function of $\ln R_0$ fitted to the counts by maximum
+likelihood, with a profile-likelihood $68\%$ interval. The growth rate
+of a droplet is the slope of $A(t)/2\pi$ for $t\ge t_{\min}$. Other
+choices of $t_{\min}$, of the duration, of the definition of the radius
+and of the criterion for growth move $R_{50}$ by at most $6\%$ and the
+fitted growth law by at most $2\%$ at $p=1/2$ (Supplemental
+Sec.~\ref{S-sec:ssens}).
+
+For a quench, stationary configurations of the active phase just above
+$q^*$ on $16384^2$ sites are continued at a lower $q$. A block of
+$32\times32$ sites is called absorbed if it contains no disagreeing
+pair, droplets are the connected sets of absorbed blocks, and the
+nucleation rate $J$ is the slope of the number of droplets with radius
+above 500 against time, from the appearance of the first one until
+$30\%$ of the lattice is absorbed, divided by the number of sites. The
+lifetime of a run from random initial conditions is the time at which
+its interface density first falls below 0.14, half the stationary
+value.
+
+Independent lattices are the sampling units. Errors in parentheses are
+standard errors over runs, and intervals in square brackets are $16\%$
+to $84\%$ ranges of a bootstrap over lattices. Both are statistical;
+systematic ranges are stated with the results.

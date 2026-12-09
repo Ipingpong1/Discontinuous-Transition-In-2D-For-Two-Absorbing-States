@@ -1,0 +1,151 @@
+\section{Coexistence point: bulk density and front crossings}
+\label{app:fronts}
+
+This section gives the measurements behind Sec.~\ref{M-sec:fronts} of
+the main paper for rule~V at $p=\alpha=1/2$: the stationarity of the
+active phase at the reversal, and determination (i) of the reversal
+point, that is, the dependence of the front crossing of bands prepared
+from random spins on the orientation of the band, the time window, the
+number of runs, and the estimator. The band geometry and the tracking
+of the fronts are described in Sec.~\ref{app:numerics}; a survey at
+shorter times and at other voter weights is in
+Sec.~\ref{sec:sorient}. The speeds of the flat fronts of determination
+(ii), bands of an absorbing state cut into stationary configurations,
+are listed in Table~\ref{tab:flat}.
+
+\textit{Active phase at the reversal.} In addition to the four runs per
+size of Sec.~\ref{sec:sbulk}, a second series of eight to sixteen runs
+per probability on $8192^2$ and $16384^2$ sites gives densities of
+$0.28658(9)$ over $0.5$--$1\times10^6$ steps and $0.28663(6)$ over
+$4$--$5\times10^6$ steps at $q=0.04594$, and equally constant values
+at $q=0.04592$ and 0.04596 [Fig.~\ref{fig:flagship}(a)]. The fraction
+of sites that flip in one step, measured in the four runs at
+$q=0.04594$ on $16384^2$ sites, is 0.2087 to 0.2088. A density decaying
+as $1/\ln t$ would fall by about 0.006 between the two halves of the
+window $2.5$--$5\times10^6$ steps.
+
+\textit{Latest window.} Bands of the active phase prepared from random
+spins, with four runs at each of $q=0.04593$, 0.04594 and 0.04595 on
+$8192^2$ sites followed for $10^7$ steps, have a front velocity that
+changes sign at $q=0.045941$ when fitted over $5$--$10\times10^6$ steps
+[Fig.~\ref{fig:flagship}(b)]. Zeros obtained from the integrated
+interface density and from the live mass of the same runs agree with
+this value within $6\times10^{-7}$. The interior of every band keeps
+more than $90\%$ of its reference density to the end, so that the
+fronts bound an intact phase. Bands with tangent directions $(1,0)$,
+$(2,1)$ and $(1,1)$, two sizes, and time windows between $10^6$ and
+$10^7$ steps give ten crossings between 0.045938 and 0.045944
+[Fig.~\ref{fig:flagship}(c)].
+
+\textit{Orientation.} Out of equilibrium the reversal point can depend
+on the orientation of the front~\cite{toom1980,bennett1985,wang2015}.
+We compare bands with tangent directions $(1,0)$, $(2,1)$, and $(1,1)$
+on $8192^2$ and $16384^2$ sites, four runs per probability and
+direction, followed for $2\times10^6$ steps
+(Fig.~\ref{fig:gpu_fronts}). At $L=8192$ the crossings over
+$1$--$2\times10^6$ steps are 0.0459387, 0.0459396, and 0.0459398 for
+the three directions; their spread is $10^{-6}$, and the pairwise
+differences are consistent with zero. Profile thresholds from 0.2 to
+0.5 give crossings between 0.0459371 and 0.0459442. At $L=16384$ the
+axial and $(2,1)$ crossings differ by $4.7\times10^{-6}$ with the
+profile threshold and by $2.7\times10^{-6}$ with the integrated
+interface density. A bootstrap interval of the former excludes zero,
+whereas an interval with Welch--Satterthwaite degrees of freedom and a
+Bonferroni adjustment over the three pairs,
+$[-0.1,9.5]\times10^{-6}$, does not. No dependence on the orientation
+is resolved at the level of $10^{-5}$, a relative $2\times10^{-4}$.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_gpu_fronts}
+\caption{Front velocities on large lattices at $p=\alpha=1/2$.
+(a,b) Normal velocities at $L=8192$ and $16384$, fitted over
+$10^6\le t\le2\times10^6$; four independent bands per point, and bars are
+one standard error over runs. The profile threshold is 0.3 of the
+reference activity at $t=10^3$. Colors and markers distinguish the three band
+directions. Every run keeps a separated pair of fronts throughout
+the fit window.
+(c) Zeros of the velocity, interpolated between the bracketing
+probabilities, for three successive
+windows; colors denote the same band directions, while marker shapes denote $L$.
+The $L=4096$ groups have eight runs, and the larger sizes four.
+Intervals are 95\% bootstrap intervals over runs for each
+window.}
+\label{fig:gpu_fronts}
+\end{figure*}
+
+\textit{Time window.} The crossing of these bands moves upward with
+the time window and settles at the value found with the stationary
+preparations. In a set of runs at $L=8192$ followed to
+$5\times10^6$ steps (Fig.~\ref{fig:gpu_fronts5m}), the axial crossing
+is 0.0459340 over $2$--$3.5\times10^6$ steps and 0.0459435 over
+$3.5$--$5\times10^6$, a shift of $9.4\times10^{-6}$ with a $95\%$
+bootstrap interval $[4.9,12.1]\times10^{-6}$; the crossings of the
+$(1,1)$ and $(2,1)$ bands in the later window are 0.0459410 and
+0.0459390, and their shifts are not resolved. In a third, independent
+set of axial runs to $10^7$ steps the crossing is 0.0459372 over
+$2$--$5\times10^6$ and 0.0459412 over $5$--$10\times10^6$, a shift of
+$4.0\times10^{-6}$ $[2.4,5.6]$. In all of these runs the interior of
+the band keeps more than $90\%$ of its reference density, so that the
+shift belongs to an intact front. The latest window gives 0.045941, and
+the bands and droplets cut into stationary configurations, which need
+no such relaxation, give 0.0459417(12) and 0.0459406(5).
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_gpu_fronts5m}
+\caption{Time dependence of the front crossing at $p=\alpha=1/2$,
+$L=8192$, with four independent runs per probability and orientation and $T=5\times10^6$.
+These runs are separate from those of Fig.~\ref{fig:gpu_fronts}.
+(a) Normal velocities fitted over $2$--$5\times10^6$, with one standard
+error over runs. (b) Zeros of the velocity in successive windows,
+with 95\% bootstrap intervals over runs.
+(c) Paired differences $v_{3.5\text{--}5\times10^6}-v_{2\text{--}3.5\times10^6}$;
+each difference uses the same run in both windows, and bars are 95\%
+bootstrap intervals over runs. The profile threshold is 0.3. Only groups
+in which all four runs keep separated fronts throughout
+both windows contribute.}
+\label{fig:gpu_fronts5m}
+\end{figure*}
+
+\textit{Estimator.} For the $10^7$-step axial runs over
+$5$--$10\times10^6$ steps, the crossings from the profile threshold and
+from the slopes of the live-site fraction, the interface density, and
+the fraction of sites with a disagreeing neighbor are 0.04594117,
+0.04594063, 0.04594075, and 0.04594075. These observables share the
+same runs and are not independent confirmations; they show that the
+definition of the front position does not move the crossing.
+
+\textit{Sixteen runs per probability.} As a check with more runs,
+sixteen axial bands at each of $q=0.04592$, 0.04594 and 0.04596 were
+followed for $2\times10^6$ steps on $2048^2$ sites, where the fronts
+are shorter and wander more. Between $5\times10^5$ and $2\times10^6$
+steps all sixteen bands at $q=0.04592$ become narrower and seven
+disappear; at $q=0.04596$ fifteen of sixteen become wider and nine fill
+the lattice; at $q=0.04594$ seven become narrower and nine wider. The
+zero of the change of the width over $0.5$--$1\times10^6$ steps,
+evaluated for all 48 bands, is 0.045938 with a $95\%$ interval
+$[0.045933,0.045943]$.
+
+In summary, the ten crossings of Fig.~\ref{fig:flagship}(c) lie
+between 0.045938 and 0.045944; the window $2$--$3.5\times10^6$ of the
+second set gives 0.045934, and the drift with the window is upward.
+Equation~(\ref{M-eq:qstar}) of the main paper is centered on the values from the latest
+window and from the stationary preparations.
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_flagship}
+\caption{Bulk density and front reversal near $q^*$ at $p=\alpha=1/2$.
+The gray band is $q^*=0.045940(4)$. (a) Bulk interface density,
+averaged over $2.5$--$5\times10^6$ steps separately for each run, at
+$L=8192$ and 16384.
+(b) Velocity of axial fronts at $L=8192$ from runs of $10^7$ steps,
+fitted over $5$--$10\times10^6$ steps: the estimate from the profile
+threshold and the slope of the integrated interface density, converted
+to a width with the reference density 0.2866. Four independent runs
+contribute to every point in (a) and (b); faint symbols are individual
+runs and bars are standard errors.
+(c) Zeros of the front velocity for the stated time windows and sizes;
+the labels give the tangent direction $(a,b)$ of the band. The runs of
+$2\times10^6$, $5\times10^6$, and $10^7$ steps are independent. Bars
+are $95\%$ intervals for the interpolated zero from four runs per
+probability (Sec.~\ref{app:numerics}).}
+\label{fig:flagship}
+\end{figure*}

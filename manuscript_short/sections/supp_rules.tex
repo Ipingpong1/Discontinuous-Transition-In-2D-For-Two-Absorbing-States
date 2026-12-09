@@ -1,0 +1,65 @@
+\section{Rules and flip tables}
+\label{sec:srules0}
+
+The main paper studies the rule of Eq.~(\ref{M-eq:rule}), called rule~V
+in this Supplemental Material, at $\alpha=1/2$ and three conditions:
+voter weight $p=1/2$, $p=0.9$, and $p=1/2$ with update probability
+$r=3/4$. A fourth condition, reported only here, is a second rule
+without a voter term, rule~U:
+\begin{equation}
+w(j) = \alpha R(j) + \eta\,[\,j\in\{1,2,4,5\}\,],
+\label{eq:eta}
+\end{equation}
+with $R(j)=1$ for $j\in\{3,6,7,8\}$ as in Eq.~(\ref{M-eq:rule}) and
+$\alpha=1/2$. Every flip that D\&N forbids, except at $j=0$, happens
+with the same small probability $\eta$, which is the control parameter.
+Table~\ref{tab:tables} lists the four flip tables. Where the four
+conditions are treated together we write $g$ for the control parameter,
+$q$ or $\eta$, and $g^*$ for its value at the reversal.
+
+\begin{table*}
+\caption{Flip probabilities $w(j)$ of the four conditions for $j$
+disagreeing Moore neighbors; $w(0)=0$. V: Eq.~(\ref{M-eq:rule}); U:
+Eq.~\eqref{eq:eta}; both with $\alpha=1/2$. The last row is $3/4$ times
+the first.}
+\label{tab:tables}
+\begin{ruledtabular}
+\begin{tabular}{lllllllll}
+ & $j=1$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+V, $p=\tfrac12$ & $\tfrac1{16}$ & $\tfrac18+q$ & $\tfrac7{16}$ & $\tfrac14$ & $\tfrac5{16}$ & $\tfrac58$ & $\tfrac{11}{16}$ & $\tfrac34$ \\[2pt]
+V, $p=0.9$ & 0.1125 & $0.225+q$ & 0.3875 & 0.45 & 0.5625 & 0.725 & 0.8375 & 0.95 \\[2pt]
+U & $\eta$ & $\eta$ & $\tfrac12$ & $\eta$ & $\eta$ & $\tfrac12$ & $\tfrac12$ & $\tfrac12$ \\[2pt]
+V, $p=\tfrac12$, $r=\tfrac34$ & $\tfrac3{64}$ & $\tfrac3{32}+\tfrac34q$ & $\tfrac{21}{64}$ & $\tfrac3{16}$ & $\tfrac{15}{64}$ & $\tfrac{15}{32}$ & $\tfrac{33}{64}$ & $\tfrac9{16}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The argument of the main paper for exactly two absorbing configurations
+uses only $w(0)=0$ and $w(j)>0$ for $j\in\{3,\dots,8\}$, whatever the
+values of $w(1)$ and $w(2)$. It applies to all four rows of
+Table~\ref{tab:tables}, for rule~U whenever $\eta>0$, and in each of
+them $0<w(j)<1$ for every $j\ge1$. Rule~V at $p=0$ has additional
+frozen configurations (Sec.~\ref{app:frozen}). The flip tables of
+rule~V at $p=1/2$ and of rule~U are not monotone in $j$; the conditions
+for attractiveness and the pair approximation are in
+Secs.~\ref{sec:mf}--\ref{app:pa}. For rule~V the expected fraction of
+sites that flip in one step is at least $p\rho/2$, and for rule~U a
+positive interface density $\rho$ likewise implies a positive flip
+rate.
+
+At small $g$ random initial conditions coarsen toward the absorbing
+states, and at larger $g$ they settle in a disordered active phase with
+a finite interface density and zero magnetization (Fig.~\ref{fig:snap}).
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_snap}
+\caption{Configurations of rule~V at $p = \alpha = 1/2$. Sites without a disagreeing Moore
+neighbor are white (dead) or gray (alive); sites with at least one are orange (dead) or red
+(alive). (a) The active phase, $q = 0.048195$, $t = 5000$, $L = 256$. (b) Decay of the
+active phase far below the transition through the growth of domains of the two absorbing phases, $q = 0.043605$, $t = 7000$
+($256^2$ window of $L = 512$). (c) A wall between the two absorbing phases, wetted by a layer of the
+active phase, $q = 0.044982$, $t = 10^5$. (d) A supercritical patch of the active phase, $q = 0.05049$, $t = 1500$,
+grown from a disordered disk of radius 20.}
+\label{fig:snap}
+\end{figure*}

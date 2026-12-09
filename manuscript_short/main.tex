@@ -1,0 +1,81 @@
+\input{preamble}
+\externaldocument[S-]{supplement}
+\begin{document}
+\title{Discontinuous transition into two symmetric absorbing states in two dimensions}
+\author{\todo{Author names}}
+\affiliation{\todo{Affiliation}}
+\date{\today}
+\begin{abstract}
+At a generalized-voter transition into two symmetric absorbing states
+the magnetization jumps while the density of interfaces vanishes
+continuously. In two dimensions that critical point, or a pair of
+separate Ising and directed-percolation transitions, has been the
+established outcome; a direct transition at which the interface density
+jumps as well has been reported in three dimensions. We show that this
+fully first-order transition occurs in two dimensions, in a
+probabilistic cellular automaton with binary sites and parallel update
+that is built on the self-complementary Day \& Night rule and has
+exactly two absorbing configurations. Planar fronts between the
+disordered active phase and an absorbing phase reverse at a flip
+probability $q^*=0.045940(4)$, where the active phase is stationary on
+$16384^2$ sites with interface density 0.287 and a correlation length
+of 51 lattice spacings. Below $q^*$ an absorbing droplet cut into the
+active phase heals if its radius is below a critical value and grows if
+it is above; above $q^*$ a patch of the active phase in an absorbing
+background does the same. The critical radius is proportional to
+$1/|q-q^*|$, from 310 to 1780 lattice spacings. After a quench below
+$q^*$ compact droplets of both absorbing states nucleate, and the
+lifetime of a finite lattice is largest at a size near three critical
+radii. The droplet test gives the same result at a second voter weight
+and when each site is updated with probability $3/4$ per step. All of
+these are parallel rules. As the update probability is lowered toward
+continuous time the correlation length at the reversal grows, to about
+300 lattice spacings at $1/4$, where no droplet test was made and the
+order of the transition is open.
+\end{abstract}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{0pt}
+
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/coexistence}
+\input{sections/droplets}
+\input{sections/nucleation}
+\input{sections/lifetimes}
+\input{sections/generality}
+\input{sections/discussion}
+\input{sections/limitations}
+% References cited only in the Supplemental Material; APS asks that they
+% appear in the reference list of the article.
+\nocite{binder1987,carlon1999,cox2013,cox2025,delossantos2003,fisher1984,hinrichsen1997wet,liggett1994,lipowsky1983,munoz1998,selke1983,szabo2007}
+
+\begin{acknowledgments}
+The large-lattice simulations were run on the Torch cluster at New York
+University.
+\todo{Funding acknowledgment.}
+\end{acknowledgments}
+
+\section*{Data availability}
+The data that support the findings of this article are openly
+available~\todo{repository DOI; cite the deposit in the reference list}.
+The deposit contains the CPU and CUDA source code, parameter and seed
+manifests, the time series, block maps and final configurations
+analyzed here, reduced tables, analysis and figure scripts, and a
+documented rebuild procedure with per-file checksums. For part of the
+parameter survey and for the wall-edge statistics, it holds reduced
+profiles and tables rather than the full configurations.
+
+\section*{AI Use Disclosure}
+\todo{Placeholder, to be completed by the authors before submission.
+APS asks that this section, placed below the conflict-of-interest
+statement, give (1) the name and version of every AI tool used, (2) how
+it assisted (here, as applicable: analysis and figure scripts,
+statistical reductions, literature search, drafting and editing of the
+text), and (3) how the authors directed and verified its output. APS
+also asks that AI use in data analysis or simulation code be stated in
+the methods (Sec.~\ref{sec:methods}) and AI use in figure generation in
+the figure captions, and that the authors keep a record of all AI use.}
+
+\bibliography{refs}
+\end{document}

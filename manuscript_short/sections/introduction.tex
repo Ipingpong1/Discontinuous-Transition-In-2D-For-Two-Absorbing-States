@@ -1,0 +1,90 @@
+\section{Introduction}
+\label{sec:intro}
+
+Transitions into absorbing states were first understood for systems
+with a single such state. Janssen and Grassberger conjectured that a
+continuous transition of this kind belongs to the class of directed
+percolation~\cite{janssen1981,grassberger1982}, and most of the field
+has been organized around that class
+since~\cite{hinrichsen2000,odor2004,henkel2008}. Two absorbing states
+related by a symmetry behave differently. In one dimension they give
+the parity-conserving
+class~\cite{grassberger1984,menyhard1994,hinrichsen1997}. In two
+dimensions the reference case is the voter
+model~\cite{clifford1973,holley1975}, which orders without surface
+tension: its domains coarsen through interfacial noise alone, and the
+density of interfaces decays as the inverse logarithm of
+time~\cite{cox1986,krapivsky1992}.
+
+In 2001 Dornic, Chat\'e, Chave and Hinrichsen proposed that this
+behavior is generic. For transitions between a disordered phase and two
+symmetric absorbing states that are driven by interfacial noise, with
+no noise inside the ordered domains, they found a generalized-voter
+(GV) critical point: the magnetization jumps, the interface density
+vanishes logarithmically, and two is the upper critical
+dimension~\cite{dornic2001}. Al Hammal, Chat\'e, Dornic and Mu\~noz
+then wrote a Langevin equation for this symmetry. In two dimensions it
+has two outcomes, a direct GV transition or a split into a
+symmetry-breaking transition of Ising type followed by a
+directed-percolation transition at which the activity
+ends~\cite{alhammal2005,droz2003,vazquez2008}. In three dimensions
+their preliminary simulations showed a third, a direct transition that
+is fully first order: the interface density jumps together with the
+magnetization. The microscopic models studied in two dimensions over
+the following two decades realized one or the other of the first two
+outcomes~\cite{castellano2009,lee2011,krause2012,azizi2020,llabres2026,nam2011,nam2014,park2012,park2015}.
+
+Discontinuous transitions into absorbing states are well established in
+two and more dimensions, but in other settings: for a single absorbing
+state in reaction models and probabilistic cellular
+automata~\cite{ziff1986,bidaux1989,odor1996,monetti1995,lubeck2006,grassberger2006,villamartin2014},
+for three or more absorbing
+states~\cite{lipowski2002,azizi2018,crokidakis2015,brigatti2016,neto2020},
+and for competing alliances of species, which retain internal
+dynamics~\cite{szabo2004,guisoni2013}. For two symmetric absorbing
+states, Rodrigues \emph{et al.} reported a discontinuous line on the
+cubic lattice, inferred from a jump of the magnetization and a finite
+susceptibility, and for the triangular lattice a phase diagram with the
+same phases, without a separate test of the
+order~\cite{rodrigues2015}. The magnetization, however, jumps at a GV
+point as well~\cite{dornic2001,krause2012}. The fully first-order
+outcome requires that the activity jumps and that the active and
+absorbing phases coexist, and in two dimensions this had not been
+shown.
+
+Here we show that it occurs. The model is a probabilistic cellular
+automaton with binary sites and parallel update, built on the
+self-complementary Day \& Night (D\&N) rule~\cite{eppstein2010}. Its
+flip probabilities depend only on the number of disagreeing neighbors,
+which places it in the nonlinear voter
+family~\cite{cox1991,molofsky1999,schweitzer2009}; it has exactly two
+absorbing configurations and no noise inside them. Planar fronts
+between the disordered active phase and an absorbing phase reverse at a
+flip probability $q^*=0.045940(4)$, where the active phase is
+stationary on the largest lattices with an interface density of 0.287
+and a correlation length of 51 lattice spacings. That this is a point
+of coexistence is shown by the response of each phase to a droplet of
+the other. Below $q^*$ a disk of an absorbing state cut into the active
+phase heals if its radius is below a critical value and grows if it is
+above; above $q^*$ a patch of the active phase in an absorbing
+background does the same. The critical radius is proportional to
+$1/|q-q^*|$, from 310 to 1780 lattice spacings on the absorbing side.
+Left alone below $q^*$, the active phase ends by the nucleation and
+growth of compact droplets of both absorbing states, and the lifetime
+of a finite lattice passes through a maximum at a size of about three
+critical radii. None of this happens at a GV point, where the interface
+density vanishes continuously and the correlation length diverges, and
+no ordered active phase intervenes as it would in the split scenario.
+
+The droplet test gives the same result at a second voter weight and
+when each site is updated with probability $3/4$ per step. All of these
+are parallel rules, and that restriction matters: the update scheme can
+change the order of an absorbing
+transition~\cite{hurtado2000,saif2009}, and the Langevin equation of
+Ref.~\cite{alhammal2005} is in continuous time. As the update
+probability is lowered toward that limit the transition weakens. The
+correlation length at the reversal grows from 51 to about 300 lattice
+spacings at update probability $1/4$, where no droplet test was made
+and the order of the transition is open. Protocols, tables of all
+series and further measurements are in the Supplemental
+Material~\cite{supplement}.

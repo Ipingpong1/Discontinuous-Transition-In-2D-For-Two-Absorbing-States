@@ -1,0 +1,207 @@
+\section{Simulation protocols and statistical conventions}
+\label{sec:protocols}
+
+\textit{Simulation.} We use a bit-parallel implementation in which each 64-bit word holds 64
+sites and the neighbor counts and flip decisions are computed with bitwise operations. Each site
+draws one uniform random number per step and flips if it is below the flip probability of its
+class $(\sigma_i, j_i)$; all classes of a word share one bit-serial comparison, so the cost does
+not depend on the number of distinct flip probabilities. Random numbers come from the
+counter-based Philox$4\times 32$-10 generator~\cite{salmon2011}, keyed by the run's seed and
+indexed by (time, row, word), so every run is bit-for-bit reproducible independently of the
+number of threads and of restarts from checkpoints. The code passes a bit-exact comparison with a
+naive per-site implementation for several rules and lattice shapes, and statistical tests of
+the per-class flip frequencies (Supplemental Sec.~\ref{app:numerics}). Near the transition it performs
+about $10^9$ site updates per second per core. The long runs on the largest
+lattices use a CUDA backend built from the same integer update and random-number
+functions. CPU and GPU outputs agree bit for bit in the validation cases,
+including large lattices, directed profiles, and checkpoints transferred in
+both directions (Supplemental Sec.~\ref{app:numerics}).
+
+\textit{Protocols.} We use five kinds of runs.
+(i) \emph{Bulk}: random initial condition with density $1/2$ on an $L\times L$ torus.
+(ii) \emph{Strip fronts}: on an $L_x\times L_y$ torus, the rows $y<L_y/2$ start random and the
+rest dead, giving two flat fronts between the active phase and the absorbing state. The per-row
+interface counts are recorded, each front is located at a fixed fraction of
+the relaxed interior activity, and the velocity $v$ is half the slope of the
+strip width, $W(t) = W_0 + 2vt$,
+fitted while the geometry remains a separated pair of fronts. The reference
+level and validity windows are specified in Sec.~\ref{app:numerics}.
+(iii) \emph{Tilted bands}: a band with tangent direction $(a,b)$, the sites with
+$(a y - b x)\bmod L < L/2$, on an $L\times L$ torus. Its two edges have total length
+$2L\sqrt{a^2+b^2}$. Profiles binned along the unit normal
+$(-b,a)/\sqrt{a^2+b^2}$ locate both edges directly;
+their separation gives the normal velocity without converting total activity
+into an area.
+(iv) \emph{Droplets and seeds}: a disk of radius $R$ whose sites are alive with probability $1/2$
+(or a $2\times 2$ block of live sites) in the all-dead state. Many independent replicas are run;
+since a site with $j = 0$ never flips, only the bounding box of the active region needs to be
+updated, which is exact and makes each replica cheap. A replica stops when it
+dies, reaches the lattice edge, or reaches its fixed time horizon.
+For the droplet experiment, $P_{\rm grow}$ is the probability of reaching
+the edge before extinction and before that horizon.
+(v) \emph{Walls}: all-alive rows $y<L_y/2$ and all-dead rows above, i.e., two flat walls between
+the two absorbing phases and no active phase at $t = 0$.
+Times are in steps (one synchronous update of all sites). Error bars are standard errors over
+independent runs unless stated otherwise.
+
+\textit{Statistical analysis.} The large-system bulk, front and wall runs
+use every run in complete groups of seeds fixed in advance,
+with no density filter or conditioning on survival. The supporting parameter
+surveys use the windows and selection protocols stated with each result.
+A partially finished fixed group is retained for diagnostics but not
+used as an unconditional ensemble: absorption can make a run finish sooner
+than a surviving trajectory. We integrate each sampled
+trajectory in time before averaging independent runs; a trajectory is extended
+by its known constant state after absorption. The half-density time is the first
+recorded crossing of $\rho<0.145$ after $t=10^3$, half a reference density
+$\rho_{\rm ref}=0.29$ near the transition at $p=1/2$. It is distinct from complete
+consensus. Five $L=64$ runs already below this threshold at the analysis
+origin are marked left censored at $10^3$, with lower bound zero. Other
+first observed crossings retain the preceding output time as a recording-grid
+diagnostic. Activity is not monotone, so brief unobserved dips can occur earlier;
+these brackets are not rigorous bounds on its first physical passage.
+Unobserved events are right censored, and survival curves and restricted mean times retain
+that censoring. An event-free ensemble supplies right-censored observations
+and a bound on finite-time survival, not a measured mean lifetime.
+Independent-run resampling gives the reported bootstrap
+intervals. For the four-run large-system groups these are approximate measures
+of observed run variation and do not account for rare outcomes absent from
+the sample. Event counts and systematic fitting-window checks are reported
+separately.
+
+\textit{Supplementary workstation series.} The lifetimes below $q^*$
+(Sec.~\ref{sec:swindow}), rule~U in shorter runs (Sec.~\ref{sec:seta}), the
+series with update probability $r<1$ and their $r=1$ control
+(Sec.~\ref{sec:slazy}), and the additional front and bulk runs listed in
+Table~\ref{tab:series} use the same CPU code, one thread per run, on a
+16-thread workstation. Seeds are fixed in advance by the task manifests,
+and every run of a manifest is analyzed. Bulk runs whose only purpose is a
+lifetime are stopped once the recorded interface density falls below a
+preset value (0.10 at $p=1/2$, $r=1$; 0.05 or 0.08 in the other series),
+after the half-density event has been recorded; such a run contributes its
+event time and is not used for late-window averages. The late-window
+density and $\chi_L$ of a run are time averages over the second half of
+its duration, and a point enters a susceptibility fit only if all of its
+runs remain above half of their own density at the reference time. For
+$r<1$ the output interval, the reference time ($10^3$ physical time
+units in the shorter runs and $3750$ in the runs of physical time
+$7.5\times10^5$) and all fit windows are scaled by $1/r$, so that every $r$ is analyzed over the same physical
+times. The band edge of a strip is placed at 0.3 of the interior
+density, except in the shorter runs of the update-probability series,
+where it is placed at one half (Sec.~\ref{sec:slazywindow}).
+
+\begin{table*}
+\caption{Supplementary workstation series. Sizes are $L$ for bulk runs on
+an $L\times L$ torus and $L_x\times L_y$ for strips. Durations are in
+steps for $r=1$ and in physical time $rt$ for the update-probability
+series. All series use $\alpha=1/2$; $p=1/2$ unless stated.}
+\label{tab:series}
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+Series & Geometry & Control parameter & Runs & Duration \\
+\hline
+Lifetimes below $q^*$ & bulk, $L=512$, 1024 & $q=0.04560$, 0.04570, 0.04578, 0.04586 & 8 & $2\times10^6$ \\
+ & bulk, $L=1024$ & $q=0.04574$, 0.04582 & 8 & $2\times10^6$ \\
+ & bulk, $L=2048$ & $q=0.04570$, 0.04578, 0.04586 & 8 & $2\times10^6$ \\
+ & bulk, $L=4096$ & $q=0.04570$, 0.04578 & 4 & $2\times10^6$ \\
+Quench from $q=0.0462$ & bulk, $L=1024$ & $q=0.04570$, 0.04578, 0.04586 & 8 & $2\times10^6$ \\
+Front reversal, 16 runs & strip, $2048\times2048$ & $q=0.04592$, 0.04594, 0.04596 & 16 & $2\times10^6$ \\
+Rule~U, Eq.~(\ref{eq:eta}) & strip, $2048\times4096$ & nine $\eta$ in 0.01268--0.01316 & 4 & $5\times10^5$ \\
+ & bulk, $L=1024$ & fourteen $\eta$ in 0.01270--0.01450 & 8 & $10^6$ \\
+ & bulk, $L=2048$ & $\eta=0.01286$, 0.01290 & 4 & $2\times10^6$ \\
+ & bulk, $L=2048$ & $\eta=0.01270$, 0.01276 & 8 & $10^6$ \\
+Update probability $r$ & strip, $2048\times4096$ ($r\ge1/4$) & five $q$ per $r$ (Table~\ref{tab:slazy}) & 4\footnotemark[1] & $5\times10^4$ \\
+ & strip, $1024\times2048$ ($r\le1/8$) & five or six $q$ per $r$ & 4 & $5\times10^4$ \\
+ & bulk, $L=1024$ & eight to ten $q$ per $r$ & 8\footnotemark[2] & $2\times10^5$ \\
+ & bulk, $L=1024$, 2048 & two $q$ near $q^*(r)$, $r=0.9$, 3/4, 0.6, 1/2 & 8, 4 & $5\times10^5$ \\
+ & strip, $2048\times4096$ ($r=3/4$) & $q=0.04346$, 0.04354, 0.04362, 0.04370 & 4 & $7.5\times10^5$ \\
+ & bulk, $L=1024$ ($r=3/4$) & fourteen $q$ in 0.04338--0.04800 & 8 & $7.5\times10^5$ \\
+ & strip, $2048\times4096$ ($r=1/2$) & $q=0.04128$, 0.04152 & 4 & $7.5\times10^5$ \\
+ & & $q=0.04136$, 0.04140, 0.04144 & 8 & $7.5\times10^5$ \\
+ & bulk, $L=1024$ ($r=1/2$) & fifteen $q$ in 0.04120--0.04560 & 8--24\footnotemark[3] & $7.5\times10^5$ \\
+ & bulk, $L=2048$ ($r=1/2$) & $q=0.04136$, 0.04144, 0.04152 & 4 & $7.5\times10^5$ \\
+ & strip, $2048\times4096$ ($r=1/4$) & $q=0.03960$, 0.03984, 0.03992 & 4 & $7.5\times10^5$ \\
+ & & $q=0.03970$, 0.03972, 0.03976 & 8 & $7.5\times10^5$ \\
+ & & $q=0.03968$ & 16 & $7.5\times10^5$ \\
+ & bulk, $L=1024$ ($r=1/4$) & fifteen $q$ in 0.03952--0.04370 & 8--24\footnotemark[4] & $7.5\times10^5$ \\
+ & bulk, $L=2048$ ($r=1/4$) & $q=0.03968$, 0.03976, 0.03984 & 4 & $7.5\times10^5$ \\
+Voter weight $p=0.9$ & strip, $2048\times4096$ & $q=0.01196$, 0.01200, 0.01204, 0.01208 & 4 & $10^6$ \\
+ & bulk, $L=1024$ & eleven $q$ in 0.01192--0.01330 & 8 & $10^6$ \\
+ & bulk, $L=2048$ & $q=0.01200$, 0.01204, 0.01208 & 4 & $2\times10^6$ \\
+ & bulk, $L=2048$ & $q=0.01192$ & 8 & $1.5\times10^6$ \\
+\end{tabular}
+\end{ruledtabular}
+\footnotetext[1]{Three to seven runs at $r=1/2$.}
+\footnotetext[2]{Two runs at each of four probabilities at $r=1/16$.}
+\footnotetext[3]{Twenty-four runs at $q=0.04144$, 0.04152, 0.04162, and
+0.04176, sixteen at 0.04148, 0.04195, 0.04220, and 0.04255, and eight at
+the other probabilities.}
+\footnotetext[4]{Twenty-four runs at $q=0.03976$, 0.03984, 0.03992, and
+0.04004, sixteen at 0.03980, 0.04020, 0.04042, and 0.04075, and eight at
+the other probabilities.}
+\end{table*}
+
+\textit{Large lattices at reduced synchrony.} The runs of
+Sec.~\ref{sec:slazylarge} use the CUDA backend
+(Sec.~\ref{app:numerics}) with the flip table of the rule $r\,w(j)$, one
+run per device, from random initial conditions of density $1/2$. Every
+job first rebuilds the CPU and GPU programs and compares their time
+series, stored configurations, and checkpoints byte for byte, including
+a case with the $r=1/4$ table at $L=1024$. Seeds are fixed in advance by
+the task manifest and every run of the manifest is analyzed. The
+interface density and magnetization are recorded every $3000$ units of
+physical time and full configurations every $10^5$. From each
+configuration the magnetization is summed over blocks of $8\times8$
+sites and Fourier transformed, and
+$S(k)=N^{-1}\bigl|\sum_i m_i e^{i\mathbf{k}\cdot\mathbf{r}_i}\bigr|^2$,
+with $N=L^2$ and $m_i=\pm1$, is averaged over directions in bins of
+width $2\pi/L$ for $|\mathbf{k}|\le512\pi/L$. For each run $S(k)$ is
+averaged over the configurations of the second half of the run
+($rt\ge1.5\times10^6$ at $r=1/4$ and $rt\ge7.5\times10^5$ at
+$r\ge1/2$), and a straight line in $k^2$ is fitted
+to $1/S$ over $k\xi<1$, with the range determined by iteration and at
+least six bins; its intercept and slope give $\chi$ and $\xi$. Values
+and standard errors in Table~\ref{tab:large} are means over runs.
+Fits over $k\xi<1/2$ and $k\xi<2$ change $\xi$ at the probability
+closest to the reversal by $15\%$ or less at $r=1/4$ and $1/2$ and by up
+to $25\%$ at $r=3/4$ and $1$, where the narrowest range holds only six
+bins, and move the extrapolated zeros of $1/\chi$ and $1/\xi^2$ at $L=8192$ by at most
+$4\times10^{-6}$; the uncertainties quoted in the main text include
+these ranges. A probability enters the fits of
+Sec.~\ref{sec:slazylarge} if the density of the last third of the runs
+is within $2\%$ of that of the middle third. An exponential fit to the
+two-point function along the lattice axes, started at the separation at
+which it has fallen to $1/e$ of its nearest-neighbor value, gives
+shorter lengths for the same configurations: 21 instead of 51 at $r=1$
+and $q=0.04594$, and 101 instead of 320 at $r=1/4$, $q=0.03972$, and
+$L=8192$. The fits of Sec.~\ref{sec:sbulk} are of this kind. The
+magnetizations staggered along either axis and along both, which would
+reveal a sublattice order invisible to $m$, do not exceed $3.3/L$ in
+any of the 3114 stored configurations.
+
+\begin{table*}
+\caption{Large-lattice bulk runs at update probability $r$
+(Sec.~\ref{sec:slazylarge}): interface density over the second half of
+the runs, ratio of the densities of the last and the middle third,
+susceptibility $\chi$ and correlation length $\xi$ from the structure
+factor where the density is stationary. Durations are
+$rt=3\times10^6$ at $r=1/4$ and $1.5\times10^6$ otherwise.}
+\label{tab:large}
+\begin{ruledtabular}
+\begin{tabular}{llllllll}
+$r$ & $L$ & $q$ & Runs & $\rho$ & Ratio & $\chi$ & $\xi$ \\
+\hline
+\input{sections/tab_large}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+%=====================================================================================
+
+The percentile intervals for four-run ensembles are displayed as conditional
+summaries of observed run variation, not calibrated $95\%$ error guarantees.
+We show individual paired changes where their sign is used in the text.
+For the two small directional contrasts and midpoint density drift we also
+report a small-sample $t$ reference calculation, keeping its normality and
+linearization assumptions explicit. Neither method substitutes for more
+independent trajectories when precise tail coverage is essential.

@@ -1,0 +1,74 @@
+\section{Lifetimes of finite lattices}
+\label{sec:lifetimes}
+
+How the lifetime of a finite lattice depends on its size separates a
+phase that is left through a barrier from a critical state. At a GV
+critical point, as in the voter model, the time to consensus grows as
+$L^2\ln L$~\cite{krapivsky1992,dornic2001}. Below a discontinuous
+transition a lattice too small to hold a critical droplet is left
+through a rare fluctuation of the whole system, and its lifetime grows
+steeply with $L$. A much larger lattice is left by nucleation. Its
+lifetime first decreases, as the number of sites in which a droplet can
+form increases, and then becomes independent of the size, when many
+droplets form and grow together~\cite{rikvold1994}. At fixed $q<q^*$
+the lifetime should therefore pass through a maximum at a size of a few
+critical radii.
+
+We first measured the lifetime $\tau$ from random initial conditions
+for $L=64$ to 512 at $q=0.04590$, $0.04594$ and $0.04598$
+[Figs.~\ref{fig:lifeL}(a) and \ref{fig:lifeL}(b)]. At $q^*$ it grows
+from $2.0\times10^4$ steps at $L=64$ to $2.0\times10^8$ at $L=512$. The
+law $\tau\propto L^2\ln L$ is excluded, with a Poisson deviance of 552
+for seven degrees of freedom, and $\tau/(L^2\ln L)$ grows by a factor
+of 100. All eight sizes are described by
+\begin{equation}
+ \ln\tau=a+b\ln L+cL ,
+ \label{eq:taul}
+\end{equation}
+with $b=2.0(3)$ and $c=0.011(2)$ at $q^*$ (deviance 4.5 for five
+degrees of freedom). The decay is a rare event: where all 64 runs
+decayed, the lifetimes are exponentially distributed, with a ratio of
+mean to median of $1.38$--$1.42$ at $q^*$.
+
+Below $q^*$ this growth ends [Fig.~\ref{fig:lifeL}(c)]. At $q=0.04586$,
+where $R_c=233$, the mean lifetime rises to $1.23(12)\times10^7$ steps
+at $L=768$ and falls to $3.2(2)\times10^6$ at $L=4096$. At $q=0.04588$,
+where $R_c=310$, it rises to $6.0(1.2)\times10^7$ at $L=1024$ and falls
+to $9.3(7)\times10^6$ at $L=4096$, a factor of 6.5. The maximum lies
+near $L=3.3\,R_c$ at both probabilities; the spacing of the sizes
+brackets it between 2.2 and $5.0\,R_c$. On the largest lattices the
+lifetime reaches the half-density time of a quench on $16384^2$ sites,
+which does not depend on the size: $3.28(5)\times10^6$ steps at
+$q=0.04586$, equal to the lifetime at $L=4096$, and $8.0(2)\times10^6$
+at $q=0.04588$, where the lifetime at $L=4096$ is $16\%$ higher and
+still falling. Along the way the coefficient of variation of the
+lifetime falls from about 1, the value for a single rare event, to
+$0.27$ and $0.42$ at $L=4096$, where several droplets contribute.
+
+A critical point at some $q_c<q^*$ cannot produce this sequence. Taken
+alone, the lifetimes of the small lattices admit a finite-size scaling
+form about a GV point near $q_c=0.04586$ (Supplemental
+Sec.~\ref{S-sec:slife}). At that probability, however, the large
+lattices consist of two phases with sharp boundaries, the lifetime
+turns over at a size set by the critical radius, and beyond the maximum
+it falls to the size-independent decay time of a nucleating phase.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_life_L}
+\caption{Lifetime of the active phase on finite lattices at
+$p=\alpha=1/2$, from random initial conditions. (a) Mean lifetime
+$\tau$ against $L$ at $q^*$ and on either side of it, 64 runs per
+point followed to at most $2\times10^7$ steps. Filled symbols: all runs
+decayed. Open symbols: some runs were still active at the end, and
+$\tau$ is the total observation time divided by the number of decays.
+Bars are $\tau$ divided by the square root of the number of decays,
+and the arrow marks the point with a single decay.
+Solid lines: fits of Eq.~\eqref{eq:taul}. Dashed line: $\tau\propto
+L^2\ln L$ fitted at $q^*$. (b) The same lifetimes and fits divided by
+$L^2\ln L$, which would be constant at a GV critical point. (c) Below
+$q^*$, to $L=4096$, with 32 or 64 runs per point; every run decayed.
+Dotted lines: half-density time after a quench on $16384^2$ sites at
+the same $q$. The ticks on the lower axis mark the maxima of parabolas
+through the three highest points.}
+\label{fig:lifeL}
+\end{figure*}

@@ -1,0 +1,85 @@
+\section{The coexistence point}
+\label{sec:fronts}
+
+Figure~\ref{fig:active} gives an overview for $p=\alpha=1/2$. For
+$q\ge0.0459$ random initial conditions settle on an active branch whose
+interface density is the same at all sizes from $L=1024$ to 16384
+within a few parts in a thousand. Well below, the active phase decays
+within the observation window and the lattice coarsens toward the
+absorbing states. A planar front between the active phase and an
+absorbing phase retreats at lower $q$ and advances at higher $q$. Four
+determinations of the point where it reverses, described below, give
+\begin{equation}
+ q^*=0.045940(4).
+ \label{eq:qstar}
+\end{equation}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_active_branch}
+\caption{The transition at $p=\alpha=1/2$. The vertical line is $q^*$.
+(a) Late-window interface density from random initial conditions.
+Filled symbols ($q\ge0.0459$): runs that stay on the active branch
+throughout their window. Open symbols: finite-window values after the
+active phase has decayed. The long runs near $q^*$ ($L=2048$ to 16384,
+four runs each) are averaged over $2.5$--$5\times10^6$ steps.
+(b) Interface density at $q=0.04594$ against time: means of four runs,
+with pointwise $95\%$ bootstrap intervals. (c) Normal velocity of
+planar fronts between the active phase and an absorbing phase, from
+strips of $2048\times4096$ sites followed for $10^5$ steps. Well below
+$q^*$ the interior of the strip decays during the measurement, and
+those points are not velocities of a front that bounds a stationary
+phase.}
+\label{fig:active}
+\end{figure*}
+
+At $q=0.04594$ the active phase is stationary for $5\times10^6$ steps
+on $8192^2$ and $16384^2$ sites [Fig.~\ref{fig:active}(b)]. No run is
+absorbed. The mean densities over the second half of the runs are
+$0.28659$ and $0.28661$ at the two sizes, and at $L=8192$ the density
+changes by $7\times10^{-5}$ between the two halves of that window, less
+than its scatter over runs. A density decaying as the inverse logarithm
+of time, as at a GV critical point, would fall by about $0.006$ over
+the same interval. This is not a quiet state: 0.209 of the sites flip
+in every step.
+
+The phase is disordered, and its correlations are short compared with
+the lattice. The structure factor gives $\chi=1244(5)$ and
+$\xi=51.5(2)$ lattice spacings at $q=0.04594$, and both quantities are
+the same on the two sizes at the neighboring probabilities
+[$\xi=60.6(2.2)$ and $60.4(5)$ at $q=0.04592$; $48.0(6)$ and $47.6(2)$
+at 0.04596], so that the lattices are 135 to 340 correlation lengths
+wide. The magnetization vanishes, $\langle
+m\rangle=-1.8(1.8)\times10^{-4}$ and $-0.3(9)\times10^{-4}$ at $L=8192$
+and 16384, its Binder cumulant is zero within the noise, and there is
+no sublattice order (Supplemental Table~\ref{S-tab:mag}). The
+transition is therefore direct. It connects this disordered phase with
+the two absorbing states, and no ordered active phase lies in between.
+
+The reversal point was determined in four ways. (i) Bands of the active
+phase prepared from random spins on $8192^2$ sites, four runs at each
+of $q=0.04593$, 0.04594 and 0.04595 followed for $10^7$ steps, have a
+front velocity that changes sign at $q=0.045941$ when fitted over
+$5$--$10\times10^6$ steps. Bands with tangent directions $(1,0)$,
+$(2,1)$ and $(1,1)$, two sizes, and time windows between $10^6$ and
+$10^7$ steps give ten crossings between 0.045938 and 0.045944
+(Supplemental Sec.~\ref{S-app:fronts}). (ii) Bands of an absorbing
+state cut into stationary configurations of the active phase advance at
+$q\le0.04593$, are at rest at $q=0.04594$, where their speed is
+$0.15(28)\times10^{-4}$ lattice spacings per step, and retreat at
+$q\ge0.04596$ [Fig.~\ref{fig:law}(b)]. A straight line through the
+eight measured speeds has slope $7.5(3)$ and vanishes at
+$0.0459417(12)$. (iii) The growth rates of absorbing droplets in the
+active phase vanish, in the limit of infinite radius, at
+$0.0459406(5)$, and (iv) those of active patches in an absorbing
+background at $0.045937(2)$ (Sec.~\ref{sec:drops}).
+Equation~\eqref{eq:qstar} covers the four values. Near the reversal the
+front velocity is
+\begin{equation}
+ v(q)=s\,(q-q^*),
+ \label{eq:vlin}
+\end{equation}
+with $s\approx8$ for $|q-q^*|\le6\times10^{-5}$.
+
+A front that reverses at a point where the active phase is stationary
+suggests coexistence. It does not establish it, because the fronts are
+put in by hand.

@@ -1,0 +1,86 @@
+\section{Decay below $q^*$ by nucleation}
+\label{sec:decay}
+
+The droplets of Sec.~\ref{sec:drops} are prepared by hand. Below $q^*$
+the active phase also ends by itself, and it does so through the same
+droplets. We continued stationary configurations of $q=0.04596$ on
+$16384^2$ sites at nine lower probabilities, from $q=0.04580$ to
+0.04590, in 84 runs (Fig.~\ref{fig:nucleation}; Supplemental
+Table~\ref{S-tab:quench}).
+
+Compact droplets of the absorbing states appear at random places and
+grow until they meet [Fig.~\ref{fig:nucleation}(a)]. While the density
+of the whole lattice falls, the interface density of the active phase
+outside the droplets stays where it was after the quench
+[Fig.~\ref{fig:nucleation}(b)]. It is $0.2801$ at $q=0.04588$ and
+$0.2765$ at $q=0.04586$, within $1\%$ of the first value recorded after
+the quench, and $3\%$ below it at the lowest probability, $q=0.04580$,
+where the droplets are most numerous. Two phases, each with its own
+density, are present side by side, and the density of the lattice falls
+because the absorbing phase gains area.
+
+Each droplet consists of one absorbing state, and the two states
+nucleate equally often: of the regions of radius above 300, 1077 are
+all dead and 1072 all alive. The phase that decays has zero
+magnetization and a finite susceptibility; at $q=0.04590$ it has
+$\chi=2030(45)$ and $\xi=77(2)$, against 1244 and 51.5 at $q^*$. No
+ordered active phase separates the disordered phase from the absorbing
+states, as one would in the split
+scenario~\cite{droz2003,alhammal2005}.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_nucleation}
+\caption{Decay of the active phase after a quench from $q=0.04596$ on
+$16384^2$ sites (84 runs). (a) Configuration at $q=0.04587$,
+$2.5\times10^6$ steps after the quench, in blocks of $32\times32$
+sites. Blocks without a disagreeing pair are light gray (all dead) or
+black (all alive); the others are colored by their interface density.
+(b) Interface density of the whole lattice (bottom) and of the active
+phase outside the droplets (top) against the time after the quench.
+The upper curves use the sites farther than 256 lattice spacings from
+every droplet of radius above 200 and are drawn while less than $70\%$
+of the lattice is absorbed. (c) Nucleation rate $J$ of droplets with
+radius above 500 against $1/(q^*-q)$, with $q^*$ of
+Eq.~\eqref{eq:fit}. Small dots: the 63 runs with a rate; circles:
+weighted means per probability. Solid line: Eq.~\eqref{eq:rate}.
+Dashed and dotted lines: the best fits of $\exp[-B'/(q^*-q)^2]$ and of
+a power of $q^*-q$ with the same $q^*$. Colors identify $q$ in (b) and
+(c).}
+\label{fig:nucleation}
+\end{figure*}
+
+The nucleation rate $J$ falls by a factor of about 200 between
+$q=0.04580$ and $0.04589$. The 63 measured rates are described by
+\begin{equation}
+ \ln J=c-\frac{B}{q^*-q},\qquad B=4.38(9)\times10^{-4},
+ \label{eq:rate}
+\end{equation}
+with $c=-25.4(1)$ for $J$ per site and step, $q^*$ of
+Eq.~\eqref{eq:fit}, and $\chi^2=54.7$ for 61 degrees of freedom
+[Fig.~\ref{fig:nucleation}(c)]. A barrier proportional to
+$1/(q^*-q)$, that is, to the critical radius of Eq.~\eqref{eq:rc}, is
+the form of classical nucleation in two
+dimensions~\cite{rikvold1994}. There is no free energy here, but a
+recent theory of nucleation by fronts out of
+equilibrium~\cite{lequin2026} (see also Ref.~\cite{cates2023}) arrives
+at the same form, with the front speed $s(q^*-q)$ in place of the
+difference of bulk free energies and the curvature coefficient $D$ in
+place of the surface tension (Supplemental
+Sec.~\ref{S-sec:snoise}).
+
+It is the measured reversal point that selects this form. With the end
+point held at $q^*$, a rate $\exp[-B'/(q^*-q)^2]$ and a power of
+$q^*-q$ fail, with $\chi^2=111$ and 120 for the same 61 degrees of
+freedom. If the end point is left free, Eq.~\eqref{eq:rate} returns
+$0.045940(5)$, the reversal point itself, while the inverse-square form
+fits equally well only with an end point of $0.045979$ and the power
+law only with $0.045903$, both $4\times10^{-5}$ from $q^*$ and excluded
+by Secs.~\ref{sec:fronts} and \ref{sec:drops}. Fitted to the rates at
+$q\le0.04588$ alone, Eq.~\eqref{eq:rate} predicts 40 to 51 droplets of
+radius above 500 in the twelve runs at $q=0.04589$ and 6 to 8 in the
+sixteen runs at $q=0.04590$; 48 and 9 are found.
+
+Close to the reversal the rate becomes too small to observe.
+Equation~\eqref{eq:rate} gives $10^{-5}$ droplets per run of $10^7$
+steps at $q=0.04592$, which is why the seeded droplets of
+Sec.~\ref{sec:drops} are needed there.
