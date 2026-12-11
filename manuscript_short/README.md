@@ -71,6 +71,19 @@ Supplement: new subsection "Flat fronts on a fine grid, and droplets on smaller 
 in the table of the four conditions; pointers in "Unseeded lattices" and "Criteria fixed before
 the runs".
 
+Edits of 2026-12-11, evening (Matias, project chat: use 460, keep the title, state parallel
+update early):
+
+- Abstract and Introduction: the critical radius runs "from 460 to 1780" (was 310 to 1780). 460
+  is the radius of the law at q = 0.04590 (463), the lowest value at which the active phase is
+  stationary; 310 belongs to q = 0.04588, where it is not. The body and the tables keep 310.
+- "Toward continuous time": "six correlation lengths ... 1300 ... 1900" (was four, 900, 1300).
+  Six is R_50 / xi = 484 / 76.8 (law: 463 / 76.8) at q = 0.04590; 1300 and 1900 are six times
+  216 and 320. These two products and the rounding 460 are the only new numeric tokens.
+- Limitations, "Stationarity": last sentence says which range the abstract quotes.
+- "under parallel (synchronous) update" now opens the claim sentence of the abstract and of the
+  Introduction. The title is unchanged.
+
 `tools/check_numbers.py` now also reads `../campaign/oneday/analysis/RESULTS.md` as a vetted
 source.
 
