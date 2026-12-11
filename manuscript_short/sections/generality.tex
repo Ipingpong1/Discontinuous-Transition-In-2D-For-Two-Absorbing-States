@@ -1,7 +1,7 @@
 \section{Other conditions}
 \label{sec:general}
 
-One flip table is one point in the space of rules. We repeated the
+The results so far are for a single flip table. We repeated the
 measurements at two more: at voter weight $p=0.9$, where the transition
 lies at about a quarter of the flip probability, and at $p=1/2$ with
 update probability $r=3/4$. At each of them absorbing droplets are
@@ -16,7 +16,8 @@ Sec.~\ref{S-sec:srules}. Table~\ref{tab:cond} collects the results.
 
 \begin{table*}
 \caption{The three conditions. $q^*$: reversal point from the zero of
-the speed of flat fronts of cut bands, from the growth rates of
+the speed of flat fronts of cut bands on a fine grid of $q$
+(Supplemental Sec.~\ref{S-sec:sfine}), from the growth rates of
 absorbing droplets [Eq.~\eqref{eq:area}], from the zero of $1/R_{50}$
 of absorbing droplets, and from the growth rates of active patches.
 $s$, $D$: slope of the front velocity and curvature coefficient per
@@ -29,7 +30,7 @@ below $q^*$.}
 \begin{tabular}{llll}
  & $p=1/2$, $r=1$ & $p=0.9$, $r=1$ & $p=1/2$, $r=3/4$ \\
 \hline
-$q^*$, flat fronts & 0.0459417(12) & 0.012019(1) & 0.043493(1) \\
+$q^*$, flat fronts & 0.0459398(4) & 0.0120192(4) & 0.0434922(5) \\
 $q^*$, droplets, rates & 0.0459406(5) & 0.0120210(6) & 0.0434938(5) \\
 $q^*$, droplets, counts & 0.0459403(8) & 0.012022(1) & 0.043494(2) \\
 $q^*$, active patches & 0.045937(2) & 0.012020(2) & 0.043490(3) \\
@@ -60,13 +61,17 @@ $1/R_{50}$ is linear in $q$ and extrapolates to zero within a few
 $10^{-6}$ of the reversal of the flat fronts, and $R_{50}\,(q^*-q)$ is
 constant within $10\%$ over a factor of two in radius. At the reversal
 and above it no droplet grows, none of 80 at $p=0.9$ and none of 80 at
-$r=3/4$, for radii up to 3000.
+$r=3/4$, for radii up to 3000. With a single droplet per lattice on
+$4096^2$ and $8192^2$ sites, $R_{50}$ at the two lower values of $q$ of
+each condition is within $10\%$ of its value on the large lattices
+(Supplemental Table~\ref{S-tab:small}).
 
 The growth rates follow Eq.~\eqref{eq:area} with parameters that depend
 on the condition (Table~\ref{tab:cond}), and in the scaled variables of
 Fig.~\ref{fig:collapse}(a) the droplets of all three fall on one line.
-The reversal point of each fit agrees with that of the flat fronts
-within $2.5\times10^{-6}$. Here $R_{50}$ exceeds the critical radius of
+The reversal point of each fit lies above that of the flat fronts, by
+$1.8\times10^{-6}$ and $1.6\times10^{-6}$
+(Sec.~\ref{sec:limits}). Here $R_{50}$ exceeds the critical radius of
 the law by $5\%$ to $12\%$ [Fig.~\ref{fig:collapse}(b)], against $0\%$
 to $5\%$ in Sec.~\ref{sec:drops}, and we take this difference as the
 uncertainty of the critical radii at these two conditions, $10\%$ to
@@ -74,8 +79,8 @@ $15\%$.
 
 Above $q^*$ a patch of the active phase has a critical radius at every
 condition. At $p=0.9$, as at $p=1/2$, the law of the absorbing droplets
-predicts it without a further parameter: the ratio of $R_{50}$ to the
-prediction is 0.95 at radius 1400 and 1.13 at radius 780. At $r=3/4$
+predicts it without a further parameter, and the ratio of $R_{50}$ to
+the prediction is 0.95 at radius 1400 and 1.13 at radius 780. At $r=3/4$
 the patches need a larger radius than predicted, by $13\%$ and $21\%$,
 and their growth rates give a larger curvature coefficient than those
 of the absorbing droplets; in Fig.~\ref{fig:collapse}(a) their symbols

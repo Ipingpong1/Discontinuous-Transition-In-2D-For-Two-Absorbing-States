@@ -4,9 +4,9 @@
 a trimmed version of `../manuscript/` (commit 7ab76db), written as a new text. The folder
 `../manuscript/` is not changed by anything here.
 
-- `main.tex`: 13 pages, of which 11 are text, figures and tables and 2 are references
-  (six figures, two tables). Was 20 pages.
-- `supplement.tex`: 42 pages. Was 35; it now also holds what left the main text.
+- `main.tex`: 14 pages, of which 12 are text, figures and tables and 2 are references
+  (six figures, two tables). Was 20 pages in `../manuscript/`, 13 before the update of 2026-12-11.
+- `supplement.tex`: 45 pages. Was 35; it now also holds what left the main text.
 
 ## Claim and scope
 
@@ -38,6 +38,41 @@ counted"). Update probabilities r <= 1/2 are stated as open. Limitations have th
 
 The Supplement sections copied from `../manuscript/sections/supp_*.tex` are unchanged except for
 cross-references and the additions listed above. Their prose was not restyled.
+
+## Update of 2026-12-11: the last cluster day
+
+Source: `../campaign/oneday/analysis/RESULTS.md` (series of 2026-12-09/10, 1,904 runs, and the
+checks of 2026-12-11 in `an_gap.py`). No fitted number of the paper changes; the new droplets do
+not enter the pooled fits. `main.tex` is now 14 pages, `supplement.tex` 45.
+
+Main text:
+
+- Coexistence point, (ii): the fine series of flat fronts at p = 1/2, zero 0.0459398(4), slope
+  7.6(4), next to the earlier 0.0459417(12).
+- Table of the three conditions, row "flat fronts": fine-grid zeros 0.0459398(4), 0.0120192(4),
+  0.0434922(5) (were 0.0459417(12), 0.012019(1), 0.043493(1), which stay in the Supplement).
+- Droplets on smaller lattices: one sentence each in the methods, in the droplet section
+  (R_50 = 321 and 459) and in "Other conditions" (within 10% at the four values).
+- "Other conditions": the droplet fit lies 1.8 and 1.6e-6 above the front zero (was "agrees
+  within 2.5e-6").
+- Limitations: new item "Reversal point" (fronts below droplets by 0.8, 1.8, 1.6e-6 at 1.3, 2.5,
+  2.3 SE; no shared configurations; what each value depends on; origin not established; q* good
+  to about 2e-6). "Stationarity" rewritten: stationary at 3, 2 and 2 values of q, the lowest
+  value of each condition not stationary, and the smallest quoted critical radius (310) is one
+  of those. "Range": closest critical radius 6 to 9e-6 below q* at p = 0.9 and r = 3/4.
+  "Growth law": a correction at radius below 400 is visible at p = 1/2.
+- AI Use Disclosure: a draft in place of the placeholder, with `\todo` marks for what only the
+  authors can state, and one draft sentence at the end of the methods.
+- Style: about fifteen sentences of the form "statement: explanation" split or rejoined, and two
+  aphoristic sentences made plain. The set of numeric tokens is unchanged by these edits.
+
+Supplement: new subsection "Flat fronts on a fine grid, and droplets on smaller lattices"
+(`sections/supp_fine.tex`, four tables); three rows per condition in the table of series; one row
+in the table of the four conditions; pointers in "Unseeded lattices" and "Criteria fixed before
+the runs".
+
+`tools/check_numbers.py` now also reads `../campaign/oneday/analysis/RESULTS.md` as a vetted
+source.
 
 ## Build and checks
 
@@ -79,8 +114,8 @@ says; "shows hysteresis" came from a later thesis.
 
 ## Open before submission
 
-- `\todo{...}`: authors, affiliation, funding, data DOI, and the AI Use Disclosure section
-  (placeholder text states what APS asks for).
+- `\todo{...}`: authors, affiliation, funding, data DOI, and the open items of the AI Use
+  Disclosure (a draft since 2026-12-11) and of the draft sentence on AI use in the methods.
 - References checked online on 2026-12-09: `lequin2026` (arXiv:2608.05251, title and authors
   confirmed; unrefereed preprint, theory section not re-read), `cates2023` and `wang2020`
   (Crossref metadata confirmed), `hurtado2000` (arXiv abstract confirmed; volume and page not

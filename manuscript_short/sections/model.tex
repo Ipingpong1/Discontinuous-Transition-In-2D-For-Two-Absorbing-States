@@ -54,8 +54,8 @@ not $q'$.
 We measure the density $\rho$ of disagreeing nearest-neighbor pairs,
 the interface density per bond, and the magnetization $m = 2n-1$, where
 $n$ is the fraction of live sites. In either absorbing state $\rho=0$,
-and $\rho$ is the activity order parameter: the expected fraction of
-sites that flip in one step is at least $p\rho/2$. Every finite lattice
+and $\rho$ serves as the activity order parameter, since the expected
+fraction of sites that flip in one step is at least $p\rho/2$. Every finite lattice
 is eventually absorbed, so the active phase is defined through the
 order of limits
 \begin{equation}
@@ -102,7 +102,11 @@ the lattice is set to an absorbing state. At $p=1/2$ and $r=1$ every
 lattice holds one droplet, and each pair $(q,R_0)$ has 16 independent
 lattices, 8 at $q\ge0.04594$. Unseeded copies of the source
 configurations, four per value of $q$, are continued under the same
-conditions as a control. The area $A$ of an absorbing droplet is the
+conditions as a control. As a further control, the droplets at the two
+lowest values of $q$ of each condition were repeated on smaller
+lattices, of $4096^2$ sites for most radii, with one droplet per
+lattice, 32 lattices per radius and 32 unseeded lattices per value. The
+area $A$ of an absorbing droplet is the
 deficit of disagreeing pairs in a window that follows its centroid,
 relative to the density of the active phase far from all droplets at
 the same time, and its radius is $R=(A/\pi)^{1/2}$, which involves no
@@ -133,4 +137,8 @@ value.
 Independent lattices are the sampling units. Errors in parentheses are
 standard errors over runs, and intervals in square brackets are $16\%$
 to $84\%$ ranges of a bootstrap over lattices. Both are statistical;
-systematic ranges are stated with the results.
+systematic ranges are stated with the results. \todo{Draft sentence,
+required by APS if it applies; the authors confirm or correct:} The
+scripts that set up the runs, reduce the data, fit the laws and draw
+the figures were written with an AI tool under the direction of the
+authors (see the AI Use Disclosure).
