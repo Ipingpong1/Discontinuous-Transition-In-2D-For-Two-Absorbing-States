@@ -125,9 +125,12 @@ Second round, same day (Matias, project chat, 2026-12-14 04:15 UTC):
   "absorbing droplet" where the figure legend uses them; guarded sentences shortened. The set of
   numeric tokens of the Supplement is unchanged by these edits.
 
-Still open: `\todo` for the model versions and period of use, for whether the simulators were
-written or modified with the tool and whether any other AI tool was used, for the NYU HPC wording,
-and for the two DOIs.
+Third round (Matias, project chat, 2026-12-14 04:21 UTC): the disclosure names the model versions
+he listed, says that the CPU and CUDA simulators were written with the tool and that no other AI
+tool was used; the methods sentence now covers the simulators as well. The period "October to
+December 2026" is from the dated records of the project (earliest files 2026-10-14), not from him.
+
+Still open: `\todo` for the NYU HPC wording and for the two DOIs.
 
 ## Build and checks
 
