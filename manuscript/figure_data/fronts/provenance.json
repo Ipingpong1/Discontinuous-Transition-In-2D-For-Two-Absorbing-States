@@ -1,0 +1,52 @@
+{
+ "description": "Verbatim copies of reduced tables of campaign/v3/results/fronts_review for fig_fronts.py; no simulation or reduction is rerun.",
+ "sources": [
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/v3/results/fronts_review/bulk_summary.csv",
+   "sha256": "fa3463f3ef0f698abcbfbaa17baf88c7b39a4a399a40333b3033582049e508d9",
+   "extracted": "copied whole"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/v3/results/fronts_review/bulk_runs.csv",
+   "sha256": "38959f29ff005a1c471d274bccada7633873cd72f6cba079c64baa59172dd19e",
+   "extracted": "copied whole"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/v3/results/fronts_review/front_points.csv",
+   "sha256": "c669a930b1ab41cdfcfbedcc4c92d660c30542646affed12ba3b78b8511787a9",
+   "extracted": "copied whole"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/v3/results/fronts_review/front_runs.csv",
+   "sha256": "b026f5de158be1796c3deab834e22589f14339bd16b62209d27d7f3085931ef0",
+   "extracted": "copied whole"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/v3/results/fronts_review/front_crossings.csv",
+   "sha256": "72a720c3db1e61b42a19d58919c28b2a95242d1f5928f83f1e5c460ba3e509e0",
+   "extracted": "copied whole"
+  }
+ ],
+ "local_data": [
+  {
+   "path": "figure_data/fronts/bulk_summary.csv",
+   "sha256": "fa3463f3ef0f698abcbfbaa17baf88c7b39a4a399a40333b3033582049e508d9"
+  },
+  {
+   "path": "figure_data/fronts/bulk_runs.csv",
+   "sha256": "38959f29ff005a1c471d274bccada7633873cd72f6cba079c64baa59172dd19e"
+  },
+  {
+   "path": "figure_data/fronts/front_points.csv",
+   "sha256": "c669a930b1ab41cdfcfbedcc4c92d660c30542646affed12ba3b78b8511787a9"
+  },
+  {
+   "path": "figure_data/fronts/front_runs.csv",
+   "sha256": "b026f5de158be1796c3deab834e22589f14339bd16b62209d27d7f3085931ef0"
+  },
+  {
+   "path": "figure_data/fronts/front_crossings.csv",
+   "sha256": "72a720c3db1e61b42a19d58919c28b2a95242d1f5928f83f1e5c460ba3e509e0"
+  }
+ ]
+}

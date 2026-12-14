@@ -1,0 +1,177 @@
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Which scenario}
+
+The models meet the premises of the generalized-voter picture: two
+absorbing states related by a symmetry, and no noise inside them. Three
+outcomes are then on record for the transition between the disordered
+phase and the absorbing states (Sec.~\ref{sec:intro}), and
+Table~\ref{tab:scen} sets the measurements against them. At a GV point
+the magnetization jumps but the interface density vanishes
+continuously, the correlation length diverges, and neither phase is
+metastable. In the split scenario the disordered phase first orders,
+and the activity of the ordered phase then vanishes continuously. In
+the fully first-order scenario the interface density jumps as well, and
+the two phases coexist. The measurements select the third at all four
+conditions: the active phase at the transition is stationary and
+disordered, with a finite density and a finite correlation length;
+each phase heals small droplets of the other and gives way to large
+ones; and below the transition the active phase ends by nucleation.
+
+One entry of the table needs a comment. A patch of activity placed in
+an absorbing phase also has a size below which it is likely to die
+above a continuous transition, of the order of the correlation length,
+which diverges with the exponent $\nu_\perp$ of the class, $1/2$ at a
+GV point up to logarithms~\cite{dornic2001} and $0.73$ for directed
+percolation in two dimensions~\cite{hinrichsen2000}. The patches of
+Secs.~\ref{sec:drops} and \ref{sec:general} are distinguished from that
+by the exponent 1 of their critical radius and by growth rates that
+are linear in the radius with a negative intercept. The decisive test
+is the other one: an absorbing droplet can be placed, and can heal,
+only in an active phase that is stationary below the transition, which
+a continuous transition does not provide.
+
+\begin{table*}
+\caption{The three outcomes for a transition into two symmetric
+absorbing states in two dimensions, and the measurements. GV:
+generalized-voter critical point~\cite{dornic2001}. Split: a
+symmetry-breaking transition followed by a directed-percolation
+transition~\cite{droz2003,alhammal2005}. The last column gives the
+range over the four conditions; rows 5 to 7 are quantitative for
+rule~V at $p=1/2$ only.}
+\label{tab:scen}
+\begin{ruledtabular}
+\begin{tabular}{p{0.19\textwidth}p{0.15\textwidth}p{0.14\textwidth}p{0.18\textwidth}p{0.22\textwidth}}
+ & GV & Split & Fully first order & Measured \\
+\hline
+1. Interface density of the active phase at the transition & vanishes, as $1/\ln t$ at the critical point & vanishes continuously & finite & 0.22 to 0.29, stationary \\
+2. Correlation length at the transition & diverges & diverges & finite & 51 to 115, the same on $8192^2$ and $16384^2$ sites \\
+3. Magnetization of the active phase next to the absorbing phases & zero & nonzero & zero & zero \\
+4. Absorbing droplet in the active phase below the transition & no stationary active phase & no stationary active phase & heals below $R_c\propto1/(g^*-g)$, grows above & heals below $R_{50}$, grows above; $R_{50}(g^*-g)$ constant within 4\% to 10\% \\
+5. Active patch in an absorbing phase above the transition & survival scale of order $\xi$ & survival scale of order $\xi$ & dies below $R_c\propto1/(g-g^*)$, grows above & $R_{50}$ within 1\% to 11\% of the law of the absorbing droplets \\
+6. Decay below the transition & sets in everywhere at once & sets in everywhere at once & nucleation and growth of droplets; two densities side by side & compact droplets of both states; density outside them constant \\
+7. Lifetime of a finite lattice & $L^2\ln L$ at the critical point & & maximum at a size of a few $R_c$ below the transition & maximum at $3.3\,R_c$; factor exponential in $L$ at $q^*$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Relation to earlier work}
+
+Al Hammal \emph{et al.} found the fully first-order transition in
+their Langevin equation in three dimensions and a GV point or a split
+in two, and read this as consistent with two being the upper critical
+dimension of GV behavior~\cite{alhammal2005}. The present models show
+that in two dimensions the first-order outcome is not excluded by the
+dimension or by the symmetry. They differ from that equation in their
+update: all sites are updated in parallel, whereas the equation is in
+continuous time. Hurtado and Mu\~noz found that Lipowski's
+two-dimensional model with infinitely many absorbing states, continuous
+under sequential update, shows hysteresis under parallel
+update~\cite{hurtado2000}, and synchrony changes the phase diagrams of
+other stochastic automata~\cite{fates2005,blok1999,saif2009}. In our
+update-probability series the transition weakens systematically toward
+continuous time: the correlation length at the transition grows sixfold
+between $r=1$ and $r=1/4$, while the curvature coefficient of the
+front, per unit of physical time, is the same at $r=1$ and $r=3/4$.
+
+The absence of surface tension that characterizes the voter class
+refers to the wall between the two ordered phases~\cite{dornic2001}.
+Here that wall is wetted by the active phase near the transition
+(Sec.~\ref{sec:pretrans}), and the front that matters separates the
+active phase from an absorbing one. Its curvature coefficient $D$ is a
+kinetic quantity, the counterpart of a line tension in nucleation
+theory for fronts out of equilibrium~\cite{lequin2026}, and
+it is a property of the transition and not its cause: $D$ does not
+change while the transition weakens between $r=1$ and $r=3/4$.
+
+First-order transitions of probabilistic cellular automata with a
+single absorbing state have been known since the work of Bidaux,
+Boccara and Chat\'e~\cite{bidaux1989,odor1996,grassberger2006}, and
+front reversal, critical droplets and metastability have been analyzed
+in detail for the quadratic contact process and related
+models~\cite{liu2007,wang2015,liu2018,wang2020} and for competing
+alliances~\cite{szabo2004,guisoni2013}. A discontinuous line for two
+symmetric absorbing states was reported from the
+magnetization~\cite{rodrigues2015}. What the present work adds is the
+combination: exactly two symmetric absorbing configurations, a test of
+metastability by droplets of each phase in the other, and a controlled
+path toward continuous time. We did not use quasi-stationary
+finite-size scaling~\cite{deoliveira2015} or a hysteresis loop. An
+absorbed lattice stays absorbed, so that a loop has a single branch,
+the metastable one of Sec.~\ref{sec:decay}, and the finite-size
+signature of a phase that is left by nucleation is the turnover of
+Sec.~\ref{sec:lifetimes}.
+
+\subsection{Limitations}
+\label{sec:limits}
+
+\textit{Update scheme.} Every result is for a parallel rule. The case
+$r=3/4$ is a second point of the same family, closer to continuous
+time; it does not decide that limit. At $r\le1/2$ only fronts and the
+bulk were measured, and at $r=1/4$ the data are compatible with a
+continuous transition and with a discontinuous one whose correlation
+length is several hundred lattice spacings. Whether the order changes
+at a definite update probability or only in the limit is open, and so
+is the mechanism by which simultaneous updates stabilize the active
+phase. The approach to the voter point, $p\to1$, is not resolved
+either (Supplemental Sec.~\ref{S-sec:sline}).
+
+\textit{Range.} The metastable active phase was probed between
+$0.02\%$ and $0.15\%$ below $g^*$, and patches up to $0.16\%$ above
+it. The effect is narrow in range but not small in amplitude: the
+density jumps by 0.22 to 0.29, and a fifth of the sites flip in every
+step at $q^*$. The closest value at which a critical radius was
+measured lies $1.1\times10^{-5}$ below $q^*$ at $p=1/2$, 2.6 times the
+uncertainty of $q^*$, and $8\times10^{-6}$, $4\times10^{-6}$ and
+$9\times10^{-6}$ below $g^*$ at $p=0.9$, for rule~U and at $r=3/4$,
+where the determinations of $g^*$ span 3 to $4\times10^{-6}$. The reversal points of absorbing droplets and of active
+patches differ by 1 to $4\times10^{-6}$, with the same sign at the four
+conditions and at 1 to 2 standard errors in each. We include this
+difference in the uncertainty of $g^*$; it also bounds an interval of
+generic coexistence.
+
+\textit{Stationarity of the metastable phase.} Only at the values of
+$g$ closest to $g^*$ are the unseeded lattices unchanged over the run:
+at $q=0.04592$ and 0.04593 for $p=1/2$, and at one value each for
+$p=0.9$ and $r=3/4$. Farther below $g^*$ they nucleate absorbed regions
+of radius 300 to 900 during the run. Their density changes by less than
+$1\%$, but their correlation length rises by up to a factor of two.
+The seeded droplets at these values therefore grow or heal in a phase
+that is itself decaying on the time scale of the measurement. The
+critical radii found there continue the law set by the values at which
+the unseeded lattices are unchanged (Supplemental
+Table~\ref{S-tab:twins}).
+
+\textit{Rule~U.} This is the weakest of the four cases. At
+$\eta=0.012835$ the unseeded lattices lose $2.6\%$ of their density, and
+at the two other values below the reversal their correlation length
+still drifts upward by $14\%$ to $19\%$. At $\eta=0.01285$, $10^{-6}$
+above the fitted reversal, 3 of 16 droplets of radius 1600 and 2 of 8
+of radius 3000 count as grown. Without $\eta=0.012835$ the fit gives
+$s=11.2$ and $D=0.072$, a change of $6\%$ to $9\%$, and active patches
+need a radius $23\%$ to $71\%$ above the prediction.
+
+\textit{Growth law.} Equation~\eqref{eq:curvature} is a leading-order
+description. The critical radius is determined to about $5\%$ at
+$p=1/2$ and $10\%$ to $15\%$ elsewhere, but $s$ and $D$ separately only
+to about $10\%$: fits to subsets of the droplets with three free
+parameters are nearly degenerate, and with $q^*$ fixed the slope is
+$8.8(3)$ below the reversal and $7.4(4)$ above it. Active patches obey
+the law of the absorbing droplets only for radii above 600 at $p=1/2$
+and $p=0.9$; fitted alone, they give a curvature coefficient larger by
+$25\%$ to $75\%$.
+
+\textit{Nucleation law.} The form of Eq.~\eqref{eq:rate} is not
+selected by the rates alone. An inverse-square exponent fits them
+equally well with an end point $4\times10^{-5}$ above $q^*$, and it is
+the measured $q^*$ that excludes it. The coefficient $B$ depends on the
+radius threshold and on $q^*$, within $4.3$ to $4.9\times10^{-4}$; no
+prefactor was modeled; the barriers $B/(q^*-q)$ are only 3 to 9; and
+the critical radii are a few correlation lengths, at the limit of a
+description by thin fronts, which Ref.~\cite{lequin2026} derives for
+continuum reaction--diffusion systems without absorbing states. An earlier fit to twelve rates predicted 4
+droplets in the sixteen runs at $q=0.04590$, where 9 were found. At the
+three other conditions no rate law was fitted.
+
+Finally, all conclusions rest on finite lattices and finite times, up
+to $16384^2$ sites and $10^7$ steps.

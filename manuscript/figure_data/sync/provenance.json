@@ -1,0 +1,26 @@
+{
+  "description": "Numbers of fig_sync.py, reduced from existing reduced tables of the manuscript folder; no simulation or fit is rerun.  The upstream sources of those tables are listed in their own folders and scripts (fig_large.py, fig_lazy.py, fig_active_branch.py).",
+  "sources": [
+    {
+      "path": "/home/mo2273/Desktop/dn/manuscript/figure_data/large_r025/oz_table.csv",
+      "sha256": "0fb09cd4e4b2dccf0930e087da9752e7bd0344720ac46885091f34d9abbef1b3",
+      "extracted": "rows of family xi_r (r = 1, 3/4, 1/2) and r025_L8192 (r = 1/4) at L = 8192 and q = 0.04594, 0.04350, 0.04138, 0.03972: runs, rho, xi, chi with standard errors over runs"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/manuscript/figure_data/lazy/summary.json",
+      "sha256": "2683ccbe41f289244653982e175d50ffc3d6acf2b17d9a0bf8d17beef5e05a35",
+      "extracted": "synchronous_long_runs (q*, q_s at r = 1); long_protocol for r = 3/4, 1/2, 1/4: q_star, q_s, gap, gap_err, free_exponent (q0, gap, gap_range)"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/manuscript/figure_data/active_branch/fit_summary.json",
+      "sha256": "4f381a7d9b8210fe945d8a81270b486eec75e3fb8ac7994bd56341da5bc64260",
+      "extracted": "q_star; free_exponent_fit.q0 (wide-range fit, r = 1); oz_line_fit and oz_free_exponent_fit (scan next to q*)"
+    }
+  ],
+  "local_data": [
+    {
+      "path": "figure_data/sync/points.json",
+      "sha256": "ec08cdb19d020c83510ced6b3c34c4e699072eaa23f2e4c0c860b708d993eb8a"
+    }
+  ]
+}

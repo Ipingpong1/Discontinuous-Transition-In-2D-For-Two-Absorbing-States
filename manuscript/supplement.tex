@@ -1,0 +1,43 @@
+\input{preamble}
+\externaldocument[M-]{main}
+\renewcommand{\thesection}{S\Roman{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\Roman{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\title{Supplemental Material: Discontinuous transition into two symmetric absorbing states in two dimensions}
+\author{\todo{Author names}}
+\affiliation{\todo{Affiliation}}
+\date{\today}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{0pt}
+This Supplemental Material gives the simulation protocols and
+numerical validation (Secs.~\ref{sec:protocols} and
+\ref{app:numerics}); the series, controls, fits and tables of the
+seeded-droplet, quench and lifetime measurements at the four conditions
+(Sec.~\ref{sec:sfirst}); an earlier droplet series and the decay on
+smaller lattices (Sec.~\ref{sec:searlier}); droplets far from the
+reversal (Sec.~\ref{sec:sdrops}); bulk measurements
+(Sec.~\ref{sec:sbulk}); the fluctuations of the active phase
+(Sec.~\ref{sec:spretrans}); the wetting of a wall between the absorbing
+phases (Sec.~\ref{sec:swall}); the series at reduced update probability
+(Sec.~\ref{sec:slazy}); shorter series for rule~U, at $p=0.9$ and at
+other voter weights (Secs.~\ref{sec:sline} and \ref{sec:ssurvey}); and
+the monotonicity, frozen-configuration and pair-approximation
+calculations (Secs.~\ref{sec:mf}--\ref{app:pa}). Section, figure,
+table and equation numbers without an S prefix refer to the main paper.
+
+\input{sections/supp_protocols}
+\input{sections/supp_numerics}
+\input{sections/supp_droplets}
+\input{sections/supp_firstorder}
+\input{sections/supp_fronts}
+\input{sections/supp_bulk}
+\input{sections/supp_pretrans}
+\input{sections/supp_wetting}
+\input{sections/supp_sync}
+\input{sections/supp_survey}
+\input{sections/supp_model}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,106 @@
+\subsection{Decay below $q^*$: nucleation and growth}
+\label{sec:decay}
+
+The droplets of Sec.~\ref{sec:drops} are prepared by hand. Below $q^*$
+the active phase also ends by itself, and it does so through the same
+droplets. We continued stationary configurations of $q=0.04596$ on
+$16384^2$ sites at nine lower probabilities, 84 runs in all
+(Table~\ref{tab:quench}, Fig.~\ref{fig:nucleation}).
+
+Compact droplets of the absorbing states appear at random places and
+grow until they meet [Fig.~\ref{fig:nucleation}(a)]. While the density
+of the whole lattice falls, the interface density of the active phase
+outside the droplets stays at the value it took after the quench
+[Fig.~\ref{fig:nucleation}(b)]: it is $0.2801$ at $q=0.04588$ and
+$0.2765$ at $q=0.04586$, within $1\%$ of the first value recorded
+after the quench, and $3\%$ below it at the lowest probability,
+$q=0.04580$, where the droplets are most numerous. Two phases, each
+with its own density, are thus present side by side, and the density of
+the lattice falls because the absorbing phase gains area. The absorbed
+fraction follows the Avrami form $1-\exp[-(t/t_0)^n]$ with mean
+exponents $n=2.4$ to $3.0$; $n=3$ corresponds to a constant nucleation
+rate and a constant front velocity in two dimensions, and the curvature
+term of Eq.~\eqref{eq:curvature} slows small droplets.
+
+Each droplet consists of one absorbing state, and the two states
+nucleate equally often: of the regions of radius above 300, 1077 are
+all dead and 1072 all alive. The phase that decays has zero
+magnetization and a finite susceptibility; at $q=0.04590$ it has
+$\chi=2030(45)$ and $\xi=77(2)$, against 1244 and 51.5 at $q^*$. There is thus no ordered active phase between the disordered
+phase and the absorbing states, as there would be if the transition
+were split into a symmetry-breaking transition and a
+directed-percolation transition~\cite{droz2003,alhammal2005}.
+
+The nucleation rate $J$ falls by a factor of about 200 between $q=0.04580$
+and $0.04589$. The 63 measured rates are described by
+\begin{equation}
+ \ln J=c-\frac{B}{q^*-q},\qquad B=4.38(9)\times10^{-4},
+ \label{eq:rate}
+\end{equation}
+with $c=-25.4(1)$ for $J$ per site and step, $q^*$ of
+Eq.~\eqref{eq:fit}, and $\chi^2=54.7$ for 61 degrees of freedom
+[Fig.~\ref{fig:nucleation}(c)]. This is the form given by a recent
+nucleation theory for fronts out of equilibrium~\cite{lequin2026}
+(see also Ref.~\cite{cates2023}), in which the front speed
+$s(q^*-q)$ takes the place of the difference of bulk free energies and
+the curvature coefficient $D$ that of the surface tension: the critical
+radius is Eq.~\eqref{eq:rc}, and the barrier in two dimensions is $\pi
+D^2/[\Gamma s(q^*-q)]$, where $\Gamma$ measures the noise of the front.
+With $\Gamma$ obtained independently from the roughness of flat fronts
+at $q^*$, this gives $B=5.0\times10^{-4}$, $14\%$ above the fitted
+value (Supplemental Sec.~\ref{S-sec:snoise}).
+
+The measured reversal point is what selects this form. With the end
+point held at $q^*$, a rate $\exp[-B'/(q^*-q)^2]$ and a power of
+$q^*-q$ fail, with $\chi^2=111$ and 120 for the same 61 degrees of
+freedom. If the end point is left free, Eq.~\eqref{eq:rate} returns
+$0.045940(5)$, the reversal point itself, while the inverse-square
+form fits equally well only with an end point of $0.045979$ and the
+power law only with $0.045903$, both $4\times10^{-5}$ from $q^*$ and
+excluded by Secs.~\ref{sec:fronts} and \ref{sec:drops}. Fitted to the
+rates at $q\le0.04588$ alone, Eq.~\eqref{eq:rate} predicts 40 to 51
+droplets of radius above 500 in the twelve runs at $q=0.04589$ and 6 to
+8 in the sixteen runs at $q=0.04590$; 48 and 9 are found.
+
+Close to the reversal the rate becomes too small to observe:
+Eq.~\eqref{eq:rate} gives $10^{-5}$ droplets per run of $10^7$ steps at
+$q=0.04592$. At $q=0.04590$, where $R_c=463$, eight of the sixteen
+runs form a region of radius above 500 within $10^7$ steps and eight do
+not, and the active phase outside these regions keeps the density
+$0.2828$. The decay does not depend on
+the preparation either: runs from random initial conditions on $8192^2$
+sites reach half density after $3.0$, $1.7$ and $1.1\times10^6$ steps
+at $q=0.04586$, 0.04584 and 0.04582, within $10\%$ of the quenches on
+the lattice four times larger. Much farther below $q^*$, at
+$q\le0.0454$, there is no plateau: the density decreases at once, and
+domains of the two absorbing states coarsen [Fig.~\ref{fig:snap}(b);
+Supplemental Sec.~\ref{S-sec:swindow}].
+
+\begin{table}
+\caption{Quenches from stationary states of $q=0.04596$ on $16384^2$
+sites: number of runs, duration $T$, time $t_{1/2}$ at which the
+interface density of the lattice has fallen to half, nucleation rate
+$J$ of droplets with radius above 500 per site and step (weighted mean
+over the runs with a rate), interface density $\rho_{\rm out}$ of the
+active phase outside the droplets while $3\%$ to $70\%$ of the lattice
+is absorbed, and mean Avrami exponent $n$. Times are in units of $10^6$
+steps.}
+\label{tab:quench}
+\begin{ruledtabular}
+\begin{tabular}{lllllll}
+$q$ & Runs & $T$ & $t_{1/2}$ & $J/10^{-14}$ & $\rho_{\rm out}$ & $n$ \\
+\hline
+0.04580 & 8 & 2 & 0.80 & 38.9(2.8) & 0.2614 & 2.5 \\
+0.04582 & 8 & 2.5 & 1.14(2) & 25.9(1.6) & 0.2669 & 2.4 \\
+0.04584 & 8 & 3.5 & 1.70(2) & 13.4(9) & 0.2723 & 2.5 \\
+0.04585 & 8 & 4.5 & 2.33(5) & 7.0(5) & 0.2746 & 2.5 \\
+0.04586 & 8 & 6 & 3.28(5) & 4.2(3) & 0.2765 & 2.7 \\
+0.04587 & 8 & 8 & 4.8(1) & 1.91(18) & 0.2785 & 2.8 \\
+0.04588 & 8 & 10 & 8.0(2) & 0.61(7) & 0.2801 & 3.0 \\
+0.04589 & 12 & 10 & & 0.18(3) & 0.2817 & \\
+0.04590 & 16 & 10 & & & 0.2828 & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\input{sections/figure_nucleation}

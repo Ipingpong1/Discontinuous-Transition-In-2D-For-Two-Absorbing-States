@@ -10,6 +10,7 @@
 /releases/
 /reports/
 /dn-v3-clean-release-keep/
+/_archive/
 
 # Compiled programs and caches
 /dnsim

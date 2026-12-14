@@ -1,0 +1,49 @@
+{
+ "description": "Reduced inputs of fig_drop_fates.py (python3 fig_drop_fates.py --rebuild); no new simulations.",
+ "sources": [
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/section8/s8_1_growth_law.json",
+   "sha256": "b2fd2fd37567fcc445373b4d3df377db96001baf51e07055e18f3abfd8c55cb9",
+   "extracted": "r1: counts and counts_active (droplets, grown, vanished per q and seeded radius), R50, R50_active, and s, gstar, D of the pooled fit of the absorbing droplets"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/out/drop_q0.04590_R350.blk.npz",
+   "sha256": "2c40464df561c0acac2bcbcc7ca597687be009ca6c88b93f3bbf3bdf30c29823",
+   "extracted": "bond and ones counts per block of 16 x 16 sites in the window of 1920 x 1920 sites centred on disc 3 at (6144, 6144), at t = 0, 500000, 1000000, 1500000; deficit and component radius of that droplet at every record (analyze_drop.radii)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/out/drop_q0.04590_R1000.blk.npz",
+   "sha256": "6248763352bf3de9b2ad281b06e4ed0cb57a94d2c86858066e7a65ac66e8da79",
+   "extracted": "bond and ones counts per block of 16 x 16 sites in the window of 3840 x 3840 sites centred on disc 3 at (6144, 6144), at t = 0, 500000, 1000000, 1500000; deficit and component radius of that droplet at every record (analyze_drop.radii)"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/tasks_drop.tsv",
+   "sha256": "d950534fc372476b3ebaca7f9152d0407e423e62975062a20d9ec0ea897299c9",
+   "extracted": "disc centres of the two runs"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/analyze_drop.py",
+   "sha256": "e14e52c1e35d8783d711cd96256106951378d26ed95bc923f8672b200e4e679b",
+   "extracted": "code imported by --rebuild"
+  },
+  {
+   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/carve.py",
+   "sha256": "d2aae9234437fa703616e371765e06153acb549dd3f35e514f25fd1addef51d6",
+   "extracted": "code imported by --rebuild"
+  }
+ ],
+ "local_data": [
+  {
+   "path": "figure_data/drop_fates/fates.csv",
+   "sha256": "ecb0c1c575d5a6a6034315b5906610ad5277df3f624537356bf9e51a3e3ed3c8"
+  },
+  {
+   "path": "figure_data/drop_fates/law.json",
+   "sha256": "75dc02912811c69584fb8d4289de55464bf47d62e4d633360f8d16af7ddc4410"
+  },
+  {
+   "path": "figure_data/drop_fates/snapshots.npz",
+   "sha256": "3454ff6c03d1b16076e493f49539343f185ef79312209dcd423f625f04856bb8"
+  }
+ ]
+}

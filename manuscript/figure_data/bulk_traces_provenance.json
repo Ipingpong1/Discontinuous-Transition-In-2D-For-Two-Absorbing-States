@@ -1,0 +1,93 @@
+{
+  "description": "Existing series extracted for a two-panel main-text figure; no new simulations or new statistical estimators.",
+  "source_inputs": [
+    {
+      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/gpu/bulk_curves.csv",
+      "sha256": "57bd171c3fb736fd9b1511855e117113f55f231281a62841a451bef55e4172c5"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/bulk/runs.csv",
+      "sha256": "9c3caea6bc248b7fec4956dbcba41e2848ddc555df79adf3ee68deb2c2f56051"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/paper/v3/figs/fig_gpu_v2.py",
+      "sha256": "180423b61a6cd1887b27042799e733c196445a372678aef4d07f647f41c84653"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/paper/v3/figs/fig_bulk05.py",
+      "sha256": "d7a9098cdd5501ff6d99f1640c0ffe2af06983a32354c515851234c64d06c5f9"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.043605_L2048_s1.txt",
+      "sha256": "9af8e5e2e16a3d412a767b607c3eab0d2d5ca2990da9bfb93b044ab16b244e47"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.044982_L2048_s1.txt",
+      "sha256": "e95f28d91f79a1c387b1ab7ed5caa4850aaff0decdb71c942a81f13bcf314acd"
+    },
+    {
+      "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.045441_L2048_s1.txt",
+      "sha256": "3c090f044395bfd9e9c3f76c7b86acc3907d59c31e8ec1e6549602d7431d9754"
+    }
+  ],
+  "local_data": [
+    {
+      "path": "figure_data/bulk_active_curves.csv",
+      "sha256": "eb55667d01aa3236579894abfebe796dd60b3d3036110506806c94ed37e67e05"
+    },
+    {
+      "path": "figure_data/bulk_decay_traces.csv",
+      "sha256": "72f65f451d9aa714f6e86bc32c1b83ef398ac41f28bde6de99bd447152e6a10b"
+    }
+  ],
+  "plot_script": {
+    "path": "fig_bulk_traces.py",
+    "sha256": "ed8b9ef2387269ba7ed582593dc30b12b04b18e5e2128ea3433f8b5ddb5484c2"
+  },
+  "panel_a": {
+    "q": 0.04594,
+    "L": [
+      8192,
+      16384
+    ],
+    "runs_per_L": 4,
+    "horizon": 5000000,
+    "source": "Same reduced curves as Supplemental Fig. S5(a), from completed fixed seed groups. The upstream reduction interpolates each trajectory to 180 logarithmic times.",
+    "display": "t >= 1000; arithmetic equal-run mean; pointwise 2.5 and 97.5 percentiles from 1000 independent-run bootstrap resamples with numpy default_rng(1729), reset for each size. Same procedure as fig_gpu_v2.py; intervals describe observed run variation rather than guaranteed 95% coverage."
+  },
+  "panel_b": {
+    "L": 2048,
+    "source": "Three first-seed trajectories displayed in Supplemental Fig. S7(a); single-run illustrations with no averaging or uncertainty band.",
+    "display": "t >= 10, original recorded values on a logarithmic time axis.",
+    "selected_runs": [
+      {
+        "q": 0.043605,
+        "run": "p0.5_a0.5_j2_q0.043605_L2048_s1",
+        "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.043605_L2048_s1.txt",
+        "seed": 133761608911,
+        "horizon": 300000,
+        "n_rows": 697,
+        "selection": "First L=2048 run in runs.csv, matching fig_bulk05.py / Supplemental Fig. S7(a)"
+      },
+      {
+        "q": 0.044982,
+        "run": "p0.5_a0.5_j2_q0.044982_L2048_s1",
+        "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.044982_L2048_s1.txt",
+        "seed": 135076007898,
+        "horizon": 300000,
+        "n_rows": 697,
+        "selection": "First L=2048 run in runs.csv, matching fig_bulk05.py / Supplemental Fig. S7(a)"
+      },
+      {
+        "q": 0.045441,
+        "run": "p0.5_a0.5_j2_q0.045441_L2048_s1",
+        "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.045441_L2048_s1.txt",
+        "seed": 136654405237,
+        "horizon": 300000,
+        "n_rows": 697,
+        "selection": "First L=2048 run in runs.csv, matching fig_bulk05.py / Supplemental Fig. S7(a)"
+      }
+    ]
+  },
+  "rebuild": "python fig_bulk_traces.py; requires NumPy and Matplotlib; only accompanying CSV files and provenance JSON are read."
+}
