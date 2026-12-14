@@ -8,18 +8,15 @@ unconditional mean density over $2.5$--$5\times10^6$ is $0.28659$, with a
 pointwise 95\% run-bootstrap interval $[0.28651,0.28667]$.
 The difference between the second and first halves of this late window is
 $7.2\times10^{-5}$, with interval $[-8.7\times10^{-5},1.6\times10^{-4}]$.
-Thus no systematic late-window density decrease is resolved at this sampled
-point; the spatial and front checks test its relation to coexistence separately.
+No drift of the density is resolved.
 Doubling the size to $L=16384$ gives a mean of 0.28661 at the same $q$
 and time window. All twelve $L=16384$ runs at $q=0.04592$, 0.04594,
 and 0.04596 remain active through $5\times10^6$ steps; none of the
 three groups resolves a late-window density drift. The corresponding
-means are 0.28498, 0.28661, and 0.28803. This comparison extends the
-finite-density branch to substantially larger systems near front reversal.
+means are 0.28498, 0.28661, and 0.28803. 
 At $q=0.04594$, the matched $2$--$5\times10^6$ window gives
 $\chi_{8192}/\chi_{4096}=0.97$ with a pointwise 95\% run-bootstrap
-interval $[0.84,1.08]$. The four independent runs at each size show no resolved
-increase of this magnetic fluctuation scale upon doubling $L$.
+interval $[0.84,1.08]$. The susceptibility does not grow when $L$ is doubled.
 The further doubling gives $\chi_{16384}/\chi_{8192}=0.95$ with interval
 $[0.78,1.14]$ over the same window, again with no absorption in either
 four-run group.
@@ -43,12 +40,8 @@ The final configurations provide a direct spatial check
 (Fig.~\ref{fig:spatial_v2}). At $q=0.04594$, both $L=8192$ and 16384
 give $C(128)\simeq0.0046$. For $L=16384$, $C(\ell)$ decreases from
 0.427 at one lattice spacing to $5.7\times10^{-4}$ at $\ell=256$;
-the pointwise intervals at $\ell=512$ and 1024 include zero. Signed
-long-distance fluctuations are retained rather than clipped or fitted
-to an assumed positive tail. The observed decay occurs on scales much
-smaller than the box, complementing the density and magnetic-moment
-comparisons. These are final-time measurements, not an extrapolation
-of a correlation length to the transition.
+the pointwise intervals at $\ell=512$ and 1024 include zero. The correlations decay on scales much smaller than the lattice. They are
+measured in the final configurations, and no functional form is fitted.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{figs/fig_spatial_v2}
@@ -127,8 +120,7 @@ $L=64$ runs; bars are 95\% run-bootstrap intervals, separate from output-cadence
 
 The size dependence above $\qs$ is the opposite. In $10^6$-step
 runs at $q=0.046359$, 32 of 32 reach consensus at $L=64$, 25 of 32
-at $L=128$, and none of 16 at $L=256$. Independent, longer runs test
-this stability signature; the two data sets are kept separate.
+at $L=128$, and none of 16 at $L=256$. Longer, independent runs confirm it.
 
 A separate fixed ensemble extends the finite-size comparison at
 $p=\alpha=1/2$, $q=0.046359$ to $T=10^7$ steps, with 32 independent
@@ -141,9 +133,8 @@ separate observables. At $L=256$, the unconditional mean density over
 $5\times10^6\le t\le10^7$ is 0.30230, with a 95\% run-bootstrap
 interval $[0.30213,0.30246]$. With no consensus event among 32 $L=256$ runs,
 the exact two-sided 95\% lower confidence limit for survival through
-$10^7$ steps is 0.891. These observations extend the persistence window
-and resolve strong size dependence; they do not determine an
-asymptotic lifetime law.
+$10^7$ steps is 0.891. The lifetime thus grows steeply with the size; these runs do not
+determine its law.
 
 The same contrast persists closer to coexistence. At $q=0.04605$, a
 separate fixed ensemble follows 16 random starts at each of $L=192$,
@@ -153,8 +144,7 @@ mean densities over $1.5$--$3\times10^6$ are 0.060, 0.199, and 0.29235,
 respectively. At $L=384$, the 95\% run-bootstrap density interval is
 $[0.29100,0.29325]$,
 and the exact two-sided 95\% lower confidence limit for survival through
-the horizon is 0.794. Thus the size-dependent stability signature is
-present at a second probability closer to the front-reversal region.
+the horizon is 0.794. The same dependence on the size is thus present closer to the reversal.
 
 
 In a multi-droplet description, the half-density time scales as

@@ -93,8 +93,7 @@ No measured number changes; `make check` lists only the author's e-mail and ORCI
 tokens. Both PDFs build without undefined references or citations (14 and 45 pages).
 
 - Front matter: author name, e-mail and ORCID (footnote); "no external funding"; the NYU HPC
-  acknowledgment sentence with a `\todo` until its wording is confirmed. Affiliation is still a
-  `\todo`.
+  acknowledgment sentence with a `\todo` until its wording is confirmed.
 - Data availability: rewritten for two Zenodo records (core data and code; block maps), cited as
   `dndata_core` and `dndata_maps` in `refs.bib` with `\todo` DOIs. The earlier text promised final
   configurations and a rebuild procedure with checksums.
@@ -110,10 +109,25 @@ tokens. Both PDFs build without undefined references or citations (14 and 45 pag
 - Process language removed from the Supplement ("preceded", "superseded", "kept here", "left to a
   separate study", "an early series"); two paragraphs without a heading moved under one.
 
-Reported and not changed: the cost paragraph of the Supplement counts only the first GPU series
-(58.4 and 39.8 GPU hours) and not the droplet, quench and fine-grid series; the wetting section
-states its main numbers twice; the survey sections (bulk, wetting, far droplets, parameter survey)
-keep their own vocabulary ("threshold", "invasion boundary", "hole") and a more guarded register.
+Second round, same day (Matias, project chat, 2026-12-14 04:15 UTC):
+
+- Affiliation: Courant Institute of Mathematical Sciences, New York University.
+- AI Use Disclosure: the author's statement on direction and verification is in, in the singular;
+  the methods sentence on AI use stands without its `\todo`. Following the APS policy page (read
+  2026-12-13: AI use for figure generation "should be mentioned and explained in the figure
+  caption"), each of the six main-text captions ends with one sentence, and the Supplement says it
+  once in its opening paragraph.
+- Cost paragraph of the Supplement: about 600 GPU hours in total (the author's figure), H200 and
+  L40S devices; the two recorded allocations (58.4 and 39.8 GPU hours) are kept as parts of it.
+- Wetting section: the numbers and the paragraph on complete wetting that appeared twice appear
+  once. Survey sections: "reversal point" and "reversal line" in place of "threshold", "invasion
+  boundary" and "invasion scale"; "disk" and "hole" are defined against "active patch" and
+  "absorbing droplet" where the figure legend uses them; guarded sentences shortened. The set of
+  numeric tokens of the Supplement is unchanged by these edits.
+
+Still open: `\todo` for the model versions and period of use, for whether the simulators were
+written or modified with the tool and whether any other AI tool was used, for the NYU HPC wording,
+and for the two DOIs.
 
 ## Build and checks
 

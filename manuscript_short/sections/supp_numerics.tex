@@ -125,21 +125,25 @@ a sensitivity calculation conditional on the observed bracket; it cannot
 supply exact coverage from four runs or replace an assessment of systematic
 front and finite-time effects.
 
-\textit{Cost.} The CPU runs used approximately 2200 core hours,
-on Intel Xeon Platinum 8592+ nodes and a workstation, at
-$(0.9$--$2.8)\times10^9$ site updates per second per core. The large-system
-GPU runs used 58.4 GPU allocation hours on NVIDIA H200 devices and
-99.0 CPU-only allocated core hours. These allocation totals include validation,
-I/O, and failed or restarted attempts; GPU-host CPU allocations are recorded
-separately. Across the 40 staged GPU workers, mean sampled utilization during
-simulation runs ranged from 92.7\% to 99.9\%. These samples include in-run
-I/O but exclude build, validation, inter-task staging, and each run's initial
-20 seconds; they are not allocation-wide efficiency estimates.
-The supplementary workstation series of Table~\ref{tab:series} used a
+\textit{Cost.} The GPU runs of this work used about 600 GPU hours in
+total, on NVIDIA H200 devices and, for part of the droplets on smaller
+lattices, on NVIDIA L40S devices. The CPU runs used approximately 2200
+core hours, on Intel Xeon Platinum 8592+ nodes and a workstation, at
+$(0.9$--$2.8)\times10^9$ site updates per second per core. Allocation
+records are given here for two parts of the GPU total. The large-system
+bulk, front and wall runs at $p=1/2$ and near the voter point used 58.4
+GPU allocation hours on H200 devices and 99.0 CPU-only allocated core
+hours. These allocation totals include validation, I/O, and failed or
+restarted attempts; GPU-host CPU allocations are recorded separately.
+Across the 40 staged GPU workers, mean sampled utilization during
+simulation runs ranged from 92.7\% to 99.9\%. These samples include
+in-run I/O but exclude build, validation, inter-task staging, and each
+run's initial 20 seconds; they are not allocation-wide efficiency
+estimates. The large-lattice runs of Table~\ref{tab:large} used 39.8
+GPU allocation hours on the same H200 devices, at
+$(5.0$--$7.0)\times10^{11}$ site updates per second, with 159 allocated
+core hours on their hosts; these totals include the validation at the
+start of each job and the reduction of the stored configurations. The
+supplementary workstation series of Table~\ref{tab:series} used a
 further 1150 thread hours on an AMD Ryzen~7 9800X3D (eight cores,
-sixteen threads, one run per thread), and the large-lattice runs of
-Table~\ref{tab:large} used 39.8 GPU allocation hours on the same H200
-devices, at $(5.0$--$7.0)\times10^{11}$ site updates per second, with
-159 allocated core hours on their hosts; these totals include the
-validation at the start of each job and the reduction of the stored
-configurations.
+sixteen threads, one run per thread).

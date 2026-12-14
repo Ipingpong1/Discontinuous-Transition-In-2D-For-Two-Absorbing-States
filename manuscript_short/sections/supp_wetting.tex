@@ -21,9 +21,10 @@ the averaging window.
 The layer thus thickens monotonically toward $q^*$ over more than two
 decades in $\delta$, as expected if the wall is wetted by a film of the
 active phase, the analog of complete wetting at an equilibrium
-first-order transition~\cite{lipowsky1983,fisher1984,carlon1999}; active
-boundary layers also occur between defensive
-alliances~\cite{szabo2007}. The edges of the film are rough, with
+first-order transition~\cite{lipowsky1983,fisher1984,carlon1999}, where
+the interface between two ordered phases is wetted by the disordered
+phase~\cite{selke1983,carlon1999}; active boundary layers also occur
+between defensive alliances~\cite{szabo2007}. The edges of the film are rough, with
 height-difference correlations growing linearly in the separation
 (below).
 
@@ -67,18 +68,12 @@ $q^*=0.04594$. No exponent is fitted to the $L_y=8192$ data.}
 \subsection{Shorter runs and local roughness}
 
 
-A wall between all-alive and all-dead regions develops an active layer even when
-the bulk active phase is metastable. Below the measured front reversal the
-layer approaches a slowly varying thickness; above it the two edges move apart as active--absorbing
-fronts. This geometry probes the competition among all three phases without
-preparing an active region initially.
+Below the front reversal, where the bulk active phase is metastable,
+the layer approaches a slowly varying thickness; above it the two edges
+move apart as active--absorbing fronts.
 
-We measure the number $I=L_y\iota/2$ of interface sites per unit wall length and subtract
-the $q=0$ value $I_0\simeq8.7$ to obtain the excess adsorption
-$\Gamma=I-I_0$. Survey measurements give an increase from about 10 at
-$q=0.03672$ to about 109 at $q=0.0456705$. This increase is reproduced
-across wall lengths $L_x=256$--4096 and transverse sizes $L_y=1024$--4096
-(Fig.~\ref{fig:wall}). Runs last $10^6$--$3\times10^6$ steps.
+The shorter runs cover $q=0.03672$ to $q=0.0456705$
+(Fig.~\ref{fig:wall}) and last $10^6$--$3\times10^6$ steps.
 For the late-window estimates we time-average each run over
 $t\ge\max(3\times10^5,T/2)$ and then average independent runs.
 Some walls wander far enough to consume one of the absorbing slabs. We terminate
@@ -120,53 +115,34 @@ asymptotic law.}
 \label{fig:wall}
 \end{figure*}
 
-The extended test uses $L_y=8192$, wall lengths $L_x=4096$ and 16384,
-and four independent $10^7$-step runs at each of three closer probabilities
-(Fig.~\ref{fig:gpu_wetting}). Every ensemble is complete and retains the
-full $5\times10^6$--$10^7$ averaging window, with a matched-size
-$q=0$ baseline from two $2\times10^6$-step runs. All wall-separation
-and global-density geometry checks pass. At $L_x=16384$, the excess
-adsorptions are 133.27, 166.15, and 190.86 for $q=0.04584$, 0.04588,
-and 0.04590. The corresponding $L_x=4096$ values are 134.80, 168.37,
-and 199.90. At the closest probability, the larger system has about
-4.5\% less adsorption; the run-bootstrap interval for this size difference
-excludes zero. Its adsorption also declines by about 0.6\% between the
-two halves of the late window, a small late-window change observed in all four runs.
-These data extend the observed thickening while exposing finite-size
-and finite-time corrections.
+In the runs of Fig.~\ref{fig:gpu_wetting} every ensemble is complete
+and retains the full $5\times10^6$--$10^7$ averaging window, with a
+matched-size $q=0$ baseline from two $2\times10^6$-step runs. The
+excess adsorptions are 133.27, 166.15, and 190.86 at $L_x=16384$ and
+134.80, 168.37, and 199.90 at $L_x=4096$. The run-bootstrap interval
+for the size difference at the closest probability excludes zero, and
+the decline between the two halves of the late window is seen in all
+four runs. Finite-size and finite-time corrections are thus present at
+the level of a few percent.
 
 
-These three closer points test extrapolations of the seven-point fits.
-At each fixed front-derived reference, both candidate forms are fitted
-only to the seven survey points; their parameter uncertainty and
-shared-baseline covariance are propagated to the predictions. Agreement
-at one of the closer probabilities does not imply a joint description of
-all three. The extended measurements show discrepancies beyond their
-sampling errors from the extrapolations, together with the size and time
-effects above. The analysis therefore does not assign an asymptotic wetting
-exponent or treat either two-parameter extrapolation as a converged law.
+The three closer points test the extrapolations of the two fits to the
+seven points, with the parameter uncertainty and the shared-baseline
+covariance propagated to the predictions. Neither form describes all
+three: the measurements differ from the extrapolations beyond their
+sampling errors.
 
 
 
-The observed adsorption increase motivates a complete-wetting interpretation: near
-coexistence an absorbing--absorbing interface separates into two
-absorbing--active interfaces. Active boundary layers also occur between
-defensive alliances~\cite{szabo2007}. In equilibrium, the interface between two
-ordered phases can be wetted by the disordered phase at a first-order Potts
-transition~\cite{selke1983,carlon1999}; fluctuating short-range interfaces in
-two dimensions give the exponent $1/3$~\cite{lipowsky1983,fisher1984,carlon1999}.
-Nonequilibrium wetting has also been studied with a bounded
-Kardar--Parisi--Zhang interface~\cite{hinrichsen1997wet,munoz1998,delossantos2003}.
-Here the layer is bounded by two fluctuating active--absorbing fronts.
+
 
 The film edges show short-distance height-difference correlations close to
 $\langle[h(x+\ell)-h(x)]^2\rangle\propto\ell$. Log--log fits over the recorded
 separations $2\le\ell\le50$ give effective roughness exponents
 $\zeta=0.468$, $0.499$, and $0.502$ for $L_x=256$, 1024, and 4096,
 respectively. The local layer thickness has a broad distribution
-(Fig.~\ref{fig:rough}). These finite-distance measurements motivate a
-fluctuating-interface description, while the asymptotic exponent and
-large-distance interaction remain unresolved.
+(Fig.~\ref{fig:rough}). The edges thus behave as fluctuating interfaces at these distances; the
+large-distance behavior was not measured.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{figs/fig_rough}
