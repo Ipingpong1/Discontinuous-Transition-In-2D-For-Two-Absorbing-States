@@ -87,6 +87,34 @@ update early):
 `tools/check_numbers.py` now also reads `../campaign/oneday/analysis/RESULTS.md` as a vetted
 source.
 
+## Polish pass of 2026-12-13
+
+No measured number changes; `make check` lists only the author's e-mail and ORCID digits as new
+tokens. Both PDFs build without undefined references or citations (14 and 45 pages).
+
+- Front matter: author name, e-mail and ORCID (footnote); "no external funding"; the NYU HPC
+  acknowledgment sentence with a `\todo` until its wording is confirmed. Affiliation is still a
+  `\todo`.
+- Data availability: rewritten for two Zenodo records (core data and code; block maps), cited as
+  `dndata_core` and `dndata_maps` in `refs.bib` with `\todo` DOIs. The earlier text promised final
+  configurations and a rebuild procedure with checksums.
+- Terminology: "parallel update" throughout, with "(synchronous)" only as the gloss in the abstract
+  and the Introduction; "update probability r" in place of "lazy", "synchrony" and "asynchrony" in
+  the Supplement; live and dead defined in the main text; "second series" in place of "earlier
+  series" for the cross-check droplets, as in the main text.
+- Cross-references: "Appendix of the main paper" (two places; the main paper has no appendix) now
+  point to Supplement sections; "Supplemental Sec." inside the Supplement is "Sec."; the table of
+  structure-factor values (`tab:oz`) points to the bulk runs it comes from and is cited from the
+  main text.
+- Stale number: q*(1/4) = 0.03971(1) in the survey section is 0.039713(5), as everywhere else.
+- Process language removed from the Supplement ("preceded", "superseded", "kept here", "left to a
+  separate study", "an early series"); two paragraphs without a heading moved under one.
+
+Reported and not changed: the cost paragraph of the Supplement counts only the first GPU series
+(58.4 and 39.8 GPU hours) and not the droplet, quench and fine-grid series; the wetting section
+states its main numbers twice; the survey sections (bulk, wetting, far droplets, parameter survey)
+keep their own vocabulary ("threshold", "invasion boundary", "hole") and a more guarded register.
+
 ## Build and checks
 
     make TECTONIC=/usr/lib/chatgpt/resources/tectonic/tectonic
@@ -133,5 +161,5 @@ says; "shows hysteresis" came from a later thesis.
   confirmed; unrefereed preprint, theory section not re-read), `cates2023` and `wang2020`
   (Crossref metadata confirmed), `hurtado2000` (arXiv abstract confirmed; volume and page not
   confirmed).
-- The Supplement is 42 pages. Sections that back nothing in this main text and could be cut:
+- The Supplement is 45 pages. Sections that back nothing in this main text and could be cut:
   wetting, droplets far from the reversal, the parameter survey and the pair approximation.

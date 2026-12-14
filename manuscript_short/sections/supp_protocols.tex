@@ -10,12 +10,12 @@ counter-based Philox$4\times 32$-10 generator~\cite{salmon2011}, keyed by the ru
 indexed by (time, row, word), so every run is bit-for-bit reproducible independently of the
 number of threads and of restarts from checkpoints. The code passes a bit-exact comparison with a
 naive per-site implementation for several rules and lattice shapes, and statistical tests of
-the per-class flip frequencies (Supplemental Sec.~\ref{app:numerics}). Near the transition it performs
+the per-class flip frequencies (Sec.~\ref{app:numerics}). Near the transition it performs
 about $10^9$ site updates per second per core. The long runs on the largest
 lattices use a CUDA backend built from the same integer update and random-number
 functions. CPU and GPU outputs agree bit for bit in the validation cases,
 including large lattices, directed profiles, and checkpoints transferred in
-both directions (Supplemental Sec.~\ref{app:numerics}).
+both directions (Sec.~\ref{app:numerics}).
 
 \textit{Protocols.} We use five kinds of runs.
 (i) \emph{Bulk}: random initial condition with density $1/2$ on an $L\times L$ torus.
@@ -41,7 +41,7 @@ For the droplet experiment, $P_{\rm grow}$ is the probability of reaching
 the edge before extinction and before that horizon.
 (v) \emph{Walls}: all-alive rows $y<L_y/2$ and all-dead rows above, i.e., two flat walls between
 the two absorbing phases and no active phase at $t = 0$.
-Times are in steps (one synchronous update of all sites). Error bars are standard errors over
+Times are in steps (one parallel update of all sites). Error bars are standard errors over
 independent runs unless stated otherwise.
 
 \textit{Statistical analysis.} The large-system bulk, front and wall runs
@@ -67,7 +67,13 @@ Independent-run resampling gives the reported bootstrap
 intervals. For the four-run large-system groups these are approximate measures
 of observed run variation and do not account for rare outcomes absent from
 the sample. Event counts and systematic fitting-window checks are reported
-separately.
+separately. The percentile intervals for four-run ensembles are displayed as conditional
+summaries of observed run variation, not calibrated $95\%$ error guarantees.
+We show individual paired changes where their sign is used in the text.
+For the two small directional contrasts and midpoint density drift we also
+report a small-sample $t$ reference calculation, keeping its normality and
+linearization assumptions explicit. Neither method substitutes for more
+independent trajectories when precise tail coverage is essential.
 
 \textit{Supplementary workstation series.} The lifetimes below $q^*$
 (Sec.~\ref{sec:swindow}), rule~U in shorter runs (Sec.~\ref{sec:seta}), the
@@ -141,7 +147,7 @@ the other probabilities.}
 the other probabilities.}
 \end{table*}
 
-\textit{Large lattices at reduced synchrony.} The runs of
+\textit{Large lattices at update probability $r\le1$.} The runs of
 Sec.~\ref{sec:slazylarge} use the CUDA backend
 (Sec.~\ref{app:numerics}) with the flip table of the rule $r\,w(j)$, one
 run per device, from random initial conditions of density $1/2$. Every
@@ -195,13 +201,3 @@ $r$ & $L$ & $q$ & Runs & $\rho$ & Ratio & $\chi$ & $\xi$ \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
-
-%=====================================================================================
-
-The percentile intervals for four-run ensembles are displayed as conditional
-summaries of observed run variation, not calibrated $95\%$ error guarantees.
-We show individual paired changes where their sign is used in the text.
-For the two small directional contrasts and midpoint density drift we also
-report a small-sample $t$ reference calculation, keeping its normality and
-linearization assumptions explicit. Neither method substitutes for more
-independent trajectories when precise tail coverage is essential.

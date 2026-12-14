@@ -17,17 +17,18 @@ first term is the D\&N automaton B3678/S34678~\cite{eppstein2010},
 applied with probability $\alpha$~\cite{fates2005,blok1999}. D\&N is
 self-complementary, so that in terms of disagreeing neighbors a site
 flips if and only if $j\in\{3,6,7,8\}$, whatever its state. The second
-term is the synchronous voter model on the Moore neighborhood: with
-probability $p$ the site copies a randomly chosen neighbor. The third
+term is the voter model on the Moore neighborhood under parallel
+update: with probability $p$ the site copies a randomly chosen
+neighbor. The third
 term is a minority flip. A site with exactly two disagreeing neighbors,
 which D\&N leaves unchanged, flips with additional probability $q$;
 this replaces two disagreeing neighbors by six, creates disorder where
 the neighborhood is nearly uniform, and favors the active phase. We fix
 $\alpha=1/2$ and use $q$ as the control parameter, at voter weight
 $p=1/2$ except in Sec.~\ref{sec:general}. Since $w$ depends on the
-configuration only through $j$, the rule is a synchronous nonlinear
-voter model~\cite{cox1991,molofsky1999,schweitzer2009}, invariant under
-$\sigma\to1-\sigma$.
+configuration only through $j$, the rule is a nonlinear voter
+model~\cite{cox1991,molofsky1999,schweitzer2009} under parallel update,
+invariant under $\sigma\to1-\sigma$.
 
 Because $w(0)=0$ the two uniform configurations are absorbing, and
 there are no others. A nonuniform configuration contains two nearest
@@ -53,7 +54,8 @@ not $q'$.
 
 We measure the density $\rho$ of disagreeing nearest-neighbor pairs,
 the interface density per bond, and the magnetization $m = 2n-1$, where
-$n$ is the fraction of live sites. In either absorbing state $\rho=0$,
+$n$ is the fraction of sites in state 1 (live sites; a site in state 0
+is dead). In either absorbing state $\rho=0$,
 and $\rho$ serves as the activity order parameter, since the expected
 fraction of sites that flip in one step is at least $p\rho/2$. Every finite lattice
 is eventually absorbed, so the active phase is defined through the

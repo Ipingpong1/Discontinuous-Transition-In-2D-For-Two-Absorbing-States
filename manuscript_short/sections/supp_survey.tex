@@ -1,13 +1,12 @@
 \section{Shorter series: rule U, voter weight $p=0.9$, and other voter weights}
 \label{sec:sline}
 
-Before the droplet series of Sec.~\ref{sec:sfirst}, rule~U and rule~V
-at $p=0.9$ were studied in shorter runs on smaller lattices, which
-locate the front reversal, measure the active phase next to it, and
-follow the decay below it. They agree with the later series within
-their larger uncertainties and are kept here as independent runs; the
-reversal points of Table~\ref{tab:condfull} supersede the values quoted
-in this section. Each subsection also quotes the point at which a
+This section reports shorter runs on smaller lattices for rule~U and
+for rule~V at $p=0.9$, independent of the droplet series of
+Sec.~\ref{sec:sfirst}. They locate the front reversal, measure the
+active phase next to it, and follow the decay below it. They agree with
+the droplet series within their larger uncertainties; the reversal
+points of Table~\ref{tab:condfull} are the more precise ones. Each subsection also quotes the point at which a
 straight line through $1/\chi_L$, fitted to probabilities up to about
 $10\%$ above the reversal, reaches zero; at $p=1/2$ this estimator
 places the extrapolated divergence up to four times farther from the
@@ -203,7 +202,8 @@ extended to $2\times10^7$ steps
 Fig.~\ref{fig:phase} are therefore estimates of the invasion scale only,
 and the order of the transition near the voter point is not established
 here. That regime, and a perturbative account of the threshold around
-the voter model~\cite{cox2013,cox2025}, are left to a separate study.
+the voter model~\cite{cox2013,cox2025}, are outside the scope of this
+work.
 
 \begin{figure}
 \includegraphics[width=\columnwidth]{figs/fig_phase}
@@ -312,10 +312,10 @@ $0^{\,a}$ & 0.01837 & 0.0185 & 0.226 & -- \\
 \end{ruledtabular}
 \begin{flushleft}\footnotesize
 $^{a}$Direct $p=0$ reference, where the model has additional frozen configurations
-(Supplemental Sec.~\ref{app:frozen}).\\
+(Sec.~\ref{app:frozen}).\\
 $^{b}$Runs of $1.2\times10^6$ ($p = 0.99$) and $1.6\times10^6$ steps ($p = 0.995$), four seeds,
 with velocities fitted over the last three quarters of each run
-from the strip profile (Supplemental Sec.~\ref{app:numerics}); from runs of $10^5$ steps the
+from the strip profile (Sec.~\ref{app:numerics}); from runs of $10^5$ steps the
 crossing at $p = 0.995$ is 0.00062.
 The bulk averages combine the nearby probabilities 0.00128 and 0.0012827 at
 $p=0.99$, and 0.00064 and 0.0006417 at $p=0.995$; these are descriptive
@@ -364,7 +364,7 @@ These runs separate late decay from persistence on the sampled grid, but
 they do not locate a boundary or determine the order of the transition
 at $p=0.995$. The survey entries for $p\ge0.99$ in Table~\ref{tab:line}
 are short-horizon estimates of the invasion scale, and the approach to
-the voter point is left to a separate study.
+the voter point is not resolved here.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{figs/fig_gpu_near20m}
@@ -384,7 +384,7 @@ does not assign a calibrated confidence level or establish stationarity.}
 \label{fig:gpu_near20m}
 \end{figure*}
 
-\subsection{Synchronicity and asynchronous updating}
+\subsection{D\&N weight and update probability near the voter point}
 \label{sec:async}
 
 The D\&N weight $\alpha$ sets the scale of $\qs$. Near the voter point the measured threshold is consistent with proportionality to $\alpha$: strip fronts at $\alpha = 1/4$, $1/2$, and 1 for $p = 0.98$ and 0.99 give
@@ -393,7 +393,7 @@ $\qs\propto\alpha^{\beta}$ with $\beta = 1.00\pm0.02$ and $c = \qs/[\alpha(1-p)]
 finite-density branch persists at the sampled $\alpha$ values between $1/8$
 and 1, with no tricritical point resolved on that grid.
 
-To test sensitivity to parallel updating, we make the dynamics lazy: each site
+To test the sensitivity to the update probability, each site
 is updated with probability $r$ per step (the flip table is multiplied
 by $r$), so $r\to 0$ is continuous time and $rt$ is the physical time. At $p = 0.98$ the front
 velocity still changes sign. Nominal linear fits give
@@ -405,13 +405,13 @@ shift the ratios by as much as 0.05, beyond the quoted sampling errors.
 No monotonic change among the sampled $r\le1/2$ is resolved within that
 systematic variation. At
 $p = 0.99$, $r = 1/4$, fronts just above $\qs(r)$ retreat for $\sim 10^5$ physical time units
-before advancing, and the late-time crossing, $0.85$--$0.88$, agrees with $p = 0.98$. At the
-representative point $p=1/2$, an early series of three strips at
+before advancing, and the late-time crossing, $0.85$--$0.88$, agrees with $p = 0.98$. At
+$p=1/2$, three strips at
 $r=1/4$, tracked with the outer envelope over physical times
-$2.5\times10^4$--$5\times10^4$, gave a finite-window crossing
-$q^*(1/4)\simeq0.03963$, or roughly 0.86 of the synchronous value. The
+$2.5\times10^4$--$5\times10^4$, give a finite-window crossing
+$q^*(1/4)\simeq0.03963$, or roughly 0.86 of the value at $r=1$. The
 long runs of Sec.~\ref{sec:slazy} give
-$q^*(1/4)=0.03971(1)$, which supersedes it; the difference is the
+$q^*(1/4)=0.039713(5)$; the difference is the
 short-window bias described in Sec.~\ref{sec:slazywindow}, which
 may also affect the other entries of Table~\ref{tab:alpha}.
 
@@ -425,12 +425,12 @@ Table~\ref{tab:alpha} carry no information on the order of the
 transition at reduced $r$.
 The reduced tables for every $r$ of that series (front velocities per
 time window, late-window density and $\chi_L$ per probability) are part
-of the data deposit.
+of the data deposit~\cite{dndata_core}.
 
 \begin{table}
-\caption{Synchronicity and asynchrony near the voter point. Top: $\qs\propto\alpha$ (strip
-fronts, four seeds; errors are seed bootstrap, systematic $\approx\pm2\%$). Bottom: lazy updating
-with probability $r$ per step at $p = 0.98$ and $1/2$, with $c(r)=\qs(r)/[\alpha(1-p)]$.
+\caption{D\&N weight and update probability near the voter point. Top: $\qs\propto\alpha$ (strip
+fronts, four seeds; errors are seed bootstrap, systematic $\approx\pm2\%$). Bottom: update
+probability $r$ per step at $p = 0.98$ and $1/2$, with $c(r)=\qs(r)/[\alpha(1-p)]$.
 The $p=0.98$ bottom entries
 are nominal finite-window, profile-selected estimates; parentheses give
 sampling errors, while probability-fit-range changes shift their ratios

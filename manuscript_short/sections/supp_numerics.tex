@@ -6,8 +6,8 @@ For complete simulation protocols, see Sec.~\ref{sec:protocols}.
 \textit{Code.} The simulator stores 64 sites per 64-bit word. The eight neighbor bits of all sites
 of a word are summed with bitwise adder trees, giving the number of live neighbors $k$ in four
 bit planes; the flip class of each site is $(\sigma, k)$, with the flip probability $f_{\sigma k}$
-read from an $2\times 9$ table, so that any outer-totalistic rule, Eq.~\eqref{M-eq:rule}, and the lazy
-tables of Sec.~\ref{sec:async} are run by the same kernel. Each site draws one 32-bit uniform per
+read from an $2\times 9$ table, so that any outer-totalistic rule, Eq.~\eqref{M-eq:rule}, and the
+tables with update probability $r<1$ (Sec.~\ref{sec:slazy}) are run by the same kernel. Each site draws one 32-bit uniform per
 step from Philox$4\times32$-10~\cite{salmon2011} with counter (time, row, word, draw), and the 64
 comparisons with the per-class thresholds are done bit-serially in parallel. Validation: (i) a
 bit-exact comparison with a naive per-site implementation for five rules on four lattice shapes,
@@ -25,8 +25,8 @@ are submitted as CUDA graphs without changing the update order or counters.
 The host retains initialization, observables, profiles, and checkpoint format.
 Validation compares full configurations, time series, profiles, snapshots, and
 checkpoints byte for byte with the CPU implementation. Cases include one-word
-rows, an $L=2048$ lattice, Moore and von Neumann neighborhoods, lazy update
-tables, irregular output schedules, graph-batch boundaries, and counters near
+rows, an $L=2048$ lattice, Moore and von Neumann neighborhoods, tables with
+update probability $r<1$, irregular output schedules, graph-batch boundaries, and counters near
 $2^{32}$. CPU-to-GPU and GPU-to-CPU restarts reproduce the same trajectories.
 The GPU checks absorption at scheduled outputs, so its absorption times are
 interval observed. The lifetime and droplet-replica runs use the CPU code.
@@ -46,8 +46,8 @@ at all 38 output times over $2\times10^5$ replicas) and $P_s(t)\propto\ln t/t$.
 
 \textit{Front tracking.} The broad strip survey in Table~\ref{tab:line}
 uses a smoothed row profile and local interpolation of the velocities bracketing
-reversal. For the orientation, extended-strip, and $p=1/2$ lazy-update
-analyses, we explicitly track
+reversal. For the orientation and extended-strip analyses and for those at
+update probability $r<1$ and $p=1/2$, we explicitly track
 the outer envelope: the lowest and highest bins whose smoothed activity exceeds
 $0.3$ of the interior reference value measured at $t=10^3$. An interior hole
 cannot stop this envelope. We also record the center-connected-component width,
@@ -115,6 +115,16 @@ band, the same two-extrema rule would mix the exterior front with an artificial
 window boundary inside the active bulk. We therefore report edge statistics
 for the wall geometry only and make no comparison with a free front.
 
+\textit{Uncertainty of front crossings.} The delta-method front uncertainty calculation linearizes each locally interpolated
+zero with respect to the two bracketing group means. It combines independent
+within-group sample variances with Welch--Satterthwaite degrees of freedom.
+For temporal contrasts, the same run's early and late linearized contributions
+are paired before estimating variance. The angular contrast applies a
+Bonferroni adjustment for the three pairwise direction comparisons. This is
+a sensitivity calculation conditional on the observed bracket; it cannot
+supply exact coverage from four runs or replace an assessment of systematic
+front and finite-time effects.
+
 \textit{Cost.} The CPU runs used approximately 2200 core hours,
 on Intel Xeon Platinum 8592+ nodes and a workstation, at
 $(0.9$--$2.8)\times10^9$ site updates per second per core. The large-system
@@ -133,13 +143,3 @@ devices, at $(5.0$--$7.0)\times10^{11}$ site updates per second, with
 159 allocated core hours on their hosts; these totals include the
 validation at the start of each job and the reduction of the stored
 configurations.
-
-The delta-method front uncertainty calculation linearizes each locally interpolated
-zero with respect to the two bracketing group means. It combines independent
-within-group sample variances with Welch--Satterthwaite degrees of freedom.
-For temporal contrasts, the same run's early and late linearized contributions
-are paired before estimating variance. The angular contrast applies a
-Bonferroni adjustment for the three pairwise direction comparisons. This is
-a sensitivity calculation conditional on the observed bracket; it cannot
-supply exact coverage from four runs or replace an assessment of systematic
-front and finite-time effects.
