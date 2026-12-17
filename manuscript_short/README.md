@@ -130,7 +130,12 @@ he listed, says that the CPU and CUDA simulators were written with the tool and 
 tool was used; the methods sentence now covers the simulators as well. The period "October to
 December 2026" is from the dated records of the project (earliest files 2026-10-14), not from him.
 
-Still open: `\todo` for the NYU HPC wording and for the two DOIs.
+DOIs reserved by Matias on 2026-12-14 (deposit thread): core record 10.5281/zenodo.25205821, block
+maps 10.5281/zenodo.25205880; both are in `refs.bib`. The record titles in `refs.bib` are
+provisional and must match the titles on Zenodo.
+
+The NYU HPC acknowledgment sentence was checked against the NYU HPC documentation page on
+2026-12-14 and its `\todo` removed. No `\todo` is left in either document.
 
 ## Build and checks
 
