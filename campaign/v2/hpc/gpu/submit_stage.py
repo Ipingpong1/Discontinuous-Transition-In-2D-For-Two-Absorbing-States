@@ -9,7 +9,7 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 RECORD = ROOT / 'reports/v2/hpc/staged_submission_20261103.json'
-HOME_SOURCE = '/home/mo2273/dn_v2_stage/campaign/v2/hpc/gpu'
+HOME_SOURCE = '$HOME/dn_v2_stage/campaign/v2/hpc/gpu'
 plan = [
     ('orientation', 'production_manifest_profiles50k.json', 'orient', 1),
     ('flagship_bulk', 'production_manifest_profiles50k.json', 'bulk', 2),
@@ -21,7 +21,7 @@ plan = [
 ]
 if RECORD.exists():
     raise SystemExit(f'Already submitted or partially submitted: inspect {RECORD}')
-record = dict(storage_root='/home/mo2273/dn_v2_stage/gpu',
+record = dict(storage_root='$HOME/dn_v2_stage/gpu',
               active_storage='node-local SLURM_TMPDIR',
               deadline_utc='2026-11-03T11:00:00+00:00',
               pilot_job=21725768, pilot_family='orientation',

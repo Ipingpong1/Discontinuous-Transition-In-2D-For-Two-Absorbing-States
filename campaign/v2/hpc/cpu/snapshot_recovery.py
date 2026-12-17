@@ -15,9 +15,9 @@ REMOTE = r'''
 from datetime import datetime,timezone
 from pathlib import Path
 import hashlib,io,json,os,struct,subprocess,sys,tarfile
-root=Path('/home/mo2273/dn_v2_stage/cpu')
+root=Path('$HOME/dn_v2_stage/cpu')
 jobs={'21723013','21725907','21725908'}
-states=subprocess.check_output(['squeue','-h','-u','mo2273','-o','%i|%T'],text=True).splitlines()
+states=subprocess.check_output(['squeue','-h','-u','USER','-o','%i|%T'],text=True).splitlines()
 active=[line for line in states if line.split('|')[0] in jobs]
 if active:raise RuntimeError('CPU recovery snapshot waits for stopped jobs: '+str(active))
 paths=[root/'manifest.json']+sorted((root/'checkpoints').glob('tail_*.ckpt'))

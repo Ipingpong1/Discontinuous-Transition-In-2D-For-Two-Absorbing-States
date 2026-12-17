@@ -9,7 +9,7 @@ Source of Section 2 of reports/unified_direction_2026-12-06.md.  To be cleaned b
 enter the manuscript.
 """
 import json, math, collections, numpy as np
-B='/home/mo2273/Desktop/dn/campaign/'
+B='campaign/'
 old=[B+'firstorder/drop/'+f for f in ['drop_summary.json','drop3_summary.json','dropbig_summary.json']]
 new=[B+'final/analysis/'+f for f in ['h2_drop_summary.json','h2_drop16_summary.json']]
 def load(files, kind='absorbing', rmin=200):

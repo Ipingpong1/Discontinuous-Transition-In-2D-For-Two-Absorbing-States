@@ -6,7 +6,7 @@ import subprocess,json,time
 REMOTE=r'''
 from pathlib import Path
 import struct,json,collections,subprocess
-r=Path('/scratch/mo2273/dn/v2/cpu');life=collections.Counter();started=collections.Counter()
+r=Path('$SCRATCH/dn/v2/cpu');life=collections.Counter();started=collections.Counter()
 for p in list((r/'out/lifetimes').glob('*.txt'))+list((r/'out/nearline').glob('*.txt')):
  key=p.stem.split('_L')[0]+'_L'+p.stem.split('_L')[1].split('_')[0]
  started[key]+=1
@@ -28,7 +28,7 @@ def tail_progress(root):
    tails.append(dict(shard=shard,n=int(row[3]),survivors=int(row[5]),escaped=int(row[7]),done=True))
  return sorted(tails,key=lambda item:item['shard'])
 tails=tail_progress(r);confirm8m=tail_progress(r/'confirm8m')
-states=[line for line in subprocess.check_output(['squeue','-h','-u','mo2273','-o','%i|%j|%T|%R'],text=True).splitlines() if '|dn-v2-' in line]
+states=[line for line in subprocess.check_output(['squeue','-h','-u','USER','-o','%i|%j|%T|%R'],text=True).splitlines() if '|dn-v2-' in line]
 print(json.dumps(dict(lifetimes=dict(life),started=dict(started),tails=tails,confirm8m=confirm8m,states=states)))
 '''
 end=datetime(2026,11,3,11,26,tzinfo=timezone.utc).timestamp()

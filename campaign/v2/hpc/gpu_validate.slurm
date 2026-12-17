@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=dn_v2_gpu_check
-#SBATCH --account=torch_pr_1342_courant
+#SBATCH --account=SLURM_ACCOUNT
 #SBATCH --partition=h200_courant
 #SBATCH --gres=gpu:h200:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=00:30:00
-#SBATCH --output=/scratch/mo2273/dn/v2/logs/gpu_check_%j.log
+#SBATCH --output=$SCRATCH/dn/v2/logs/gpu_check_%j.log
 set -euo pipefail
-TASKROOT=/scratch/mo2273/dn/v2
+TASKROOT=$SCRATCH/dn/v2
 IMG=/share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif
 GPU_SOURCE=$TASKROOT/campaign/v2/hpc/gpu
 export OMP_NUM_THREADS=2
@@ -16,7 +16,7 @@ mkdir -p "$TASKROOT/validation"
 nvidia-smi --query-gpu=name,uuid,driver_version --format=csv
 apptainer exec --nv --bind /scratch,/home "$IMG" bash "$GPU_SOURCE/build.sh"
 apptainer exec --nv --bind /scratch,/home "$IMG" python3 "$GPU_SOURCE/validate.py" \
-  --cpu /scratch/mo2273/dn/bin2/dnsim_v15 --gpu "$GPU_SOURCE/build/dnsim_gpu" \
+  --cpu $SCRATCH/dn/bin2/dnsim_v15 --gpu "$GPU_SOURCE/build/dnsim_gpu" \
   --work "$TASKROOT/validation/gpu_${SLURM_JOB_ID}"
 printf 'VALIDATION_PASSED\n'
 nvidia-smi --query-gpu=timestamp,utilization.gpu,utilization.memory,memory.used,power.draw \

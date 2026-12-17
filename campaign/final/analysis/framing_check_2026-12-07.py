@@ -10,7 +10,7 @@ reversal point and the slope both held, so that only the curvature coefficient i
 Source of Section 0 of reports/unified_direction_2026-12-06.md.
 """
 import json, math, collections, numpy as np
-A='/home/mo2273/Desktop/dn/campaign/final/analysis/'
+A='campaign/final/analysis/'
 def load(files, kind, rmin=200, rmax=1e9):
     dr=[]
     for f in files:

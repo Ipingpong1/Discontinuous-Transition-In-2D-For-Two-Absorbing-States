@@ -24,7 +24,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--manifest", type=Path, default=HERE / "production_manifest.json")
 parser.add_argument("--family", choices=["orientation", "near_voter", "flagship_bulk"], required=True)
 parser.add_argument("--binary", type=Path, required=True)
-parser.add_argument("--root", type=Path, default=Path("/scratch/mo2273/dn/v2/gpu"))
+parser.add_argument("--root", type=Path, default=Path("$SCRATCH/dn/v2/gpu"))
 parser.add_argument("--deadline", help="ISO UTC deadline, overrides manifest")
 parser.add_argument("--gpu-index", default=os.environ.get("DNSIM_GPU_INDEX"),
                     help="optional nvidia-smi selector; otherwise require exactly one visible GPU")

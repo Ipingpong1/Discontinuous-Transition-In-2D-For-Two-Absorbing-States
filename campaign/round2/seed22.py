@@ -11,7 +11,7 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/home/mo2273/Desktop/dn/campaign")
+sys.path.insert(0, "campaign")
 import spread  # noqa: E402
 
 QS, QPL = 0.04596, 0.0459

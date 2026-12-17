@@ -52,7 +52,7 @@ def main():
             start=time.monotonic()
             ledger=root/'bundle_imports.json'
             before=json.loads(ledger.read_text()) if ledger.exists() else {}
-            ok=run(['rsync','-a',"--exclude=*.tmp.*",'torch:/home/mo2273/dn_v2_stage/gpu/bundles/',str(root/'bundles')+'/'])
+            ok=run(['rsync','-a',"--exclude=*.tmp.*",'torch:$HOME/dn_v2_stage/gpu/bundles/',str(root/'bundles')+'/'])
             if ok:ok=run([sys.executable,'-m','campaign.v2.analysis.import_gpu_bundles'])
             after=json.loads(ledger.read_text()) if ledger.exists() else {}
             changed=sorted(k for k,v in after.items() if before.get(k,{}).get('bundle_sha256')!=v['bundle_sha256'])

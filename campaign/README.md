@@ -601,7 +601,7 @@ window shrinks like powers of 1/ln(1/ε), so the first-order line weakens logari
 ends at the voter point. Literature checked 10-16 (theory/LITERATURE.md): no prior 2D first-order result found.
 
 ## Phase 5 (submitted 10-17): pre-submission reinforcement (Matias: "start on items 2-4")
-Three experiments, all in make_tasks.py, account torch_pr_1342_general, partition cs:
+Three experiments, all in make_tasks.py, account SLURM_ACCOUNT, partition cs:
 
 | exp | job | runs | what | est core-h |
 |---|---|---|---|---|

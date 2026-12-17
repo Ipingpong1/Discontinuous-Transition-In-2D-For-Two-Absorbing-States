@@ -65,10 +65,10 @@ L = 16384); they are reduced and deleted when the run ends (`KEEP_SNAP=1` keeps 
 
 On the workstation (asks for the cluster login):
 
-    ./push.sh --dry-run        # lists what would be copied to torch:/scratch/mo2273/dn_r025/code
+    ./push.sh --dry-run        # lists what would be copied to torch:$SCRATCH/dn_r025/code
     ./push.sh
 
-On the cluster, in `/scratch/mo2273/dn_r025/code`:
+On the cluster, in `$SCRATCH/dn_r025/code`:
 
     ./preflight.sh             # no simulation; checks files, image, numpy, run directory, partition
     ./submit.sh pilot          # one job, 3 short runs: validation, throughput, storage
@@ -125,8 +125,8 @@ only when all runs of the manifest are complete (`reduce.py` marks the others "p
 
 ## Submission record (2026-11-16)
 
-- Code on the cluster: `/scratch/mo2273/dn_r025/code` (not in home: the home file-count quota was
-  full); outputs in `/scratch/mo2273/dn_r025/{out,claims,logs}`. Scratch is flushed periodically:
+- Code on the cluster: `$SCRATCH/dn_r025/code` (not in home: the home file-count quota was
+  full); outputs in `$SCRATCH/dn_r025/{out,claims,logs}`. Scratch is flushed periodically:
   `./sync.sh` keeps the time series, reduced correlations and logs in `out/` and `logs/` here.
 - Pilot, job 23318168: CPU/GPU validation and rule check passed; the snapshot files were empty
   because the pilot length (2.4e5 steps) was below the snapshot interval (4e5). Fixed in

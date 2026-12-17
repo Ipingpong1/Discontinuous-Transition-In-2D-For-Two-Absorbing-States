@@ -13,12 +13,12 @@ import sys
 
 name = sys.argv[1] if len(sys.argv)>1 else 'R2_orient'
 allowed = {'R2_orient','R2_orient2k','R2_wall','E12_phase','E9_alpha','E4_voter','E10_lazy_front'}
-plan = Path('/archive/mo2273/dn-v2-storage-recovery-20261103/remaining_closed_campaigns_plan.json')
+plan = Path('/archive/USER/dn-v2-storage-recovery-20261103/remaining_closed_campaigns_plan.json')
 if plan.exists():
     allowed.update(x['name'] for x in json.loads(plan.read_text())['campaigns'])
 assert name in allowed and '/' not in name and '..' not in name
-source = Path('/scratch/mo2273/dn/runs') / name
-destination = Path('/archive/mo2273/dn-v2-storage-recovery-20261103') / name
+source = Path('$SCRATCH/dn/runs') / name
+destination = Path('/archive/USER/dn-v2-storage-recovery-20261103') / name
 record = destination.parent / (name+'_verified_transfer.json')
 assert not source.is_symlink(), 'Already archived; refusing to repeat'
 assert source.is_dir() and destination.is_dir()

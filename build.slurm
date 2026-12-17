@@ -1,11 +1,11 @@
 #!/bin/bash
 #SBATCH -J dn-build
-#SBATCH -A torch_pr_1342_general
+#SBATCH -A SLURM_ACCOUNT
 #SBATCH -p cpu_short
 #SBATCH -c 32
 #SBATCH --mem=8G
 #SBATCH -t 00:30:00
-#SBATCH -o /home/mo2273/dn/logs/build_%j.log
+#SBATCH -o $HOME/dn/logs/build_%j.log
 # Build dnsim (portable x86-64-v3 and AVX-512 x86-64-v4), run the selftest, a
 # reproducibility check against a reference run, and a throughput benchmark.
 IMG=/share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif

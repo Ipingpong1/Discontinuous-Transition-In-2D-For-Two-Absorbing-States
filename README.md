@@ -100,3 +100,10 @@ small curated dataset in `.gitignore` before adding it to version control.
 | `reports/` | Referee-style reports, audits, the novelty verdict and the outline of the manuscript (local only). |
 | `research_notes/`, `adversaries/` | Literature notes and an early adversarial review. |
 | `_archive/` | Earlier manuscript versions and release bundles, set aside on 2026-12-01 (local only, ignored by git). `_archive/old_manuscripts_2026-12-01/MANIFEST.md` lists what is there and how to restore it. |
+
+## Placeholders in the job scripts
+
+Absolute paths, the cluster account and the user name in scripts and notes are replaced by
+placeholders: `$HOME`, `$SCRATCH`, `USER`, `SLURM_ACCOUNT` and `CLUSTER_HOST`. Set these to
+your own values before submitting a job script. The same convention is used in the Zenodo
+record of the article (doi:10.5281/zenodo.25205821).

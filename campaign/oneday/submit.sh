@@ -10,7 +10,7 @@ set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/config.sh"
 FAMILY=${1:?family}; WORKERS=${2:-1}; SLOTS=${3:-1}; TIME=${4:-04:30:00}
-PARTITION=${PART:-$PARTITION}; GRES=${GPU:-$GRES}; ACCOUNT=${ACCT:-$ACCOUNT}   # e.g. ACCT=torch_pr_1342_courant PART=h200_courant GPU=gpu:h200:1 ./submit.sh FAMILY ...
+PARTITION=${PART:-$PARTITION}; GRES=${GPU:-$GRES}; ACCOUNT=${ACCT:-$ACCOUNT}   # e.g. ACCT=SLURM_ACCOUNT PART=h200_courant GPU=gpu:h200:1 ./submit.sh FAMILY ...
 grep -q "^$FAMILY	" "$HERE/manifest.tsv" || { echo "no family $FAMILY in manifest.tsv"; exit 1; }
 mkdir -p "$RUNROOT/logs"
 # shellcheck disable=SC2086

@@ -118,6 +118,6 @@ def compact(root):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=Path('/scratch/mo2273/dn/v2/cpu'))
+    parser.add_argument('--root', type=Path, default=Path('$SCRATCH/dn/v2/cpu'))
     args = parser.parse_args()
     compact(args.root)

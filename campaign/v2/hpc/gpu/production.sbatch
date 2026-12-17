@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=dn_v2_gpu_prod
-#SBATCH --account=torch_pr_1342_courant
+#SBATCH --account=SLURM_ACCOUNT
 #SBATCH --partition=h200_courant
 #SBATCH --gres=gpu:h200:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=05:30:00
 #SBATCH --signal=B:USR1@90
-#SBATCH --output=/scratch/mo2273/dn/v2/logs/gpu_prod_%j.log
+#SBATCH --output=$SCRATCH/dn/v2/logs/gpu_prod_%j.log
 set -euo pipefail
 FAMILY="${1:?Pass orientation, flagship_bulk, or near_voter}"
-TASKROOT="${TASKROOT:-/scratch/mo2273/dn/v2}"
+TASKROOT="${TASKROOT:-$SCRATCH/dn/v2}"
 IMG="${IMG:-/share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif}"
 GPU_SOURCE="$TASKROOT/campaign/v2/hpc/gpu"
 export BUILD_DIR="$TASKROOT/gpu/builds/$SLURM_JOB_ID"
@@ -19,7 +19,7 @@ mkdir -p "$BUILD_DIR" "$TASKROOT/gpu/workers/$SLURM_JOB_ID"
 nvidia-smi --query-gpu=name,uuid,driver_version --format=csv
 apptainer exec --nv --bind /scratch,/home "$IMG" bash "$GPU_SOURCE/build.sh"
 apptainer exec --nv --bind /scratch,/home "$IMG" python3 "$GPU_SOURCE/validate.py" \
-  --cpu /scratch/mo2273/dn/bin2/dnsim_v15 --gpu "$BUILD_DIR/dnsim_gpu" \
+  --cpu $SCRATCH/dn/bin2/dnsim_v15 --gpu "$BUILD_DIR/dnsim_gpu" \
   --work "$TASKROOT/gpu/workers/$SLURM_JOB_ID/validation"
 printf 'PRODUCTION_VALIDATION_PASSED\n'
 exec apptainer exec --nv --bind /scratch,/home "$IMG" python3 "${DNSIM_RUNNER:-$GPU_SOURCE/production_runner_v2.py}" \

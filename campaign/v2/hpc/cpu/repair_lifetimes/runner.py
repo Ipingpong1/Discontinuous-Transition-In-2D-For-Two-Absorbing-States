@@ -4,9 +4,9 @@ from datetime import datetime,timezone
 import hashlib,json,os,signal,subprocess,sys,threading,time
 from pathlib import Path
 
-ROOT=Path("/home/mo2273/dn_v2_stage/cpu/repair_lifetimes")
+ROOT=Path("$HOME/dn_v2_stage/cpu/repair_lifetimes")
 DEADLINE=datetime(2026,11,3,11,25,tzinfo=timezone.utc).timestamp()
-BIN="/scratch/mo2273/dn/bin2/dnsim_v15"
+BIN="$SCRATCH/dn/bin2/dnsim_v15"
 lock=threading.Lock()
 
 def record(path,obj):

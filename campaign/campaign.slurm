@@ -1,11 +1,11 @@
 #!/bin/bash
 #SBATCH -J dn-camp
-#SBATCH -A torch_pr_1342_general
+#SBATCH -A SLURM_ACCOUNT
 #SBATCH -p cs
 #SBATCH -c 16
 #SBATCH --mem=8G
 #SBATCH -t 04:00:00
-#SBATCH -o /home/mo2273/dn/logs/%x_%A_%a.log
+#SBATCH -o $HOME/dn/logs/%x_%A_%a.log
 # One shard of an experiment per array task (16 single-threaded runs at a time).
 #   sbatch --array=0-$((NSHARDS-1)) --export=ALL,EXP=E1_front campaign.slurm
 # Resubmitting the same array resumes unfinished runs from their checkpoints.

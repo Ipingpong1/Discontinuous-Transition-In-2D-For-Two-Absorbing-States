@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Round-2 run lists (2026-10-31): the experiments left open by the referee round, for dnsim v1.5.
 
-    python3 make_tasks2.py --root /scratch/mo2273/dn --stage STAGE_DIR [--only R2_orient ...]
+    python3 make_tasks2.py --root $SCRATCH/dn --stage STAGE_DIR [--only R2_orient ...]
 
 Writes STAGE_DIR/runs/<EXP>/tasks/shard_NNN.txt (lines "<out prefix>\t<dnsim args>", absolute paths
 under --root, i.e. as seen on Torch) and manifest.tsv, in the format of campaign/run_shard.sh.
@@ -28,7 +28,7 @@ import zlib
 MODEL = "--rule B3678/S34678"
 QS = {0.1: 0.03680, 0.5: 0.04596, 0.9: 0.01194}      # Table I
 QS_E16 = 0.0459                                        # the E16_wall / E14_drop05 placement value
-ROOT = "/scratch/mo2273/dn"
+ROOT = "$SCRATCH/dn"
 
 
 def q_str(q, digits=7):

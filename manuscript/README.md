@@ -34,7 +34,7 @@ compiles main and supplement alternately, twice, because each cites labels of th
 - `figure_data/`: the reduced tables each figure is drawn from, with provenance records.
 - `fig_*.py`: one script per figure. Without options a script plots from `figure_data/`.
   With `--copy` or `--rebuild` it first refreshes `figure_data/` from the campaign
-  folders under `~/Desktop/dn/campaign`.
+  folders under `campaign`.
 - `tools/v3_figs/`: the plotting code of the V3 manuscript (formerly `paper/v3/figs`),
   24 scripts copied verbatim. Eleven figures of the text are unchanged V3 figures and
   are made by these scripts: `fig_bulk05`, `fig_drop`, `fig_drop2`, `fig_gpu_bulk`,

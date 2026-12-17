@@ -17,8 +17,8 @@ from collections import defaultdict
 
 import numpy as np
 
-sys.path.insert(0, "/home/mo2273/Desktop/dn/campaign")
-sys.path.insert(0, "/scratch/mo2273/dn/campaign2")
+sys.path.insert(0, "campaign")
+sys.path.insert(0, "$SCRATCH/dn/campaign2")
 import wall  # noqa: E402
 
 NAME = re.compile(r"p0\.5_a0\.5_j2_q([\d.]+)_Lx(\d+)_Ly(\d+)_s(\d+)$")

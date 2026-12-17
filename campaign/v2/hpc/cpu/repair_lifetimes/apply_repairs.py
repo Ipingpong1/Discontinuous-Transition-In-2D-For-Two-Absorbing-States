@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 import argparse, hashlib, json, math, re, tarfile
 
-ROOT = Path('/home/mo2273/dn_v2_stage/cpu/repair_lifetimes')
+ROOT = Path('$HOME/dn_v2_stage/cpu/repair_lifetimes')
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--apply', action='store_true')
 args = parser.parse_args()

@@ -2,22 +2,22 @@
   "description": "Row subsets (p = 0.5) of existing reduced tables for fig_active_branch.py; no new simulations.",
   "sources": [
     {
-      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/bulk/runs.csv",
+      "path": "campaign/v2/results/bulk/runs.csv",
       "sha256": "9c3caea6bc248b7fec4956dbcba41e2848ddc555df79adf3ee68deb2c2f56051",
       "selection": "p == 0.5 and done"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/gpu/bulk_runs.csv",
+      "path": "campaign/v2/results/gpu/bulk_runs.csv",
       "sha256": "02608fc906b412e6f8d458b7543d655d5c522ebfdcbcd99268e5e8efd4f06f55",
       "selection": "p == 0.5 and done"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/drop_fronts/points.csv",
+      "path": "campaign/v2/results/drop_fronts/points.csv",
       "sha256": "85a606c87b352294efc24a4276507a90bc31bcb908a338e40ad9bf43b05e14b6",
       "selection": "p == 0.5, threshold 0.3, envelope estimator, t0 = 2000"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/campaign/firstorder/oz_late.json",
+      "path": "campaign/firstorder/oz_late.json",
       "sha256": "dafe344c99f5e6dff2f8202895f03ef8836341d86372014ada270f0c5bdafeb6",
       "selection": "verbatim copy; used: chi and xi (mean and standard error over runs) of the stationary rows L = 8192: q = 0.04592, 0.04594, 0.04596, 0.04598, 0.04600; L = 16384: q = 0.04592, 0.04596"
     }
