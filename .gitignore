@@ -57,3 +57,9 @@ __pycache__/
 *.tar.gz
 *.tar.zst
 .DS_Store
+
+# Zenodo deposit staging: track the tooling, keep the staged data local
+/_deposit/*
+!/_deposit/tools/
+!/_deposit/README_core_record.md
+.directory

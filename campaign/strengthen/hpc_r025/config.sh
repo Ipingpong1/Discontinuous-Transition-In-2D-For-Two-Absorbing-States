@@ -1,0 +1,10 @@
+# Cluster settings for the r = 1/4 large-lattice series (Torch).  Edit here only; every script reads this file.
+ACCOUNT=torch_pr_1342_courant        # Slurm account of the GPU jobs
+PARTITION=h200_courant               # GPU partition
+GRES=gpu:h200:1                      # one GPU per worker
+CUDA_ARCH=90                         # nvcc -gencode architecture of that GPU
+IMG=/share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif   # apptainer image (gcc, nvcc, python3 + numpy)
+CODE=/scratch/mo2273/dn_r025/code    # this folder on the cluster (written by push.sh); /home is at its file-count quota
+RUNROOT=/scratch/mo2273/dn_r025      # outputs: out/, claims/, logs/
+REMOTE=torch                         # ssh alias of the cluster on the workstation (push.sh, sync.sh)
+SOURCE_SHA256=dd56be11b1e7865b52ec4607432eb5733f2306b4a714312690df801793f22784   # campaign/round2/dnsim.c (v1.5)

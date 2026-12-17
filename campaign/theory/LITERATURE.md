@@ -162,3 +162,55 @@ marked.
   - Rigorous results say nothing about Θ₃ < 0 beyond low-density extinction.
 - **Still unread:** Cox & Durrett 1991 (book chapter; not online). Cox–Merle–Perkins 2010 and
   Sturm–Swart 2008 are downloaded but unread; low priority.
+
+# Literature check (11-20): is there a prior discontinuous Z2 absorbing transition in 2D?
+
+Method: all papers citing 17 key references (Dornic 2001, Al Hammal 2005, Vazquez–López 2008,
+Droz–Ferreira–Lipowski 2003, Lipowski–Droz 2002, Castellano 2009, Rodrigues 2015, Azizi–Pleimling
+2020, Lee–Vojta 2011, Russell–Blythe 2011, Castellano–Pastor-Satorras 2012, Molofsky 1999,
+Schweitzer–Behera 2009, Bagnoli 2001, Hinrichsen 1997, de Oliveira–da Luz–Fiore 2015, Canet
+2005) were pulled from OpenAlex (1111 distinct papers) and their titles and abstracts filtered
+for discontinuous / first-order / bistable / hysteresis / tricritical; plus arXiv and web
+keyword searches. Abstracts were read for 20 candidates, full text (ar5iv) for four. Papers
+that cite none of the 17 are not covered by the citation sweep.
+
+- **Nothing found that reports a discontinuous active–absorbing transition for exactly two
+  symmetric absorbing states in 2D established by coexistence (fronts, stationarity at the
+  reversal, nucleation).** Rodrigues et al. 2015 remains the only direct claim, by a
+  magnetization jump.
+- **Not in refs.bib, should be considered for citation:**
+  - Naming game on the 2D square lattice: Crokidakis & Brigatti, J. Stat. Mech. P01019 (2015),
+    arXiv:1412.2994; Brigatti & Hernández, PRE 94, 052308 (2016), arXiv:1609.02869; Neto &
+    Brigatti, PRE 101, 022112 (2020), arXiv:1911.07294. Discontinuous transition between an
+    absorbing consensus state and an active fragmented state. Unbounded number of words, "a
+    large number of possible different absorbing states" (so the Lipowski–Droz q >= 3 side, not
+    Z2). Evidence: finite-size scaling of the largest-cluster moments with exponents equal to
+    d, pseudo-transition shifting as L^-2, one bimodal histogram; L = 20–60 (100 with
+    disorder). No fronts, correlation length, nucleation or lifetimes. Brigatti & Hernández:
+    "simulations on larger systems should be realized". Crokidakis & Brigatti contrast their
+    model explicitly with the generalized-voter class of two symmetric absorbing states.
+  - Krause, Böttcher & Bornholdt, PRE 85, 031126 (2012), arXiv:1212.4782: the 2D kinetic Ising
+    model without bulk noise (the Dornic representative). "A discontinuous phase transition
+    with critical behavior as typical for continuous phase transitions": discontinuous means
+    the magnetization jump of the generalized-voter transition itself. Useful support for the
+    distinction the draft draws against Rodrigues' criterion.
+  - Saif & Gade, J. Stat. Mech. P07023 (2009): spatial prisoner's dilemma with a fraction p of
+    sites updated per step; a first-order transition out of the all-defector absorbing state as
+    a function of p. Not Z2, but a precedent for the order of a 2D absorbing transition
+    depending on update synchrony (Sec. V of the draft).
+  - Llabrés, San Miguel & Toral, PRR 8, 013015 (2026), arXiv:2505.11358 (already noted above,
+    not in refs.bib): several nonlinear voter models with symmetric absorbing states mapped to
+    a canonical model, "confirm that they exhibit a Generalized Voter transition"; the
+    discontinuous line needs noise that removes the absorbing states.
+  - Park, PRE 85, 041140 (2012) and J. Stat. Mech. P10009 (2015); Nam et al., J. Stat. Mech.
+    L06001 (2011), P08011 (2014): 2D interacting monomer(-dimer) models with two symmetric
+    absorbing states; two nearby continuous transitions (Ising or disputed non-Ising, then DP).
+    No discontinuous transition. Further examples of the split scenario.
+- **Checked and not relevant to the claim:** symbiotic contact process (one absorbing state;
+  discontinuous only on complete/random graphs), contact process with sublattice symmetry
+  breaking (one absorbing state), noisy q-voter / threshold models (no absorbing states, mostly
+  complete graphs), arXiv:2610.18506 (higher-order social dilemmas: first-order region in mean
+  field, DP on the 2D triangular lattice), Szolnoki-type alliance models (already cited class).
+- **Wording consequence:** "first" is defensible only in the precise form (two symmetric
+  absorbing states, 2D, shown by coexistence rather than a magnetization or cluster-size jump),
+  and the naming-game papers must be cited next to Lipowski–Droz.
