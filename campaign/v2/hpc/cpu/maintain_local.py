@@ -8,13 +8,13 @@ ROOT = Path(__file__).resolve().parents[4]
 DEADLINE = datetime(2026, 11, 3, 11, 26, tzinfo=timezone.utc).timestamp()
 LOG = ROOT/'reports/v2/hpc/cpu_maintenance.jsonl'
 commands = [
-    ['ssh', 'torch', 'python3', '/home/mo2273/dn_v2_stage/cpu/compact_completed.py',
-     '--root', '/home/mo2273/dn_v2_stage/cpu/confirm8m'],
-    ['ssh', 'torch', 'python3', '/home/mo2273/dn_v2_stage/cpu/compact_completed.py'],
+    ['ssh', 'torch', 'python3', '$HOME/dn_v2_stage/cpu/compact_completed.py',
+     '--root', '$HOME/dn_v2_stage/cpu/confirm8m'],
+    ['ssh', 'torch', 'python3', '$HOME/dn_v2_stage/cpu/compact_completed.py'],
     ['rsync', '-a', '--include=*/', '--include=*.txt', '--exclude=*',
-     'torch:/home/mo2273/dn_v2_stage/cpu/out/', str(ROOT/'data/v2/cpu/')+'/'],
+     'torch:$HOME/dn_v2_stage/cpu/out/', str(ROOT/'data/v2/cpu/')+'/'],
     ['rsync', '-a', '--include=*/', '--include=*.txt', '--exclude=*',
-     'torch:/home/mo2273/dn_v2_stage/cpu/confirm8m/out/', str(ROOT/'data/v2/cpu/confirm8m/')+'/'],
+     'torch:$HOME/dn_v2_stage/cpu/confirm8m/out/', str(ROOT/'data/v2/cpu/confirm8m/')+'/'],
     ['python3', '-m', 'campaign.v2.analysis.cpu_lifetimes'],
     ['python3', '-m', 'campaign.v2.analysis.seed_tails'],
 ]

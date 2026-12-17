@@ -182,7 +182,7 @@
   ],
   "checkpoints": [
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep01.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep01.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -192,7 +192,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep01.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep01.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -202,7 +202,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep01.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep01.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -212,7 +212,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep01.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep01.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -222,7 +222,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep02.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep02.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -232,7 +232,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep02.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep02.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -242,7 +242,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep02.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep02.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -252,7 +252,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep02.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep02.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -262,7 +262,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep03.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep03.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -272,7 +272,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep03.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep03.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -282,7 +282,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep03.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep03.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -292,7 +292,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep03.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep03.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -302,7 +302,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep04.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep04.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -312,7 +312,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep04.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep04.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -322,7 +322,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep04.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep04.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -332,7 +332,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep04.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep04.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -342,7 +342,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep05.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep05.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -352,7 +352,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep05.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep05.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -362,7 +362,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep05.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep05.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -372,7 +372,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep05.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep05.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -382,7 +382,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep06.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep06.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -392,7 +392,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep06.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep06.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -402,7 +402,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep06.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep06.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -412,7 +412,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep06.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep06.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -422,7 +422,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep07.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep07.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -432,7 +432,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep07.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep07.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -442,7 +442,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep07.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep07.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -452,7 +452,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep07.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep07.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -462,7 +462,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep08.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep08.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -472,7 +472,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep08.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep08.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -482,7 +482,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep08.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep08.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -492,7 +492,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep08.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep08.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -502,7 +502,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep09.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep09.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -512,7 +512,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep09.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep09.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -522,7 +522,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep09.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep09.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -532,7 +532,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep09.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep09.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -542,7 +542,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep10.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep10.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -552,7 +552,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep10.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep10.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -562,7 +562,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep10.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep10.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -572,7 +572,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep10.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep10.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -582,7 +582,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep11.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep11.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -592,7 +592,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep11.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep11.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -602,7 +602,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep11.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep11.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -612,7 +612,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep11.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep11.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -622,7 +622,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep12.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep12.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -632,7 +632,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep12.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep12.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -642,7 +642,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep12.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep12.ckpt",
       "bytes": 4640,
       "header": [
         192,
@@ -652,7 +652,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep12.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep12.ckpt",
       "bytes": 8224,
       "header": [
         256,
@@ -662,7 +662,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep13.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L64_rep13.ckpt",
       "bytes": 544,
       "header": [
         64,
@@ -672,7 +672,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep13.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L128_rep13.ckpt",
       "bytes": 2080,
       "header": [
         128,
@@ -682,7 +682,7 @@
       "valid": true
     },
     {
-      "path": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep13.ckpt",
+      "path": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep13.ckpt",
       "bytes": 4640,
       "header": [
         192,

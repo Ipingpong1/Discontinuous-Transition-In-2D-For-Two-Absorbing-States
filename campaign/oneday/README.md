@@ -1,13 +1,12 @@
 # One more cluster day (2026-12-09)
 
-Experiments 1 and 2 of the Claude Doc "Day & Night: one more cluster day"
-(https://claude.ai/artifact/8CCEC7ud3LmiASfeive3q9). Matias approved experiments 1 and 2 on 2026-12-09
+Experiments 1 and 2 of the Claude Doc "Day & Night: one more cluster day" (private). Matias approved experiments 1 and 2 on 2026-12-09
 (project chat, 19:57 UTC), to be done by 2026-12-10. Experiment 3 is not run.
 
 Job set: copied from `../final` (runner, worker, reductions, carve, prep_init; unchanged). New here:
 `make_manifest.py` (families and numbers; machinery from `base_manifest.py`, a copy of
-`../final/make_manifest.py`) and `config.sh` (cluster directories `/scratch/mo2273/dn_oneday/{code,run}`,
-sources `fo:` = final states in `/scratch/mo2273/dn_final/run/out`). 1,904 tasks, about 95 H200 GPU-hours
+`../final/make_manifest.py`) and `config.sh` (cluster directories `$SCRATCH/dn_oneday/{code,run}`,
+sources `fo:` = final states in `$SCRATCH/dn_final/run/out`). 1,904 tasks, about 95 H200 GPU-hours
 (about 150 on L40S). Dry run of all 16 families on 512^2 with the CPU build: 98 of 98 complete and reduced;
 flip tables identical to those of `../final` for the same values.
 
@@ -48,7 +47,7 @@ Experiment 2 (flat fronts)
 
 ## Launch record
 
-2026-12-09, 15:10 Eastern. General account (`torch_pr_1342_general`, Matias's choice of 2026-12-01; he did not
+2026-12-09, 15:10 Eastern. General account (`SLURM_ACCOUNT`, Matias's choice of 2026-12-01; he did not
 name another), partition `l40s_public`, fairshare 0.31 at submission. Stage 1:
 
 | Job | Family | Workers | Slots | Limit |
@@ -67,7 +66,7 @@ Stage 2 (sd_C, stw_C) is submitted when the ss families of its condition are com
 
 2026-12-09, 15:20 Eastern: moved to the Courant account at Matias's request (thread, 19:58 UTC). The general
 jobs 26139419 to 26139429 were cancelled (two fb_r1 workers had just started; no run was complete) and the
-same families resubmitted with `ACCT=torch_pr_1342_courant PART=h200_courant GPU=gpu:h200:1`: fb_r1 26139547
+same families resubmitted with `ACCT=SLURM_ACCOUNT PART=h200_courant GPU=gpu:h200:1`: fb_r1 26139547
 (3 workers), fb_p09 26139550 (2), fb_r075 26139554 (3), ss_r1_2048 26139556, ss_r1_4096 26139561, ss_p09_4096
 26139565, ss_p09_8192 26139571 (2), ss_r075_4096 26139576, ss_r075_8192 26139579 (2). Stage 2 goes to Courant too.
 

@@ -63,3 +63,16 @@ __pycache__/
 !/_deposit/tools/
 !/_deposit/README_core_record.md
 .directory
+
+# Internal working notes and side studies: kept on the workstation, not published
+/research_notes/
+/adversaries/
+/campaign/theory/
+/campaign/molofsky_sim/
+/campaign/strip_p099/
+/campaign/rodrigues/
+/campaign/ripple/
+/campaign/synchrony_mechanism/
+/campaign/videos/
+/campaign/round2/NOTES.md
+/campaign/firstorder/local/build/generated_*

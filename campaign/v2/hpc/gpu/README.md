@@ -44,12 +44,12 @@ The account's shared scratch quota filled twice, around 06:10 and 06:51 UTC on
 `production_stage.sbatch` and `production_runner_v3.py`. Do not resubmit the old
 batch scripts. The audited staging design uses:
 
-- Code: `/home/mo2273/dn_v2_stage/campaign/v2/hpc/gpu`.
+- Code: `$HOME/dn_v2_stage/campaign/v2/hpc/gpu`.
 - Active simulation files: the job's node-local `SLURM_TMPDIR`.
-- Atomic completed archives: `/home/mo2273/dn_v2_stage/gpu/bundles/FAMILY/TASK.tar.gz`.
+- Atomic completed archives: `$HOME/dn_v2_stage/gpu/bundles/FAMILY/TASK.tar.gz`.
 - Resumable archives: the separate `checkpoints/FAMILY/TASK.tar.gz` tree.
 - Worker provenance, validation archive and utilization: `workers/JOB/`.
-- Frozen pre-recovery inputs: `/scratch/mo2273/dn/v2/gpu/runs/`.
+- Frozen pre-recovery inputs: `$SCRATCH/dn/v2/gpu/runs/`.
 
 `storage_stage.py` verifies manifest headers, scheduled text/profile records,
 global counts and checkpoint dimensions/times before resume. A damaged prefix

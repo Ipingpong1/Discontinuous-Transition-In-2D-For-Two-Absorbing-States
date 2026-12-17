@@ -2,31 +2,31 @@
   "description": "Existing series extracted for a two-panel main-text figure; no new simulations or new statistical estimators.",
   "source_inputs": [
     {
-      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/gpu/bulk_curves.csv",
+      "path": "campaign/v2/results/gpu/bulk_curves.csv",
       "sha256": "57bd171c3fb736fd9b1511855e117113f55f231281a62841a451bef55e4172c5"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/campaign/v2/results/bulk/runs.csv",
+      "path": "campaign/v2/results/bulk/runs.csv",
       "sha256": "9c3caea6bc248b7fec4956dbcba41e2848ddc555df79adf3ee68deb2c2f56051"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/paper/v3/figs/fig_gpu_v2.py",
+      "path": "paper/v3/figs/fig_gpu_v2.py",
       "sha256": "180423b61a6cd1887b27042799e733c196445a372678aef4d07f647f41c84653"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/paper/v3/figs/fig_bulk05.py",
+      "path": "paper/v3/figs/fig_bulk05.py",
       "sha256": "d7a9098cdd5501ff6d99f1640c0ffe2af06983a32354c515851234c64d06c5f9"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.043605_L2048_s1.txt",
+      "path": "data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.043605_L2048_s1.txt",
       "sha256": "9af8e5e2e16a3d412a767b607c3eab0d2d5ca2990da9bfb93b044ab16b244e47"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.044982_L2048_s1.txt",
+      "path": "data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.044982_L2048_s1.txt",
       "sha256": "e95f28d91f79a1c387b1ab7ed5caa4850aaff0decdb71c942a81f13bcf314acd"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.045441_L2048_s1.txt",
+      "path": "data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.045441_L2048_s1.txt",
       "sha256": "3c090f044395bfd9e9c3f76c7b86acc3907d59c31e8ec1e6549602d7431d9754"
     }
   ],
@@ -63,7 +63,7 @@
       {
         "q": 0.043605,
         "run": "p0.5_a0.5_j2_q0.043605_L2048_s1",
-        "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.043605_L2048_s1.txt",
+        "path": "data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.043605_L2048_s1.txt",
         "seed": 133761608911,
         "horizon": 300000,
         "n_rows": 697,
@@ -72,7 +72,7 @@
       {
         "q": 0.044982,
         "run": "p0.5_a0.5_j2_q0.044982_L2048_s1",
-        "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.044982_L2048_s1.txt",
+        "path": "data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.044982_L2048_s1.txt",
         "seed": 135076007898,
         "horizon": 300000,
         "n_rows": 697,
@@ -81,7 +81,7 @@
       {
         "q": 0.045441,
         "run": "p0.5_a0.5_j2_q0.045441_L2048_s1",
-        "path": "/home/mo2273/Desktop/dn/data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.045441_L2048_s1.txt",
+        "path": "data/runs/E13_bulk05/out/p0.5_a0.5_j2_q0.045441_L2048_s1.txt",
         "seed": 136654405237,
         "horizon": 300000,
         "n_rows": 697,

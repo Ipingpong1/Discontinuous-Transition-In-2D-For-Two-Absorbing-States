@@ -36,12 +36,12 @@ and the critical radius of absorbing holes.
   likelihood fits against L and q; `life_fits.json`).
 - `droplets.py`: absorbed regions in a final lattice state (checkpoint), with block-density maps.
 - `cpu/`: CPU job set, copied from `../rodrigues/hpc` (`push.sh CAMPAIGN...`, on the cluster
-  `submit.sh CPUS TIME CAMPAIGN...`, `sync.sh CAMPAIGN...`). Account `torch_pr_1342_general`,
-  partition `cs`, cluster root `/scratch/mo2273/dn_fo`.
+  `submit.sh CPUS TIME CAMPAIGN...`, `sync.sh CAMPAIGN...`). Account `SLURM_ACCOUNT`,
+  partition `cs`, cluster root `$SCRATCH/dn_fo`.
 - `gpu/`: GPU job set, copied from `../strengthen/hpc_r025` with a new `make_manifest.py`, the
-  rule check for the r = 1 flip table, and its own directories (`/scratch/mo2273/dn_fo/gpu_code`,
-  `/scratch/mo2273/dn_fo/gpu`). `reduce.py` and `analyze_oz.py` were adapted on 2026-11-21 (see the results of test 1). Account
-  `torch_pr_1342_courant`, partition `h200_courant`.
+  rule check for the r = 1 flip table, and its own directories (`$SCRATCH/dn_fo/gpu_code`,
+  `$SCRATCH/dn_fo/gpu`). `reduce.py` and `analyze_oz.py` were adapted on 2026-11-21 (see the results of test 1). Account
+  `SLURM_ACCOUNT`, partition `h200_courant`.
 - Run names: `<family>_r1_q<q>_L<L>_s<i>` (GPU), `life_q<q>_L<L>_s<i>` (CPU).
 
 ## Checks before submission (workstation)
@@ -319,8 +319,8 @@ and above q* droplets of every size shrink.  At a continuous transition there is
 
 - Cluster batch `gpu2/` (copy of the job set `gpu/` with initial states written inside the job by
   `prep_init.py` and the reduction `reduce_chain.py` = block maps of 32 x 32 sites, then
-  `reduce_snap.py`); code in `/scratch/mo2273/dn_fo/gpu_code2`, outputs in
-  `/scratch/mo2273/dn_fo/gpu2`; dry run of the whole flow on the workstation at L = 8192 passed.
+  `reduce_snap.py`); code in `$SCRATCH/dn_fo/gpu_code2`, outputs in
+  `$SCRATCH/dn_fo/gpu2`; dry run of the whole flow on the workstation at L = 8192 passed.
   Families (16384^2 sites, initial states from the series `seeds_L16384`):
   `dropbig`  discs of radius 2000, 3000 (four per lattice), 4000, 5000 (two) at q = 0.04593, and
              3000 at q = 0.04594; 5e6 steps;
@@ -334,7 +334,7 @@ and above q* droplets of every size shrink.  At a continuous transition there is
 | 23991780_[1-2] | `dropbig`, 5 runs | 2:30 h each | both started 14:28; family complete and reduced 16:28 |
 | 23991782_[1-3] | `quench`, 14 runs | 4:30 h each | started 14:29, 14:29, 14:38; all 14 runs complete 18:07, last reduction 18:40; no job of this series is left in the queue |
 
-Account `torch_pr_1342_courant`, partition `h200_courant`, one GPU each (at most 18.5 GPU hours).
+Account `SLURM_ACCOUNT`, partition `h200_courant`, one GPU each (at most 18.5 GPU hours).
 No CPU job was submitted (the general account has the lowest fairshare, 0.23).
 
 ### Results (tables written by `drop/report.py`)
@@ -599,4 +599,4 @@ and the Avrami exponent of the droplet area fraction.
 
 ## Storage
 
-Cluster: `/scratch/mo2273/dn_fo` holds 3.3 GB: the first series (2.1 GB) and `gpu2/` (time series, block maps, reduced correlations and final checkpoints of the 19 runs of the second series; snapshots and initial states were deleted after reduction).  Workstation: `gpu/out` 175 MB, `lifeA`-`lifeC` 142 MB, `drop/out` 1.1 GB (55 runs: time series, block maps, final checkpoints), `drop/ckpt` 385 MB (the 48 stationary states used as initial states; copies of cluster files), `gpu2/out` 0.6 GB, `local/build` 7 MB.  Nothing is committed to git.
+Cluster: `$SCRATCH/dn_fo` holds 3.3 GB: the first series (2.1 GB) and `gpu2/` (time series, block maps, reduced correlations and final checkpoints of the 19 runs of the second series; snapshots and initial states were deleted after reduction).  Workstation: `gpu/out` 175 MB, `lifeA`-`lifeC` 142 MB, `drop/out` 1.1 GB (55 runs: time series, block maps, final checkpoints), `drop/ckpt` 385 MB (the 48 stationary states used as initial states; copies of cluster files), `gpu2/out` 0.6 GB, `local/build` 7 MB.  Nothing is committed to git.

@@ -1,6 +1,6 @@
 # V2 CPU simulations on Torch
 
-Submitted 2026-11-03 UTC, account `torch_pr_1342_general`, partition `cs`.
+Submitted 2026-11-03 UTC, account `SLURM_ACCOUNT`, partition `cs`.
 
 | Job | Work | Allocation |
 |---|---|---|
@@ -12,8 +12,8 @@ single-threaded simulators. The combined allocation is eight CPUs. The runner
 stops current work at **11:25 UTC** and does not start tasks with less than one
 minute remaining; the outer deadline is 11:30 UTC. Checkpoints survive timeout.
 
-Remote root: `/scratch/mo2273/dn/v2/cpu`.
-The existing binary `/scratch/mo2273/dn/bin2/dnsim_v15` is read without modification.
+Remote root: `$SCRATCH/dn/v2/cpu`.
+The existing binary `$SCRATCH/dn/bin2/dnsim_v15` is read without modification.
 Its SHA256 and every command are recorded in `manifest.json` and job events.
 
 ## Planned measurements
@@ -36,7 +36,7 @@ This avoids sharing the low RNG key word in the replica-key construction.
 
 Fetch compact outputs without checkpoints:
 
-    rsync -av --include='*/' --include='*.txt' --include='*.log' --include='*.jsonl' --exclude='*' torch:/scratch/mo2273/dn/v2/cpu/out/ data/v2/cpu/
+    rsync -av --include='*/' --include='*.txt' --include='*.log' --include='*.jsonl' --exclude='*' torch:$SCRATCH/dn/v2/cpu/out/ data/v2/cpu/
 
 The runner's event stream lives in remote `logs/*_events.jsonl`; Slurm logs are
 `logs/*_<jobid>.slurm`. A `# done` record marks a completed simulation. A finite
@@ -102,7 +102,7 @@ against expensive surviving trajectories and is not accepted as final inference.
 The original scientific seeds, binary, and 11:25 UTC deadline are unchanged.
 
 At 07:17 UTC the compacted CPU tree was relocated to
-`/home/mo2273/dn_v2_stage/cpu`; the old scratch path is now a symlink. All 117
+`$HOME/dn_v2_stage/cpu`; the old scratch path is now a symlink. All 117
 files were byte-verified before the switch, and live shard 03 resumed in the
 same process. New jobs 21725907 (four tail workers), 21725908 (three tail workers),
 and 21725909 (four lifetime workers) use home Slurm logs. Tail recovery excludes
@@ -128,7 +128,7 @@ campaign finishes first. Its inference waits for all sixteen shards. The
 original 16M ensemble is supplementary independent replication only if all
 eight of its shards finish. No wall-clock-selected subsets are pooled.
 
-New output root: `/home/mo2273/dn_v2_stage/cpu/confirm8m`; local scientific mirror:
+New output root: `$HOME/dn_v2_stage/cpu/confirm8m`; local scientific mirror:
 `data/v2/cpu/confirm8m/tails`. The common analysis reports both ensembles
 separately, and Fig. voter uses the new 8M only after its complete fixed ensemble
 is available. Until then it retains the explicitly nominal legacy 3M curve.

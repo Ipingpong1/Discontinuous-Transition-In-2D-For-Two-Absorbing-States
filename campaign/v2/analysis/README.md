@@ -121,11 +121,11 @@ Tests: `python3 -m unittest campaign.v2.analysis.test_susceptibility`.
 
 The final scratch snapshot was frozen at 07:05:35 UTC on 2026-11-03. Do not
 copy that source over resumed results. Runner v3 writes on node-local storage
-and publishes atomic task archives under `/home/mo2273/dn_v2_stage/gpu/bundles/`.
+and publishes atomic task archives under `$HOME/dn_v2_stage/gpu/bundles/`.
 Read-only synchronization and local import are:
 
 ```sh
-rsync -a --exclude='*.tmp.*' torch:/home/mo2273/dn_v2_stage/gpu/bundles/ data/v2/gpu/bundles/
+rsync -a --exclude='*.tmp.*' torch:$HOME/dn_v2_stage/gpu/bundles/ data/v2/gpu/bundles/
 python3 -m campaign.v2.analysis.import_gpu_bundles
 ```
 

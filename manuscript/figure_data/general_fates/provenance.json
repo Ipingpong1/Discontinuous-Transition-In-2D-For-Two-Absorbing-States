@@ -2,7 +2,7 @@
  "description": "Reduced inputs of fig_general_fates.py (python3 fig_general_fates.py --rebuild); no new simulations.",
  "sources": [
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/section8/s8_1_growth_law.json",
+   "path": "campaign/final/analysis/section8/s8_1_growth_law.json",
    "sha256": "b2fd2fd37567fcc445373b4d3df377db96001baf51e07055e18f3abfd8c55cb9",
    "extracted": "p09, eta, r075: counts and counts_active (droplets, grown, vanished per g and seeded radius), R50, R50_active, pooled fit of the absorbing droplets"
   }

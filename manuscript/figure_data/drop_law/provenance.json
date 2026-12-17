@@ -2,32 +2,32 @@
  "description": "Reduced inputs of fig_drop_law.py (python3 fig_drop_law.py --rebuild); no new simulations.",
  "sources": [
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/h2_drop_summary.json",
+   "path": "campaign/final/analysis/h2_drop_summary.json",
    "sha256": "6f598d8a743fde509e8cba6c467acbc5897249060d83d95ad62cd1dd278c5534",
    "extracted": "absorbing droplets with a fitted rate and mean radius of at least 200: mean radius and slope of the area"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/h2_drop16_summary.json",
+   "path": "campaign/final/analysis/h2_drop16_summary.json",
    "sha256": "563fd96b72e0ed6df8e61561d00899419b8009e2029eba912729106b6dc4255d",
    "extracted": "absorbing droplets with a fitted rate and mean radius of at least 200: mean radius and slope of the area"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/drop_summary.json",
+   "path": "campaign/firstorder/drop/drop_summary.json",
    "sha256": "be1db0c0ba84e7fac2dc2f7e417bda40fdc8b52f09ab5f2c72148b93b5e6344e",
    "extracted": "`flat`: speed of each cut band (half the slope of its width)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/firstorder/drop/dropbig_summary.json",
+   "path": "campaign/firstorder/drop/dropbig_summary.json",
    "sha256": "5baf309296d1deee26a84a6b0cc7b6727c2813ebaa7dbe1a304e4f301ce9d286",
    "extracted": "`flat`: speed of each cut band (half the slope of its width)"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/final/analysis/section8/s8_1_growth_law.json",
+   "path": "campaign/final/analysis/section8/s8_1_growth_law.json",
    "sha256": "7bb06eb5e966a19a035169623e69f49df7277f34bb302968d6c5eca830033777",
    "extracted": "r1: pooled fit of the absorbing droplets, fits per q, R50 of the droplets and of the active patches"
   },
   {
-   "path": "/home/mo2273/Desktop/dn/campaign/v2/results/gpu/front_points.csv",
+   "path": "campaign/v2/results/gpu/front_points.csv",
    "sha256": "d5b60806f55fdfc30072352b7c0794c8ed48ba4e99bc49c0e103c7a2763044e8",
    "extracted": "rows p = 0.5, L = 8192, T = 2e6, ab = 1-0, threshold = 0.3, estimator = envelope, t0 = 1e6, t1 = 2e6"
   }

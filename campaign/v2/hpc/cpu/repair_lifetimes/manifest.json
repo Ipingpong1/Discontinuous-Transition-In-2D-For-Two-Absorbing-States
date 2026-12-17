@@ -1,7 +1,7 @@
 {
   "created_utc": "2026-11-03T08:18:28.454307+00:00",
   "deadline_utc": "2026-11-03T11:25:00Z",
-  "binary": "/scratch/mo2273/dn/bin2/dnsim_v15",
+  "binary": "$SCRATCH/dn/bin2/dnsim_v15",
   "binary_sha256": "df9d61bb4229e50607c2e12261f1df7bf1207c621972c6ec8709646ca37c0f05",
   "container": "/share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif",
   "cpus_per_job": 4,
@@ -14,9 +14,9 @@
         "name": "life_q0.046359_L192_rep12",
         "kind": "lifetimes",
         "seed": 2568893655707418671,
-        "output": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep12.txt",
-        "log": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep12.log",
-        "checkpoint": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep12.ckpt",
+        "output": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep12.txt",
+        "log": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep12.log",
+        "checkpoint": "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep12.ckpt",
         "args": [
           "--L",
           "192",
@@ -38,9 +38,9 @@
           "--seed",
           "2568893655707418671",
           "--out",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep12.txt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep12.txt",
           "--ckpt",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep12.ckpt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep12.ckpt",
           "--ckpt-every",
           "100000",
           "--resume"
@@ -51,16 +51,16 @@
         "alpha": 0.5,
         "q": 0.046359,
         "replicate": 12,
-        "original_output": "/scratch/mo2273/dn/v2/cpu/out/lifetimes/life_q0.046359_L192_rep12.txt",
-        "original_checkpoint": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep12.ckpt"
+        "original_output": "$SCRATCH/dn/v2/cpu/out/lifetimes/life_q0.046359_L192_rep12.txt",
+        "original_checkpoint": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep12.ckpt"
       },
       {
         "name": "life_q0.046359_L256_rep12",
         "kind": "lifetimes",
         "seed": 6529025756577792048,
-        "output": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep12.txt",
-        "log": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep12.log",
-        "checkpoint": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep12.ckpt",
+        "output": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep12.txt",
+        "log": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep12.log",
+        "checkpoint": "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep12.ckpt",
         "args": [
           "--L",
           "256",
@@ -82,9 +82,9 @@
           "--seed",
           "6529025756577792048",
           "--out",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep12.txt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep12.txt",
           "--ckpt",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep12.ckpt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep12.ckpt",
           "--ckpt-every",
           "100000",
           "--resume"
@@ -95,16 +95,16 @@
         "alpha": 0.5,
         "q": 0.046359,
         "replicate": 12,
-        "original_output": "/scratch/mo2273/dn/v2/cpu/out/lifetimes/life_q0.046359_L256_rep12.txt",
-        "original_checkpoint": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep12.ckpt"
+        "original_output": "$SCRATCH/dn/v2/cpu/out/lifetimes/life_q0.046359_L256_rep12.txt",
+        "original_checkpoint": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep12.ckpt"
       },
       {
         "name": "life_q0.046359_L192_rep13",
         "kind": "lifetimes",
         "seed": 4877920902134759475,
-        "output": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep13.txt",
-        "log": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep13.log",
-        "checkpoint": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep13.ckpt",
+        "output": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep13.txt",
+        "log": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep13.log",
+        "checkpoint": "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep13.ckpt",
         "args": [
           "--L",
           "192",
@@ -126,9 +126,9 @@
           "--seed",
           "4877920902134759475",
           "--out",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep13.txt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep13.txt",
           "--ckpt",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep13.ckpt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep13.ckpt",
           "--ckpt-every",
           "100000",
           "--resume"
@@ -139,16 +139,16 @@
         "alpha": 0.5,
         "q": 0.046359,
         "replicate": 13,
-        "original_output": "/scratch/mo2273/dn/v2/cpu/out/lifetimes/life_q0.046359_L192_rep13.txt",
-        "original_checkpoint": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep13.ckpt"
+        "original_output": "$SCRATCH/dn/v2/cpu/out/lifetimes/life_q0.046359_L192_rep13.txt",
+        "original_checkpoint": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep13.ckpt"
       },
       {
         "name": "life_q0.046359_L256_rep14",
         "kind": "lifetimes",
         "seed": 13929735121800396856,
-        "output": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep14.txt",
-        "log": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep14.log",
-        "checkpoint": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep14.ckpt",
+        "output": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep14.txt",
+        "log": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep14.log",
+        "checkpoint": "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep14.ckpt",
         "args": [
           "--L",
           "256",
@@ -170,9 +170,9 @@
           "--seed",
           "13929735121800396856",
           "--out",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep14.txt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep14.txt",
           "--ckpt",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep14.ckpt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep14.ckpt",
           "--ckpt-every",
           "100000",
           "--resume"
@@ -183,16 +183,16 @@
         "alpha": 0.5,
         "q": 0.046359,
         "replicate": 14,
-        "original_output": "/scratch/mo2273/dn/v2/cpu/out/lifetimes/life_q0.046359_L256_rep14.txt",
-        "original_checkpoint": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep14.ckpt"
+        "original_output": "$SCRATCH/dn/v2/cpu/out/lifetimes/life_q0.046359_L256_rep14.txt",
+        "original_checkpoint": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep14.ckpt"
       },
       {
         "name": "life_q0.046359_L192_rep15",
         "kind": "lifetimes",
         "seed": 8451829542086115387,
-        "output": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep15.txt",
-        "log": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep15.log",
-        "checkpoint": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep15.ckpt",
+        "output": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep15.txt",
+        "log": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep15.log",
+        "checkpoint": "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep15.ckpt",
         "args": [
           "--L",
           "192",
@@ -214,9 +214,9 @@
           "--seed",
           "8451829542086115387",
           "--out",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep15.txt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep15.txt",
           "--ckpt",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep15.ckpt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep15.ckpt",
           "--ckpt-every",
           "100000",
           "--resume"
@@ -227,16 +227,16 @@
         "alpha": 0.5,
         "q": 0.046359,
         "replicate": 15,
-        "original_output": "/scratch/mo2273/dn/v2/cpu/out/lifetimes/life_q0.046359_L192_rep15.txt",
-        "original_checkpoint": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep15.ckpt"
+        "original_output": "$SCRATCH/dn/v2/cpu/out/lifetimes/life_q0.046359_L192_rep15.txt",
+        "original_checkpoint": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep15.ckpt"
       },
       {
         "name": "life_q0.046359_L256_rep15",
         "kind": "lifetimes",
         "seed": 4258829614416265276,
-        "output": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep15.txt",
-        "log": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep15.log",
-        "checkpoint": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep15.ckpt",
+        "output": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep15.txt",
+        "log": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep15.log",
+        "checkpoint": "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep15.ckpt",
         "args": [
           "--L",
           "256",
@@ -258,9 +258,9 @@
           "--seed",
           "4258829614416265276",
           "--out",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep15.txt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L256_rep15.txt",
           "--ckpt",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep15.ckpt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L256_rep15.ckpt",
           "--ckpt-every",
           "100000",
           "--resume"
@@ -271,16 +271,16 @@
         "alpha": 0.5,
         "q": 0.046359,
         "replicate": 15,
-        "original_output": "/scratch/mo2273/dn/v2/cpu/out/lifetimes/life_q0.046359_L256_rep15.txt",
-        "original_checkpoint": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep15.ckpt"
+        "original_output": "$SCRATCH/dn/v2/cpu/out/lifetimes/life_q0.046359_L256_rep15.txt",
+        "original_checkpoint": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L256_rep15.ckpt"
       },
       {
         "name": "life_q0.046359_L192_rep16",
         "kind": "lifetimes",
         "seed": 11452555932889907263,
-        "output": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep16.txt",
-        "log": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep16.log",
-        "checkpoint": "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep16.ckpt",
+        "output": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep16.txt",
+        "log": "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep16.log",
+        "checkpoint": "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep16.ckpt",
         "args": [
           "--L",
           "192",
@@ -302,9 +302,9 @@
           "--seed",
           "11452555932889907263",
           "--out",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep16.txt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/out/lifetimes/life_q0.046359_L192_rep16.txt",
           "--ckpt",
-          "/home/mo2273/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep16.ckpt",
+          "$HOME/dn_v2_stage/cpu/repair_lifetimes/checkpoints/life_q0.046359_L192_rep16.ckpt",
           "--ckpt-every",
           "100000",
           "--resume"
@@ -315,39 +315,39 @@
         "alpha": 0.5,
         "q": 0.046359,
         "replicate": 16,
-        "original_output": "/scratch/mo2273/dn/v2/cpu/out/lifetimes/life_q0.046359_L192_rep16.txt",
-        "original_checkpoint": "/scratch/mo2273/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep16.ckpt"
+        "original_output": "$SCRATCH/dn/v2/cpu/out/lifetimes/life_q0.046359_L192_rep16.txt",
+        "original_checkpoint": "$SCRATCH/dn/v2/cpu/checkpoints/life_q0.046359_L192_rep16.ckpt"
       }
     ]
   },
   "reason": "Exact deterministic repair of seven quota-induced gaps in scheduled observations before resumed checkpoints; unchanged seeds, physical parameters, binary and horizon. Preserve damaged originals, require all overlapping numerical records and final checkpoint bytes to agree before canonical replacement.",
   "affected_files": [
     {
-      "path": "/home/mo2273/Desktop/dn/data/v2/cpu/lifetimes/life_q0.046359_L192_rep12.txt",
+      "path": "data/v2/cpu/lifetimes/life_q0.046359_L192_rep12.txt",
       "error": "incomplete regular observation grid: 438 missing times"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/data/v2/cpu/lifetimes/life_q0.046359_L192_rep13.txt",
+      "path": "data/v2/cpu/lifetimes/life_q0.046359_L192_rep13.txt",
       "error": "incomplete regular observation grid: 450 missing times"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/data/v2/cpu/lifetimes/life_q0.046359_L192_rep15.txt",
+      "path": "data/v2/cpu/lifetimes/life_q0.046359_L192_rep15.txt",
       "error": "incomplete regular observation grid: 145 missing times"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/data/v2/cpu/lifetimes/life_q0.046359_L192_rep16.txt",
+      "path": "data/v2/cpu/lifetimes/life_q0.046359_L192_rep16.txt",
       "error": "incomplete regular observation grid: 35 missing times"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/data/v2/cpu/lifetimes/life_q0.046359_L256_rep12.txt",
+      "path": "data/v2/cpu/lifetimes/life_q0.046359_L256_rep12.txt",
       "error": "incomplete regular observation grid: 140 missing times"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/data/v2/cpu/lifetimes/life_q0.046359_L256_rep14.txt",
+      "path": "data/v2/cpu/lifetimes/life_q0.046359_L256_rep14.txt",
       "error": "incomplete regular observation grid: 9 missing times"
     },
     {
-      "path": "/home/mo2273/Desktop/dn/data/v2/cpu/lifetimes/life_q0.046359_L256_rep15.txt",
+      "path": "data/v2/cpu/lifetimes/life_q0.046359_L256_rep15.txt",
       "error": "incomplete regular observation grid: 60 missing times"
     }
   ]

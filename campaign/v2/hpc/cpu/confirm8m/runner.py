@@ -4,9 +4,9 @@ import concurrent.futures as cf
 from datetime import datetime, timezone
 from pathlib import Path
 import hashlib,json,os,signal,subprocess,threading,time
-ROOT=Path('/home/mo2273/dn_v2_stage/cpu/confirm8m')
+ROOT=Path('$HOME/dn_v2_stage/cpu/confirm8m')
 DEADLINE=datetime(2026,11,3,11,25,tzinfo=timezone.utc).timestamp()
-BIN='/scratch/mo2273/dn/bin2/dnsim_v15'
+BIN='$SCRATCH/dn/bin2/dnsim_v15'
 JOB=os.environ.get('SLURM_JOB_ID','local')
 WORKERS=int(os.environ.get('DNSIM_CPU_WORKERS','3'))
 EXCLUDE=set(os.environ.get('DNSIM_EXCLUDE_SHARDS','').split(','))

@@ -8,8 +8,8 @@ Run on Torch login only after the coordinator confirms home inode headroom.
 from pathlib import Path
 from datetime import datetime,timezone
 import argparse,hashlib,json,os,subprocess,time
-SOURCE=Path('/scratch/mo2273/dn/v2/cpu')
-DEST=Path('/home/mo2273/dn_v2_stage/cpu')
+SOURCE=Path('$SCRATCH/dn/v2/cpu')
+DEST=Path('$HOME/dn_v2_stage/cpu')
 BACKUP=SOURCE.with_name('cpu_scratch_before_home_20261103')
 LINK=SOURCE.with_name('cpu_home_link_20261103')
 JOBS=[21723013]
@@ -24,7 +24,7 @@ for line in subprocess.check_output(['ps','-u',str(os.getuid()),'-o','pid=,args=
         args=p.joinpath('cmdline').read_bytes().replace(b'\0',b' ').decode()
         cg=p.joinpath('cgroup').read_text()
     except OSError:continue
-    if f'job_{job}/' not in cg or '/scratch/mo2273/dn/v2/cpu/' not in args:continue
+    if f'job_{job}/' not in cg or '$SCRATCH/dn/v2/cpu/' not in args:continue
     if 'dnsim_v15' not in args and 'runner.py' not in args:continue
     if expected and pid not in expected:continue
     selected.append(pid)
@@ -40,7 +40,7 @@ for pid in selected:
         files[pid]={f.name:os.readlink(f) for f in p.joinpath('fd').iterdir()}
         states[pid]=[s for s in p.joinpath('status').read_text().splitlines() if s.startswith('State:')][0]
     except OSError:pass
-visible={pid:Path(f"/proc/{pid}/root/home/mo2273/dn_v2_stage/cpu").is_dir() for pid in selected}
+visible={pid:Path(f"/proc/{pid}/root$HOME/dn_v2_stage/cpu").is_dir() for pid in selected}
 print(json.dumps(dict(pids=selected,files=files,states=states,destination_visible=visible)))
 '''
 

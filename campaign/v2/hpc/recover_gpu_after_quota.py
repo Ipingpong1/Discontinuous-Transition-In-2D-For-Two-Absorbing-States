@@ -11,8 +11,8 @@ import json
 import struct
 import subprocess
 
-root = Path('/scratch/mo2273/dn/v2/gpu')
-code = Path('/scratch/mo2273/dn/v2/campaign/v2/hpc/gpu')
+root = Path('$SCRATCH/dn/v2/gpu')
+code = Path('$SCRATCH/dn/v2/campaign/v2/hpc/gpu')
 failed = {21718939,21718940,21718941,21718942,21719508,21719509,
           21720047,21720048,21720050,21720051,21720052,21720053}
 accounting = subprocess.check_output(['sacct','-X','-j',','.join(map(str,sorted(failed))),

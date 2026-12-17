@@ -1,7 +1,7 @@
 # Final experiments before submission (designed 2026-12-01)
 
 Job set for the series of the design "Day & Night: final experiments before submission"
-(Claude Doc, https://claude.ai/artifact/K1wPJRGMtVtSRP84TKSG2t).  Purpose: widen the first-order
+(a private Claude Doc).  Purpose: widen the first-order
 claim of `manuscript/` beyond p = alpha = 1/2 with parallel update, and harden its core.
 
 **State on 2026-12-01: stage 0 and stage 1 submitted (see "Launch record" below); stage 2 waits for its
@@ -20,7 +20,7 @@ Copied from `../firstorder/gpu2` (runner, worker, reductions) and `../firstorder
   gives a `NAME.skip` marker instead of an initial state.
 - `runner.py`: leaves out tasks with a `.skip` marker.  `reduce_chain.py`: block size per family.
 - `rulecheck.sh`: CPU against GPU, byte for byte, for one flip table of each condition.
-- `config.sh`: new cluster directories `/scratch/mo2273/dn_final/{code,run}`; account and
+- `config.sh`: new cluster directories `$SCRATCH/dn_final/{code,run}`; account and
   partition still as in November.
 
 ## Families (production manifest: 1668 tasks, about 333 GPU-hours on H200)
@@ -68,7 +68,7 @@ Stage 2 families are submitted when their sources are complete.  Resubmitting is
 2026-12-01, about 02:20 Eastern.  The user chose tiers 1 and 2, the general account, and said yes to
 submitting (project chat, 07:14 UTC).  Findings before submission:
 
-- The scheduler accepts `torch_pr_1342_general` for GPU jobs only on the public partitions.  `h200`
+- The scheduler accepts `SLURM_ACCOUNT` for GPU jobs only on the public partitions.  `h200`
   and `h200_courant` answer "GPU job setup is not valid".  `sbatch --test-only` estimated a start at
   08:43 the same day on `l40s_public` and on 2026-12-04 on `h200_public`.
 - QOS `gpu48`: at most 16 GPUs per user at a time, 2 days per job.
@@ -89,7 +89,7 @@ submitting (project chat, 07:14 UTC).  Findings before submission:
 | 25300894 | h1_quench | 8 | l40s_public | 14 h |
 | 25300895 | h1_quench | 4 | h200_public | 14 h |
 
-Code `/scratch/mo2273/dn_final/code`, outputs `/scratch/mo2273/dn_final/run`.  To do after the pilot:
+Code `$SCRATCH/dn_final/code`, outputs `$SCRATCH/dn_final/run`.  To do after the pilot:
 read the throughput on the L40S, then size the remaining workers.  Stage 2 follows stage 1.
 
 Pilot (job 25300884, L40S): CPU/GPU validation and the four rule checks passed; 3.2 to 3.5e11 site
@@ -104,7 +104,7 @@ H3 (lifetime turnover), submitted 02:22:
 | 25301124 | `../firstorder` lifeE: q = 0.04588, L = 64 ... 512, 64 runs, at most 1e8 steps | 32 CPUs, partition cs | 24 h |
 | 25301143 | family h3_life: q = 0.04588, L = 768 ... 4096 and q = 0.04586, L = 1536 ... 4096, 32 runs | 2 workers, 4 slots, l40s_public | 14 h |
 
-The CPU campaigns use the job set of `../firstorder/cpu` (root `/scratch/mo2273/dn_fo`), with the
+The CPU campaigns use the job set of `../firstorder/cpu` (root `$SCRATCH/dn_fo`), with the
 same protocol as lifeA to lifeC.  L = 8192 of the design was dropped: it lies in the regime of many
 droplets, costs most, and adds nothing to the turnover.  Expected lifetimes (small-lattice law of
 lifeB with the exponential rate extrapolated in q, and 1 / (J L^2) from the measured nucleation

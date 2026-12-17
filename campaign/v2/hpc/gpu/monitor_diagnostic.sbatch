@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=dn_v2_monitor_check
-#SBATCH --account=torch_pr_1342_courant
+#SBATCH --account=SLURM_ACCOUNT
 #SBATCH --partition=h200_courant
 #SBATCH --gres=gpu:h200:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=00:08:00
-#SBATCH --output=/scratch/mo2273/dn/v2/logs/monitor_check_%j.log
+#SBATCH --output=$SCRATCH/dn/v2/logs/monitor_check_%j.log
 set -euo pipefail
-TASKROOT=/scratch/mo2273/dn/v2
+TASKROOT=$SCRATCH/dn/v2
 IMG=/share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif
 DIAG=$TASKROOT/validation/monitor_${SLURM_JOB_ID}
 BIN=$TASKROOT/gpu/builds/21718937/dnsim_gpu

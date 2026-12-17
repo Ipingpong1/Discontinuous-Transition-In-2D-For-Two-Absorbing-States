@@ -27,7 +27,7 @@ def main():
             names.write(f"{task['family']}/{task['id']}/final.bin\n")
         names.flush()
         subprocess.run(['rsync','-a','--ignore-existing','--files-from='+names.name,
-                        'torch:/scratch/mo2273/dn/v2/gpu/runs/',str(base)+'/'],check=True)
+                        'torch:$SCRATCH/dn/v2/gpu/runs/',str(base)+'/'],check=True)
     records=[]
     for task in selected:
         checked=validate_final(base/task['family']/task['id'],task)

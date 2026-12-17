@@ -40,7 +40,7 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     if args.sync:
         subprocess.run(['rsync','-a','--exclude=*.tmp.*',
-            'torch:/home/mo2273/dn_v2_stage/gpu/workers/',str(directory)+'/'],check=True)
+            'torch:$HOME/dn_v2_stage/gpu/workers/',str(directory)+'/'],check=True)
     rows = []
     hashes = {}
     for path in sorted(directory.glob('*/utilization.jsonl')):
